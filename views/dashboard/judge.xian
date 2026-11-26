@@ -14,6 +14,30 @@
     }
   </style>
 
+  <!-- Success message when redirected after scoring complete -->
+  <div id="scored-success-banner" style="display:none" class="animate-fadeup rounded-2xl px-5 py-4 flex items-center gap-4"
+    style="background:linear-gradient(135deg,rgba(5,150,105,0.12),rgba(16,185,129,0.08));border:1px solid rgba(16,185,129,0.3)">
+    <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#047857,#10b981)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div>
+      <div class="font-extrabold text-sm" style="color:#6ee7b7">ðŸŽ‰ Scoring Complete!</div>
+      <div class="text-xs mt-0.5" style="color:#34d399">You have successfully submitted all your scores. Thank you!</div>
+    </div>
+  </div>
+  <script>
+    if (window.location.search.includes('scored=1')) {
+      var banner = document.getElementById('scored-success-banner');
+      if (banner) {
+        banner.style.display = 'flex';
+        // Remove from URL without reload
+        history.replaceState(null, '', window.location.pathname);
+        // Auto-hide after 5 seconds
+        setTimeout(function(){ banner.style.opacity='0'; banner.style.transition='opacity 0.5s'; setTimeout(function(){ banner.style.display='none'; }, 500); }, 5000);
+      }
+    }
+  </script>
+
   {{#if success_msg}}<div class="alert-success animate-fadeup">{{success_msg}}</div>{{/if}}
   {{#if error_msg}}<div class="alert-error animate-fadeup">{{error_msg}}</div>{{/if}}
 
@@ -33,7 +57,7 @@
           Welcome, <span style="background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent">{{userName}}</span>
         </h1>
         <p class="text-sm font-medium" style="color:rgba(196,181,253,0.7)">
-          {{#if isTabulator}}Review and correct scores for any event from this panel.{{else}}Score your assigned events below — work through one contestant at a time.{{/if}}
+          {{#if isTabulator}}Review and correct scores for any event from this panel.{{else}}Score your assigned events below ï¿½ work through one contestant at a time.{{/if}}
         </p>
       </div>
       <div class="flex items-center gap-3 flex-wrap flex-shrink-0 judge-hero-stats">
@@ -50,7 +74,7 @@
   </div>
 
   {{#unless isTabulator}}
-  <!-- -- How It Works — 3-step flow -- -->
+  <!-- -- How It Works ï¿½ 3-step flow -- -->
   <div class="fm-fade-up fm-delay-2">
     <div class="flex items-center gap-2 mb-3 px-1">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -76,7 +100,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </div>
         <div class="font-extrabold text-sm mb-1" style="color:#e2e8f0">Score Contestants</div>
-        <p class="text-[11px] leading-relaxed" style="color:#64748b">Enter scores for each contestant across all criteria — one at a time.</p>
+        <p class="text-[11px] leading-relaxed" style="color:#64748b">Enter scores for each contestant across all criteria ï¿½ one at a time.</p>
       </div>
 
       <div class="step-card rounded-2xl p-4 relative overflow-hidden" data-step="3"
@@ -144,7 +168,7 @@
         {{#if (eq status 'ongoing')}}
         <div class="flex items-center gap-2 px-5 pt-3 pb-0">
           <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" style="animation:ping 1.5s cubic-bezier(0,0,.2,1) infinite"></span>
-          <span class="text-[10px] font-extrabold uppercase tracking-widest" style="color:#34d399">Live — Scoring Open</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest" style="color:#34d399">Live ï¿½ Scoring Open</span>
         </div>
         {{/if}}
 
@@ -199,7 +223,7 @@
                 <div class="flex justify-between text-[10px] mb-1.5" style="color:var(--text-muted)">
                   <span>Your progress</span>
                   <span class="font-extrabold" style="color:{{#if (gte completionPct 100)}}#34d399{{else}}var(--text-primary){{/if}}">
-                    {{myScoreCount}}/{{contestantCount}} contestants &nbsp;·&nbsp; {{completionPct}}%
+                    {{myScoreCount}}/{{contestantCount}} contestants &nbsp;ï¿½&nbsp; {{completionPct}}%
                   </span>
                 </div>
                 <div class="h-2 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.07)">
@@ -338,7 +362,7 @@
       </div>
       <div>
         <div class="text-xs font-bold mb-0.5" style="color:#fca5a5">Locked Events</div>
-        <p class="text-[11px] leading-relaxed" style="color:var(--text-faint)">When scoring is locked by the admin, scores are read-only — no edits allowed.</p>
+        <p class="text-[11px] leading-relaxed" style="color:var(--text-faint)">When scoring is locked by the admin, scores are read-only ï¿½ no edits allowed.</p>
       </div>
     </div>
   </div>

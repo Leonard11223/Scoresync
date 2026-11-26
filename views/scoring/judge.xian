@@ -1621,6 +1621,10 @@ main::-webkit-scrollbar { display:none; }
         Back to Dashboard
       </button>
     </div>
+    <!-- Auto-redirect countdown -->
+    <p style="margin-top:16px;font-size:0.75rem;color:#475569">
+      Redirecting to dashboard in <span id="redirect-countdown" style="color:#fbbf24;font-weight:800">5</span>s...
+    </p>
   </div>
 </div>
 <style>
@@ -1629,9 +1633,112 @@ main::-webkit-scrollbar { display:none; }
 @keyframes confetti3 { 0%,100%{transform:scale(1) rotate(0deg)} 50%{transform:scale(1.3) rotate(90deg)} }
 </style>
 <script>
-// closeCompleteModal removed � modal is not dismissable by outside click
+// Auto-redirect to dashboard after 5 seconds
+(function() {
+  var count = 5;
+  var el = document.getElementById('redirect-countdown');
+  if (!el) return;
+  var timer = setInterval(function() {
+    count--;
+    if (el) el.textContent = count;
+    if (count <= 0) {
+      clearInterval(timer);
+      window.location.href = '/dashboard?scored=1';
+    }
+  }, 1000);
+})();
+</script>� modal is not dismissable by outside click
 </script>
 {{/if}}
 
 </html>
 
+
+<!-- ── Offline Score Support ─────────────────────────────────────────── -->
+<script>
+(function() {
+  var OFFLINE_KEY = 'ss_offline_scores_{{event.id}}';
+  var offlineBanner = null;
+
+  function showOfflineBanner(msg, bgColor, borderColor) {
+    if (!offlineBanner) {
+      offlineBanner = document.createElement('div');
+      offlineBanner.id = 'offline-banner';
+      offlineBanner.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,0.5);min-width:280px;max-width:90vw;border:1px solid;transition:opacity .3s;color:#f1f5f9';
+      document.body.appendChild(offlineBanner);
+    }
+    offlineBanner.innerHTML = msg;
+    offlineBanner.style.background = bgColor || 'rgba(10,15,30,0.97)';
+    offlineBanner.style.borderColor = borderColor || 'rgba(255,255,255,0.1)';
+    offlineBanner.style.display = 'flex';
+    offlineBanner.style.opacity = '1';
+  }
+
+  function hideOfflineBanner() {
+    if (offlineBanner) {
+      offlineBanner.style.opacity = '0';
+      setTimeout(function(){ if(offlineBanner) offlineBanner.style.display='none'; }, 300);
+    }
+  }
+
+  function saveScoresLocally() {
+    try {
+      var inputs = document.querySelectorAll('.score-entry-input');
+      var scores = {};
+      inputs.forEach(function(inp) {
+        if (inp.name && inp.value !== '') scores[inp.name] = inp.value;
+      });
+      if (Object.keys(scores).length > 0) {
+        localStorage.setItem(OFFLINE_KEY, JSON.stringify({ scores: scores, savedAt: Date.now() }));
+      }
+    } catch(e) {}
+  }
+
+  function syncOfflineScores() {
+    try {
+      var saved = localStorage.getItem(OFFLINE_KEY);
+      if (!saved) return;
+      var data = JSON.parse(saved);
+      if (!data || !data.scores) return;
+      showOfflineBanner('⏳ Syncing your offline scores...', 'rgba(10,15,30,0.97)', 'rgba(251,191,36,0.3)');
+      var form = document.querySelector('form[method="POST"]');
+      if (form) {
+        Object.keys(data.scores).forEach(function(key) {
+          var inp = form.querySelector('[name="' + key + '"]');
+          if (inp) inp.value = data.scores[key];
+        });
+        localStorage.removeItem(OFFLINE_KEY);
+        setTimeout(function(){ form.submit(); }, 800);
+      } else {
+        localStorage.removeItem(OFFLINE_KEY);
+        hideOfflineBanner();
+      }
+    } catch(e) {}
+  }
+
+  window.addEventListener('offline', function() {
+    showOfflineBanner('📵 You are offline. Scores saved locally — will sync when reconnected.', 'rgba(30,10,10,0.97)', 'rgba(239,68,68,0.3)');
+    if (offlineBanner && !offlineBanner._si) {
+      offlineBanner._si = setInterval(saveScoresLocally, 10000);
+    }
+    saveScoresLocally();
+  });
+
+  window.addEventListener('online', function() {
+    if (offlineBanner && offlineBanner._si) { clearInterval(offlineBanner._si); offlineBanner._si = null; }
+    var saved = localStorage.getItem(OFFLINE_KEY);
+    if (saved) {
+      syncOfflineScores();
+    } else {
+      showOfflineBanner('✅ Back online!', 'rgba(5,30,20,0.97)', 'rgba(16,185,129,0.3)');
+      setTimeout(hideOfflineBanner, 3000);
+    }
+  });
+
+  // On page load — sync pending offline scores
+  if (navigator.onLine) {
+    var pending = localStorage.getItem(OFFLINE_KEY);
+    if (pending) syncOfflineScores();
+  }
+})();
+</script>
