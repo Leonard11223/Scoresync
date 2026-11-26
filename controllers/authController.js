@@ -106,6 +106,14 @@ export const loginUser = async (req, res) => {
     const snap = await getDoc(doc(db, "users", uid));
     const profile = snap.exists() ? snap.data() : {};
 
+    // Block login if user document no longer exists in Firestore (deleted by admin)
+    if (!snap.exists()) {
+      await signOut(auth);
+      recordFailedLogin(ip);
+      req.flash("error_msg", "Your account has been removed. Please contact the administrator.");
+      return res.redirect("/login");
+    }
+
     // Check account status (Admin accounts are exempt and auto-approved)
     if (profile.role !== "admin" && profile.status === "pending") {
       await signOut(auth);
