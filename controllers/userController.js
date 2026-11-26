@@ -244,7 +244,19 @@ export const deleteUser = async (req, res) => {
       return res.redirect("/users");
     }
 
+    // Delete from Firestore
     await deleteDoc(doc(db, "users", id));
+
+    // Delete from Firebase Authentication
+    try {
+      const { getAdminAuth } = await import('../models/firebaseAdmin.js');
+      const adminAuth = getAdminAuth();
+      await adminAuth.deleteUser(id);
+    } catch (authErr) {
+      // Log but don't block — Firestore already deleted
+      console.error('[deleteUser] Firebase Auth delete failed:', authErr.message);
+    }
+
     req.flash("success_msg", "User removed from the system.");
     res.redirect("/users");
   } catch (err) {
