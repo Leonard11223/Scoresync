@@ -35,6 +35,11 @@ router.get('/api/contestant-photo/:eventId/:id', requireAuth, async (req, res) =
   }
 });
 
+// ─── CSRF Token refresh endpoint ──────────────────────────────────────────────
+router.get('/api/csrf-token', requireAuth, (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ csrfToken: res.locals.csrfToken || '' });
+});
 
 import { getNotifications } from "../controllers/notificationController.js";
 router.get("/api/notifications", requireAuth, getNotifications);
