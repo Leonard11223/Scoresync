@@ -201,7 +201,7 @@
                   data-max="{{maxScore}}"
                   oninput="handleScoreInput(this)"
                 />
-                <span>/ {{maxScore}}</span>
+                <span>/ {{maxScore}}<span style="font-size:9px;font-weight:700;color:var(--text-faint);display:block;text-align:center;letter-spacing:0.05em;margin-top:1px">Max</span></span>
               </div>
             </div>
             {{#unless ../../readOnly}}<div class="score-warning-msg" style="display:none;font-size:0.72rem;font-weight:700;margin-top:6px;transition:opacity 0.2s ease"></div>{{/unless}}
