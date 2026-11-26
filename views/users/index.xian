@@ -422,6 +422,7 @@
       location.reload();
     }
   }, true);
+})();
 </script>
 
 </body>
