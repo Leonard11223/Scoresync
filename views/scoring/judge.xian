@@ -184,6 +184,13 @@
               <span class="judge-weight-badge">{{weight}}%</span>
             </div>
 
+            {{#if description}}
+            <!-- Criteria description — hidden by default, shown on input focus -->
+            <div class="criteria-desc" style="display:none;font-size:0.75rem;color:#94a3b8;margin-bottom:6px;padding:8px 12px;background:rgba(99,102,241,0.08);border-left:3px solid rgba(99,102,241,0.4);border-radius:0 8px 8px 0;line-height:1.5">
+              📋 {{description}}
+            </div>
+            {{/if}}
+
             <!-- Progress bar + input row -->
             <div class="judge-score-row">
               <!-- Progress bar -->
@@ -200,6 +207,8 @@
                   {{#if ../../readOnly}}readonly aria-readonly="true"{{/if}}
                   data-max="{{maxScore}}"
                   oninput="handleScoreInput(this)"
+                  onfocus="showCriteriaDesc(this)"
+                  onblur="hideCriteriaDesc(this)"
                 />
                 <span>/ {{maxScore}}<span style="font-size:9px;font-weight:700;color:var(--text-faint);display:block;text-align:center;letter-spacing:0.05em;margin-top:1px">Max</span></span>
               </div>
@@ -1164,6 +1173,31 @@ main::-webkit-scrollbar { display:none; }
       updateBox(panel);
     }
   });
+
+  /* -- Show/hide criteria description on input focus -- */
+  window.showCriteriaDesc = function(inputEl) {
+    var panel = inputEl.closest('.criteria-panel');
+    if (!panel) return;
+    var desc = panel.querySelector('.criteria-desc');
+    if (desc) {
+      desc.style.display = 'block';
+      desc.style.animation = 'fadeInDown 0.2s ease both';
+    }
+  };
+
+  window.hideCriteriaDesc = function(inputEl) {
+    var panel = inputEl.closest('.criteria-panel');
+    if (!panel) return;
+    var desc = panel.querySelector('.criteria-desc');
+    if (desc) {
+      desc.style.opacity = '0';
+      desc.style.transition = 'opacity 0.3s ease';
+      setTimeout(function() {
+        desc.style.display = 'none';
+        desc.style.opacity = '1';
+      }, 300);
+    }
+  };
 
   /* -- Handle score text input -- */
   window.handleScoreInput = function(entryEl) {

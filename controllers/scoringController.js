@@ -125,6 +125,7 @@ export const scoringPage = async (req, res) => {
       scores: criteria.map(cr => ({
         criteriaId: cr.id, criteriaName: cr.name,
         weight: cr.weight, maxScore: cr.maxScore, color: cr.color,
+        description: cr.description || "",
         value: scoreMap[`${c.id}|${cr.id}`] ?? "",
       })),
     }));
