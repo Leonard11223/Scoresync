@@ -27,9 +27,41 @@ export const dashboardPage = async (req, res) => {
       ? query(collection(db, "events"), orderBy("createdAt", "desc"))
       : query(collection(db, "events"), orderBy("createdAt", "desc"), limit(5));
     const snap = await getDocs(eventsQuery);
-    const recentEvents = snap.docs
-      .map(d => ({ id: d.id, ...d.data() }))
-      .filter(e => !e.parentEventId); // hide sub-events — they appear inside parent event pages
+    const allEventsRaw = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    // For judges/tabulators: if assigned to a sub-event, show its parent (main event) instead
+    let recentEvents;
+    if (role === "judge" || role === "tabulator") {
+      const judgeId = req.session.userId;
+
+      // Find sub-events where this judge is assigned
+      const assignedSubEventIds = new Set(
+        allEventsRaw
+          .filter(e => e.parentEventId && (
+            role === "tabulator" ||
+            (e.assignedJudges && e.assignedJudges.includes(judgeId))
+          ))
+          .map(e => e.parentEventId)
+      );
+
+      // Show: main events (no parentEventId) + parent events of assigned sub-events
+      recentEvents = allEventsRaw.filter(e => {
+        if (!e.parentEventId) return true; // main events always shown
+        return false; // hide sub-events from list
+      });
+
+      // Add parent events of sub-events this judge is assigned to (if not already in list)
+      for (const parentId of assignedSubEventIds) {
+        if (!recentEvents.find(e => e.id === parentId)) {
+          const parentSnap = await getDoc(doc(db, "events", parentId));
+          if (parentSnap.exists()) {
+            recentEvents.push({ id: parentSnap.id, ...parentSnap.data() });
+          }
+        }
+      }
+    } else {
+      recentEvents = allEventsRaw.filter(e => !e.parentEventId);
+    }
 
     // Count totals for admin
     let totalEvents = 0, totalUsers = 0, pendingCount = 0, ongoingCount = 0;
@@ -188,6 +220,8 @@ export const dashboardPage = async (req, res) => {
                   .map(s => ({ id: s.id, ...s.data() }))
                   .filter(sub => {
                     const subJudges = sub.assignedJudges || [];
+                    // For judge: only show sub-events they're assigned to
+                    // For tabulator: show all sub-events
                     return role === "tabulator" || (subJudges.length > 0 && subJudges.includes(req.session.userId));
                   })
                   .map(sub => ({
@@ -199,16 +233,21 @@ export const dashboardPage = async (req, res) => {
               } catch (_) {}
             }
 
+            // If this is a series event and judge has assigned sub-events,
+            // mark the main event as "assigned" so it shows the CHOOSE CONTEST UI
+            const isAssignedViaSubEvent = assignedSubEvents.length > 0;
+
             return {
               ...ev,
               contestantCount: cSnap.size,
               criteriaCount,
               myScoreCount:    scoredIds.size,
               completionPct:   cSnap.size > 0 ? Math.min(100, Math.round((scoredIds.size / cSnap.size) * 100)) : 0,
-              isAssigned,
+              isAssigned: isAssigned || isAssignedViaSubEvent,
               hasScored,
               assignedSubEvents,
               hasAssignedSubEvents: assignedSubEvents.length > 0,
+              isAssignedViaSubEvent,
             };
           } catch (_) { return ev; }
         })

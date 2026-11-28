@@ -264,7 +264,7 @@
                     <div class="flex flex-col gap-1.5 w-full">
                       {{#each assignedSubEvents}}
                       <a href="/events/{{id}}/scoring"
-                        class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold transition-all"
+                        class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-all hover:opacity-90"
                         style="background:{{#if (eq status 'ongoing')}}rgba(16,185,129,0.12){{else}}rgba(255,255,255,0.05){{/if}};border:1px solid {{#if (eq status 'ongoing')}}rgba(16,185,129,0.3){{else}}rgba(255,255,255,0.08){{/if}};color:{{#if (eq status 'ongoing')}}#6ee7b7{{else}}#94a3b8{{/if}}">
                         <span class="truncate">{{name}}</span>
                         <span class="flex items-center gap-1 flex-shrink-0 text-[10px] px-2 py-0.5 rounded-full font-bold capitalize"
@@ -277,6 +277,15 @@
                     </div>
                   </div>
                   {{else}}
+                  {{#if isAssignedViaSubEvent}}
+                  <!-- Assigned via sub-event but no ongoing sub-events yet -->
+                  <div class="w-full text-center">
+                    <span class="btn-sm btn-sm-gray text-xs opacity-60 cursor-not-allowed w-full inline-flex justify-center">
+                      Waiting for sub-event
+                    </span>
+                    <p class="text-[10px] mt-1" style="color:#475569">Your contest hasn't started yet.</p>
+                  </div>
+                  {{else}}
                   <a href="/events/{{id}}/scoring" class="btn-solid-indigo btn-sm w-full text-center justify-center">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                     {{#if (gte completionPct 100)}}Review Scores{{else}}{{#if myScoreCount}}Continue Scoring{{else}}Score Now{{/if}}{{/if}}
@@ -284,6 +293,7 @@
                   <span class="text-[10px] font-semibold text-center w-full" style="color:{{#if (gte completionPct 100)}}#34d399{{else}}#94a3b8{{/if}}">
                     {{#if (gte completionPct 100)}}✓ All {{contestantCount}} scored{{else}}{{myScoreCount}} of {{contestantCount}} done{{/if}}
                   </span>
+                  {{/if}}
                   {{/if}}
                 {{else}}
                   <div class="w-full">
