@@ -597,6 +597,7 @@ export const resultsPage = async (req, res) => {
       judgeCount,
       judgeBreakdown,
       judgeProgressData,
+      judgeProgressDataJson: JSON.stringify(judgeProgressData || []),
       votesByContestant,
       totalAudienceVotes,
       userName:    req.session.userName,

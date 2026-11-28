@@ -1345,7 +1345,7 @@ function runResultsAiAnomaly() {
   btn.disabled = true;
   btn.textContent = '🤖 Analyzing...';
 
-  var judgeBreakdownData = {{{judgeProgressData}}};
+  var judgeBreakdownData = {{{judgeProgressDataJson}}};
   var rankedData = {{{rankedJson}}};
   var eventName = '{{event.name}}';
 
