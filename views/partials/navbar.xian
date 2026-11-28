@@ -24,15 +24,7 @@
   <!-- Right: Notifications + Theme toggle + Profile Pill -->
   <div class="flex items-center gap-2 flex-shrink-0" style="min-width:0">
 
-    <!-- Theme Toggle -->
-    <button type="button" id="theme-toggle-btn" onclick="toggleTheme()" data-no-min
-      style="width:36px;height:36px;min-height:unset;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.15);color:#e2e8f0;cursor:pointer;flex-shrink:0;transition:all 120ms ease"
-      title="Toggle dark/light mode">
-      <!-- Sun icon (shown in dark mode to switch to light) -->
-      <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
-      <!-- Moon icon (shown in light mode to switch to dark) -->
-      <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
+    <!-- Theme Toggle REMOVED — dark mode only -->
 
     <!-- Notification Bell (all logged-in users) -->
     <div class="relative" id="notif-wrapper">
@@ -522,13 +514,11 @@
       if (sun) sun.style.display = t === 'dark' ? 'block' : 'none';
       if (moon) moon.style.display = t === 'light' ? 'block' : 'none';
     }
-    var saved = localStorage.getItem('ss-theme') || 'dark';
-    applyTheme(saved);
+    // Always dark mode — clear any saved light preference
+    localStorage.removeItem('ss-theme');
+    applyTheme('dark');
     window.toggleTheme = function() {
-      var current = document.documentElement.getAttribute('data-theme') || 'dark';
-      var next = current === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('ss-theme', next);
-      applyTheme(next);
+      // Disabled — dark mode only
     };
   })();
 

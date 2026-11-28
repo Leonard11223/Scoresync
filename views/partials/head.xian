@@ -25,9 +25,9 @@
   <!-- Anti-FOUC: apply theme before paint -->
   <script>
     (function(){
-      var t = localStorage.getItem('ss-theme');
-      if (t === 'light') document.documentElement.setAttribute('data-theme','light');
-      else document.documentElement.setAttribute('data-theme','dark');
+      // Always dark mode
+      localStorage.removeItem('ss-theme');
+      document.documentElement.setAttribute('data-theme','dark');
     })();
   </script>
   <style>
