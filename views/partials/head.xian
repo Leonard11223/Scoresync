@@ -32,8 +32,8 @@
   </script>
   <style>
     /* ── Fix 300ms tap delay on all mobile browsers ── */
-    html { touch-action: manipulation; margin: 0; padding: 0; background: #0f1117; scroll-behavior: smooth; }
-    body { margin: 0 !important; padding: 0 !important; background: #0f1117 !important; gap: 0 !important; line-height: 1.6 !important; }
+    html { touch-action: manipulation; margin: 0; padding: 0; background: var(--bg-page); scroll-behavior: smooth; }
+    body { margin: 0 !important; padding: 0 !important; background: var(--bg-page) !important; gap: 0 !important; line-height: 1.6 !important; }
     nav, header { margin-top: 0 !important; padding-top: 0 !important; }
     * { -webkit-tap-highlight-color: transparent; }
 
@@ -779,7 +779,8 @@
       background: rgba(10,15,30,0.92) !important;
       border: 1px solid rgba(255,255,255,0.11) !important;
     }
-    [data-theme="light"] [role="dialog"] {
+    [data-theme="light"] [role="dialog"],
+    [data-theme="light"] #ss-confirm-box {
       background: rgba(255,255,255,0.97) !important;
       border: 1px solid rgba(0,0,0,0.1) !important;
     }
@@ -1467,10 +1468,10 @@
     }
     #ss-confirm-title {
       font-size: 1rem; font-weight: 800;
-      color: #f1f5f9; margin-bottom: 8px; line-height: 1.3;
+      color: var(--text-bright); margin-bottom: 8px; line-height: 1.3;
     }
     #ss-confirm-msg {
-      font-size: 0.875rem; color: #64748b;
+      font-size: 0.875rem; color: var(--text-muted);
       line-height: 1.6; margin-bottom: 22px;
     }
     #ss-confirm-actions {
@@ -1479,12 +1480,12 @@
     #ss-confirm-cancel {
       padding: 10px 20px; border-radius: 10px;
       font-size: 0.85rem; font-weight: 600;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: #94a3b8; cursor: pointer;
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border);
+      color: var(--text-muted); cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }
-    #ss-confirm-cancel:hover { background: rgba(255,255,255,0.1); color: #e2e8f0; }
+    #ss-confirm-cancel:hover { background: var(--bg-card-hover); color: var(--text-primary); }
     #ss-confirm-ok {
       padding: 10px 22px; border-radius: 10px;
       font-size: 0.85rem; font-weight: 700;
@@ -1498,15 +1499,54 @@
 
     /* ── Page Load Progress Bar ── */
     #ss-page-progress {
-      position:fixed; top:0; left:0; right:0; height:3px; z-index:99999;
-      background:linear-gradient(90deg,#6366f1,#8b5cf6,#06b6d4,#10b981);
+      position:fixed; top:0; left:0; right:0; height:4px; z-index:99999;
+      background:linear-gradient(90deg,#10b981,#6366f1,#3b82f6,#10b981);
       background-size:200% 100%;
-      animation:progressPulse 1.5s ease infinite, progressGrow 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
+      animation:ss-progress-gradient 2s linear infinite, progressGrow 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
       transform-origin:left;
-      box-shadow:0 0 12px rgba(99,102,241,0.6);
+      box-shadow:0 0 10px rgba(99,102,241,0.6),0 0 20px rgba(99,102,241,0.3);
     }
     @keyframes progressGrow { from{transform:scaleX(0)} to{transform:scaleX(1)} }
     @keyframes progressPulse { 0%,100%{background-position:0% 0%} 50%{background-position:100% 0%} }
+    @keyframes ss-progress-gradient { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+    /* ── Skeleton loaders ── */
+    .ss-skeleton {
+      background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-sub) 50%, var(--bg-card) 75%);
+      background-size: 200% 100%;
+      animation: ss-skeleton-shimmer 1.5s infinite;
+      border-radius: 8px;
+    }
+    @keyframes ss-skeleton-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .ss-skeleton-text { height: 1em; margin-bottom: 0.5em; }
+    .ss-skeleton-title { height: 1.5em; width: 60%; margin-bottom: 0.75em; }
+    .ss-skeleton-card { height: 120px; width: 100%; }
+    .ss-skeleton-row { height: 44px; width: 100%; margin-bottom: 4px; }
+
+    /* ── Smooth main entrance animation ── */
+    @keyframes ss-main-enter {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    main {
+      animation: ss-main-enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* ── Route transition shimmer overlay ── */
+    #ss-nav-overlay {
+      position: fixed; inset: 0; z-index: 9998;
+      background: var(--bg-overlay);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+    #ss-nav-overlay.active {
+      opacity: 1;
+      pointer-events: none;
+    }
 
     /* ── Premium Status Badges ── */
     .badge-premium-green {
@@ -1746,6 +1786,66 @@ document.addEventListener('DOMContentLoaded', function() {
   if (main) main.classList.add('ss-page-transition');
 });
 </script>
+  <!-- Global form submit spinner + nav overlay -->
+  <script>
+// Global form submit spinner — disable button and show spinner on any form submit
+(function() {
+  function attachFormSpinner(form) {
+    if (form.dataset.ssSpinner) return;
+    form.dataset.ssSpinner = '1';
+    form.addEventListener('submit', function(e) {
+      var btn = form.querySelector('button[type="submit"], input[type="submit"]');
+      if (!btn) return;
+      if (btn.disabled) return;
+      btn.disabled = true;
+      var originalHtml = btn.innerHTML;
+      btn.innerHTML = '<svg class="animate-spin" style="display:inline-block;width:16px;height:16px;vertical-align:middle;margin-right:6px" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-opacity="0.3"/><path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>' + (btn.textContent || 'Processing...');
+      setTimeout(function() {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }, 8000);
+    });
+  }
+  function initFormSpinners() {
+    document.querySelectorAll('form').forEach(attachFormSpinner);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFormSpinners);
+  } else {
+    initFormSpinners();
+  }
+  if (window.MutationObserver) {
+    var obs = new MutationObserver(function(mutations) {
+      mutations.forEach(function(m) {
+        m.addedNodes.forEach(function(node) {
+          if (node.nodeType === 1) {
+            if (node.tagName === 'FORM') attachFormSpinner(node);
+            else node.querySelectorAll && node.querySelectorAll('form').forEach(attachFormSpinner);
+          }
+        });
+      });
+    });
+    obs.observe(document.body || document.documentElement, { childList: true, subtree: true });
+  }
+})();
+// Navigation transition shimmer
+(function() {
+  var overlay = document.createElement('div');
+  overlay.id = 'ss-nav-overlay';
+  document.addEventListener('DOMContentLoaded', function() {
+    document.body.appendChild(overlay);
+    document.querySelectorAll('a[href]').forEach(function(a) {
+      var href = a.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('javascript') || href.startsWith('mailto') || a.target === '_blank') return;
+      a.addEventListener('click', function(e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        overlay.classList.add('active');
+        setTimeout(function() { overlay.classList.remove('active'); }, 600);
+      });
+    });
+  });
+})();
+  </script>
 </head>
 
 <script>
@@ -1784,6 +1884,270 @@ document.addEventListener('DOMContentLoaded', function() {
   // Add hover lift to event cards
   document.querySelectorAll('.contestant-card, .event-card, .kpi-card').forEach(function(el) {
     el.classList.add('card-hover-lift');
+  });
+});
+</script>
+
+<style>
+/* ══ LIGHT MODE — Global Overrides ══════════════════════════════════════════ */
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="light"] html,
+[data-theme="light"] body,
+[data-theme="light"] .ss-page-bg {
+  background: var(--bg-page) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Navbar */
+[data-theme="light"] nav[style*="bg-navbar"],
+[data-theme="light"] .sidebar {
+  background: var(--bg-navbar) !important;
+}
+
+/* Cards */
+[data-theme="light"] .card-flat,
+[data-theme="light"] .section-card,
+[data-theme="light"] .card {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+
+/* Text */
+[data-theme="light"] .text-white { color: var(--text-bright) !important; }
+[data-theme="light"] [style*="color:#f1f5f9"],
+[data-theme="light"] [style*="color:#e2e8f0"],
+[data-theme="light"] [style*="color:#f8fafc"] { color: var(--text-primary) !important; }
+[data-theme="light"] [style*="color:#94a3b8"],
+[data-theme="light"] [style*="color:#64748b"],
+[data-theme="light"] [style*="color:#718096"] { color: var(--text-muted) !important; }
+[data-theme="light"] [style*="color:#374151"],
+[data-theme="light"] [style*="color:#4b5563"] { color: var(--text-faint) !important; }
+
+/* Inputs */
+[data-theme="light"] .form-input,
+[data-theme="light"] .form-input-bare,
+[data-theme="light"] input[type="text"],
+[data-theme="light"] input[type="email"],
+[data-theme="light"] input[type="password"],
+[data-theme="light"] input[type="number"],
+[data-theme="light"] input[type="search"],
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+  background: #fff !important;
+  border-color: rgba(0,0,0,0.12) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme="light"] .form-input:focus,
+[data-theme="light"] .form-input-bare:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15) !important;
+}
+
+/* Badges */
+[data-theme="light"] .badge-green  { background: rgba(5,150,105,0.12) !important; color:#065f46 !important; }
+[data-theme="light"] .badge-blue   { background: rgba(37,99,235,0.1)  !important; color:#1e40af !important; }
+[data-theme="light"] .badge-yellow { background: rgba(180,83,9,0.1)   !important; color:#92400e !important; }
+[data-theme="light"] .badge-red    { background: rgba(185,28,28,0.1)  !important; color:#991b1b !important; }
+
+/* Buttons */
+[data-theme="light"] .btn-sm-gray {
+  background: rgba(0,0,0,0.05) !important;
+  color: #374151 !important;
+  border-color: rgba(0,0,0,0.1) !important;
+}
+[data-theme="light"] .btn-sm-gray:hover {
+  background: rgba(0,0,0,0.09) !important;
+  color: #111827 !important;
+}
+[data-theme="light"] .btn-secondary {
+  background: rgba(0,0,0,0.05) !important;
+  color: #374151 !important;
+  border-color: rgba(0,0,0,0.12) !important;
+}
+
+/* Tables */
+[data-theme="light"] .data-table thead th {
+  background: #f8fafc !important;
+  color: #374151 !important;
+  border-color: rgba(0,0,0,0.08) !important;
+}
+[data-theme="light"] .data-table tbody tr:nth-child(even) {
+  background: rgba(0,0,0,0.02) !important;
+}
+[data-theme="light"] .data-table tbody tr:hover {
+  background: rgba(99,102,241,0.06) !important;
+}
+[data-theme="light"] .data-table tbody td {
+  border-color: rgba(0,0,0,0.05) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Alerts */
+[data-theme="light"] .alert-success {
+  background: rgba(5,150,105,0.08) !important;
+  color: #065f46 !important;
+  border-left-color: #059669 !important;
+}
+[data-theme="light"] .alert-error {
+  background: rgba(220,38,38,0.08) !important;
+  color: #991b1b !important;
+  border-left-color: #ef4444 !important;
+}
+
+/* Page header */
+[data-theme="light"] .page-header h1 { color: var(--text-bright) !important; }
+[data-theme="light"] .page-header p  { color: var(--text-muted) !important; }
+
+/* Section headers */
+[data-theme="light"] .section-header {
+  background: rgba(0,0,0,0.02) !important;
+  border-color: rgba(0,0,0,0.06) !important;
+}
+
+/* Sidebar */
+[data-theme="light"] .sidebar-link { color: var(--text-secondary) !important; }
+[data-theme="light"] .sidebar-link:hover { background: rgba(99,102,241,0.08) !important; }
+[data-theme="light"] .sidebar-section { color: var(--text-faint) !important; }
+[data-theme="light"] #main-sidebar {
+  background: var(--bg-sidebar) !important;
+}
+
+/* Scrollbar */
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,#6366f1,#8b5cf6) !important;
+}
+
+/* ══ PREMIUM LOADING ANIMATION ══════════════════════════════════════════════ */
+
+/* Top progress bar — thicker + vivid */
+#ss-page-progress {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  height: 4px !important;
+  z-index: 99999 !important;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4, #10b981, #6366f1) !important;
+  background-size: 300% 100% !important;
+  animation: progressMove 1.2s linear infinite, progressGrow 0.6s cubic-bezier(0.16,1,0.3,1) forwards !important;
+  transform-origin: left !important;
+  box-shadow: 0 0 16px rgba(99,102,241,0.8), 0 0 4px rgba(6,182,212,0.6) !important;
+}
+@keyframes progressMove {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 300% 0%; }
+}
+@keyframes progressGrow {
+  from { transform: scaleX(0); opacity:0; }
+  to   { transform: scaleX(1); opacity:1; }
+}
+
+/* Page entrance animation */
+main.ss-page-transition {
+  animation: pageSlideIn 0.4s cubic-bezier(0.16,1,0.3,1) both !important;
+}
+@keyframes pageSlideIn {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* Premium skeleton loader */
+.ss-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 0%,
+    rgba(255,255,255,0.09) 40%,
+    rgba(255,255,255,0.04) 80%
+  ) !important;
+  background-size: 300% 100% !important;
+  animation: ssSkeleton 1.4s ease-in-out infinite !important;
+  border-radius: 8px !important;
+  color: transparent !important;
+  pointer-events: none !important;
+}
+[data-theme="light"] .ss-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,0.04) 0%,
+    rgba(0,0,0,0.09) 40%,
+    rgba(0,0,0,0.04) 80%
+  ) !important;
+  background-size: 300% 100% !important;
+}
+@keyframes ssSkeleton {
+  0%   { background-position: 300% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* Nav link click shimmer */
+.ss-nav-loading {
+  position: relative;
+  overflow: hidden;
+}
+.ss-nav-loading::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  transform: translateX(-100%);
+  animation: navShimmer 0.6s ease forwards;
+}
+@keyframes navShimmer {
+  to { transform: translateX(100%); }
+}
+
+/* Form submit spinner */
+.ss-btn-loading {
+  position: relative !important;
+  pointer-events: none !important;
+  opacity: 0.75 !important;
+}
+.ss-btn-loading::after {
+  content: '';
+  position: absolute;
+  width: 16px; height: 16px;
+  top: 50%; right: 14px;
+  transform: translateY(-50%);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: btnSpin 0.65s linear infinite;
+}
+@keyframes btnSpin { to { transform: translateY(-50%) rotate(360deg); } }
+
+/* Card entrance stagger */
+.card-stagger > * {
+  animation: cardStagger 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+.card-stagger > *:nth-child(1) { animation-delay: 0s; }
+.card-stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.card-stagger > *:nth-child(3) { animation-delay: 0.12s; }
+.card-stagger > *:nth-child(4) { animation-delay: 0.18s; }
+.card-stagger > *:nth-child(5) { animation-delay: 0.24s; }
+.card-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+@keyframes cardStagger {
+  from { opacity:0; transform:translateY(20px) scale(0.98); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+/* ══ END IMPROVEMENTS ════════════════════════════════════════════════════════ */
+</style>
+
+<script>
+// ── Global form submit spinner ────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('form').forEach(function(form) {
+    form.addEventListener('submit', function() {
+      var btn = form.querySelector('button[type="submit"], input[type="submit"]');
+      if (btn && !btn.classList.contains('no-spinner') && !btn.disabled) {
+        setTimeout(function() { btn.classList.add('ss-btn-loading'); }, 50);
+      }
+    });
+  });
+
+  // Nav link shimmer on click
+  document.querySelectorAll('a.sidebar-link, a[href^="/events"], a[href^="/users"], a[href^="/dashboard"]').forEach(function(a) {
+    a.addEventListener('click', function() {
+      this.classList.add('ss-nav-loading');
+    });
   });
 });
 </script>
