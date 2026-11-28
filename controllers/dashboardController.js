@@ -175,6 +175,30 @@ export const dashboardPage = async (req, res) => {
               || (assignedJudges.length > 0 && assignedJudges.includes(req.session.userId));
             // hasScored: true if this judge submitted any scores (used to show Review Scores even if not currently assigned)
             const hasScored = myScores.length > 0;
+
+            // For event series — load sub-events where judge is assigned
+            let assignedSubEvents = [];
+            if (ev.isEventSeries && ev.subEvents && ev.subEvents.length > 0) {
+              try {
+                const subSnaps = await Promise.all(
+                  ev.subEvents.map(sid => getDoc(doc(db, "events", sid)))
+                );
+                assignedSubEvents = subSnaps
+                  .filter(s => s.exists())
+                  .map(s => ({ id: s.id, ...s.data() }))
+                  .filter(sub => {
+                    const subJudges = sub.assignedJudges || [];
+                    return role === "tabulator" || (subJudges.length > 0 && subJudges.includes(req.session.userId));
+                  })
+                  .map(sub => ({
+                    id: sub.id,
+                    name: sub.name || '',
+                    status: sub.status || 'upcoming',
+                    type: sub.type || '',
+                  }));
+              } catch (_) {}
+            }
+
             return {
               ...ev,
               contestantCount: cSnap.size,
@@ -183,6 +207,8 @@ export const dashboardPage = async (req, res) => {
               completionPct:   cSnap.size > 0 ? Math.min(100, Math.round((scoredIds.size / cSnap.size) * 100)) : 0,
               isAssigned,
               hasScored,
+              assignedSubEvents,
+              hasAssignedSubEvents: assignedSubEvents.length > 0,
             };
           } catch (_) { return ev; }
         })
