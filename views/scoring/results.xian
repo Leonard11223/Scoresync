@@ -1333,5 +1333,100 @@ function resultsLockConfirm() {
   setActive(true);
 })();
 </script>
+
+<script>
+// ── AI Anomaly Detection for Results page ─────────────────────────────────────
+function runResultsAiAnomaly() {
+  var btn = document.getElementById('results-ai-btn');
+  if (!btn) return;
+  btn.disabled = true;
+  btn.textContent = '🤖 Analyzing...';
+
+  var judgeBreakdownData = {{{judgeProgressData}}};
+  var rankedData = {{{rankedJson}}};
+  var eventName = '{{event.name}}';
+
+  if (!judgeBreakdownData || judgeBreakdownData.length < 2) {
+    btn.disabled = false;
+    btn.textContent = '🤖 AI Check';
+    alert('Need at least 2 judges with scores for AI analysis.');
+    return;
+  }
+
+  // Build judgeScores from ranked data
+  var judgeScores = judgeBreakdownData.map(function(j) {
+    return {
+      alias: j.alias,
+      scores: rankedData.map(function(c) {
+        var bd = c.breakdown || [];
+        return bd.map(function(b) {
+          return { criteriaName: b.name, score: parseFloat(b.avg) || 0, maxScore: 100, weight: b.weight };
+        });
+      }).flat()
+    };
+  }).filter(function(j) { return j.scores.length > 0; });
+
+  fetch('/api/ai/anomaly-detect', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': '{{csrfToken}}' },
+    body: JSON.stringify({
+      judgeScores: judgeScores,
+      eventName: eventName,
+      contestantName: 'All Contestants'
+    })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    btn.disabled = false;
+    btn.textContent = '🤖 AI Check';
+    showAiModal(data, eventName);
+  })
+  .catch(function() {
+    btn.disabled = false;
+    btn.textContent = '🤖 AI Check';
+    alert('AI analysis failed. Please try again.');
+  });
+}
+
+function showAiModal(data, eventName) {
+  var old = document.getElementById('ai-results-modal');
+  if (old) old.remove();
+  var color = data.hasAnomaly ? '#ef4444' : '#10b981';
+  var icon = data.hasAnomaly ? '⚠️' : '✅';
+  var anomalyHtml = '';
+  if (data.anomalies && data.anomalies.length > 0) {
+    anomalyHtml = '<div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">';
+    data.anomalies.forEach(function(a) {
+      var sc = a.severity === 'high' ? '#ef4444' : '#f59e0b';
+      anomalyHtml += '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">'
+        + '<span style="font-weight:800;color:#e2e8f0;font-size:12px">' + a.judge + ' — ' + a.criteria + '</span>'
+        + '<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(239,68,68,0.15);color:' + sc + '">' + (a.severity||'medium').toUpperCase() + '</span>'
+        + '</div>'
+        + '<div style="font-size:11px;color:#94a3b8">Score: <strong style="color:#f1f5f9">' + a.score + '</strong> vs avg: <strong style="color:#f1f5f9">' + (typeof a.average === 'number' ? a.average.toFixed(1) : a.average) + '</strong></div>'
+        + (a.note ? '<div style="font-size:11px;color:#64748b;margin-top:3px">' + a.note + '</div>' : '')
+        + '</div>';
+    });
+    anomalyHtml += '</div>';
+  }
+  var modal = document.createElement('div');
+  modal.id = 'ai-results-modal';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px';
+  modal.innerHTML = '<div style="max-width:500px;width:100%;background:linear-gradient(145deg,#0d1424,#111827);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,0.6);max-height:80vh;overflow-y:auto">'
+    + '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">'
+    + '<div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🤖</div>'
+    + '<div><div style="font-weight:900;font-size:15px;color:#f1f5f9">AI Score Anomaly Analysis</div>'
+    + '<div style="font-size:11px;color:#64748b">Powered by Gemini AI • ' + eventName + '</div></div></div>'
+    + '<div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:14px;margin-bottom:4px;border:1px solid;border-color:' + (data.hasAnomaly ? 'rgba(239,68,68,0.3)' : 'rgba(16,185,129,0.3)') + '">'
+    + '<div style="font-size:14px;font-weight:800;color:' + color + ';margin-bottom:5px">' + icon + ' ' + (data.hasAnomaly ? 'Anomalies Detected' : 'No Anomalies Detected') + '</div>'
+    + '<div style="font-size:12px;color:#94a3b8">' + (data.summary || '') + '</div></div>'
+    + anomalyHtml
+    + (data.recommendation ? '<div style="margin-top:12px;padding:12px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:10px;font-size:11px;color:#a5b4fc"><strong>💡 Recommendation:</strong> ' + data.recommendation + '</div>' : '')
+    + '<button onclick="document.getElementById(\'ai-results-modal\').remove()" style="margin-top:16px;width:100%;padding:10px;border-radius:10px;background:rgba(255,255,255,0.07);color:#94a3b8;font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,0.1);cursor:pointer">Close</button>'
+    + '</div>';
+  document.body.appendChild(modal);
+  modal.addEventListener('click', function(e) { if (e.target === modal) modal.remove(); });
+}
+</script>
 </body>
 </html>

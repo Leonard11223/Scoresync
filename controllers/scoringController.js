@@ -585,6 +585,10 @@ export const resultsPage = async (req, res) => {
       event:       ev,
       resultsLocked: ev.resultsLocked || false,
       ranked,
+      rankedJson: JSON.stringify(ranked.map(c => ({
+        name: c.name || '',
+        breakdown: (c.breakdown || []).map(b => ({ name: b.name, avg: b.avg, weight: b.weight })),
+      }))),
       criteria,
       criteriaWeightsJson: JSON.stringify((criteria || []).map(c => ({
         name:   String(c.name   || ''),
