@@ -86,6 +86,7 @@ hbs.registerHelper("or",  (a, b) => a || b);
 hbs.registerHelper("includes", (items, value) => Array.isArray(items) && items.includes(value));
 hbs.registerHelper("add1",(a)    => Number(a) + 1);
 hbs.registerHelper("sub1",(a)    => Number(a) - 1);
+hbs.registerHelper("json", (obj) => JSON.stringify(obj));
 
 // Theme → gradient mapping for event cards
 const THEME_GRADIENTS = {

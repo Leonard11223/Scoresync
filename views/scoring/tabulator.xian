@@ -75,6 +75,13 @@
           </button>
         </form>
         {{/if}}
+        <!-- AI Anomaly Detection Button -->
+        <button type="button" onclick="runAiAnomalyDetection()"
+          class="btn-sm flex-shrink-0"
+          style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:white;border:none"
+          id="ai-anomaly-btn">
+          🤖 AI Anomaly Check
+        </button>
       </div>
     </div>
   </div>
@@ -353,6 +360,153 @@ function tabLockConfirm() {
   if (confirm(title + '\n\n' + msg)) {
     document.getElementById('tab-lock-form').submit();
   }
+}
+
+// ── AI Anomaly Detection ──────────────────────────────────────────────────────
+function runAiAnomalyDetection() {
+  var btn = document.getElementById('ai-anomaly-btn');
+  btn.disabled = true;
+  btn.textContent = '🤖 Analyzing...';
+
+  // Build judge scores from the page data
+  var judgeScores = [];
+  var judges = {{{json judges}}};
+  var contestants = document.querySelectorAll('.tab-contestant-card');
+  var eventName = '{{event.name}}';
+
+  // Get all score inputs per judge per criteria
+  var allRows = document.querySelectorAll('.tab-contestant-card');
+  var scoresByJudge = {};
+
+  judges.forEach(function(j) { scoresByJudge[j.id] = { alias: j.alias, name: j.name, scores: [] }; });
+
+  // Parse scores from DOM
+  document.querySelectorAll('.tab-contestant-card').forEach(function(card) {
+    var cName = card.querySelector('[style*="text-bright"]')?.textContent?.trim() || '';
+    card.querySelectorAll('.tab-card-body .hiw-score-row, [data-judge-id]').forEach(function(row) {
+      var jid = row.dataset?.judgeId;
+      var score = parseFloat(row.dataset?.score);
+      var criteria = row.dataset?.criteria;
+      var maxScore = parseFloat(row.dataset?.max || 100);
+      var weight = parseFloat(row.dataset?.weight || 0);
+      if (jid && !isNaN(score) && criteria && scoresByJudge[jid]) {
+        scoresByJudge[jid].scores.push({ criteriaName: criteria, score: score, maxScore: maxScore, weight: weight, contestantName: cName });
+      }
+    });
+  });
+
+  // Use embedded JSON data instead
+  var contestantsData = {{{json contestants}}};
+  judgeScores = judges.map(function(j) {
+    var allScores = [];
+    contestantsData.forEach(function(c) {
+      c.criteriaScores.forEach(function(cr) {
+        cr.judgeEntries.forEach(function(e) {
+          if (e.judgeId === j.id && e.value !== null) {
+            allScores.push({ criteriaName: cr.criteriaName, score: e.value, maxScore: cr.maxScore, weight: cr.weight });
+          }
+        });
+      });
+    });
+    return { alias: j.alias, judgeName: j.name, scores: allScores };
+  }).filter(function(j) { return j.scores.length > 0; });
+
+  if (judgeScores.length < 2) {
+    btn.disabled = false;
+    btn.textContent = '🤖 AI Anomaly Check';
+    alert('Need at least 2 judges with scores to run AI analysis.');
+    return;
+  }
+
+  // Run analysis per contestant
+  var firstContestant = contestantsData[0];
+  if (!firstContestant) {
+    btn.disabled = false;
+    btn.textContent = '🤖 AI Anomaly Check';
+    return;
+  }
+
+  var perContestantScores = judgeScores.map(function(j) {
+    return {
+      alias: j.alias,
+      scores: (function() {
+        var arr = [];
+        firstContestant.criteriaScores.forEach(function(cr) {
+          cr.judgeEntries.forEach(function(e) {
+            if (e.judgeId === judges.find(jj => jj.alias === j.alias)?.id && e.value !== null) {
+              arr.push({ criteriaName: cr.criteriaName, score: e.value, maxScore: cr.maxScore, weight: cr.weight });
+            }
+          });
+        });
+        return arr;
+      })()
+    };
+  });
+
+  fetch('/api/ai/anomaly-detect', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': '{{csrfToken}}' },
+    body: JSON.stringify({
+      judgeScores: judgeScores,
+      eventName: eventName,
+      contestantName: firstContestant.name || 'All Contestants'
+    })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    btn.disabled = false;
+    btn.textContent = '🤖 AI Anomaly Check';
+    showAiResultModal(data);
+  })
+  .catch(function(err) {
+    btn.disabled = false;
+    btn.textContent = '🤖 AI Anomaly Check';
+    alert('AI analysis failed. Please try again.');
+  });
+}
+
+function showAiResultModal(data) {
+  // Remove existing modal
+  var old = document.getElementById('ai-modal');
+  if (old) old.remove();
+
+  var color = data.hasAnomaly ? '#ef4444' : '#10b981';
+  var icon = data.hasAnomaly ? '⚠️' : '✅';
+
+  var anomalyHtml = '';
+  if (data.anomalies && data.anomalies.length > 0) {
+    anomalyHtml = '<div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">';
+    data.anomalies.forEach(function(a) {
+      var sevColor = a.severity === 'high' ? '#ef4444' : '#f59e0b';
+      anomalyHtml += '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'
+        + '<span style="font-weight:800;color:#e2e8f0;font-size:12px">' + a.judge + ' — ' + a.criteria + '</span>'
+        + '<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(239,68,68,0.15);color:' + sevColor + '">' + (a.severity || 'medium').toUpperCase() + '</span>'
+        + '</div>'
+        + '<div style="font-size:11px;color:#94a3b8">Score: <strong style="color:#f1f5f9">' + a.score + '</strong> vs avg: <strong style="color:#f1f5f9">' + (a.average?.toFixed?.(1) || a.average) + '</strong> (deviation: <strong style="color:' + sevColor + '">' + (a.deviation?.toFixed?.(1) || a.deviation) + '</strong>)</div>'
+        + '<div style="font-size:11px;color:#64748b;margin-top:4px">' + (a.note || '') + '</div>'
+        + '</div>';
+    });
+    anomalyHtml += '</div>';
+  }
+
+  var modal = document.createElement('div');
+  modal.id = 'ai-modal';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px';
+  modal.innerHTML = '<div style="max-width:520px;width:100%;background:linear-gradient(145deg,#0d1424,#111827);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,0.6)">'
+    + '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">'
+    + '<div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:18px">🤖</div>'
+    + '<div><div style="font-weight:900;font-size:15px;color:#f1f5f9">AI Score Anomaly Analysis</div>'
+    + '<div style="font-size:11px;color:#64748b">Powered by Gemini AI • {{event.name}}</div></div></div>'
+    + '<div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:14px;margin-bottom:12px;border:1px solid;border-color:' + (data.hasAnomaly ? 'rgba(239,68,68,0.3)' : 'rgba(16,185,129,0.3)') + '">'
+    + '<div style="font-size:14px;font-weight:800;color:' + color + ';margin-bottom:6px">' + icon + ' ' + (data.hasAnomaly ? 'Anomalies Detected' : 'No Anomalies Detected') + '</div>'
+    + '<div style="font-size:12px;color:#94a3b8">' + (data.summary || '') + '</div></div>'
+    + anomalyHtml
+    + (data.recommendation ? '<div style="margin-top:12px;padding:12px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:10px;font-size:11px;color:#a5b4fc"><strong>💡 Recommendation:</strong> ' + data.recommendation + '</div>' : '')
+    + '<button onclick="document.getElementById(\'ai-modal\').remove()" style="margin-top:16px;width:100%;padding:10px;border-radius:10px;background:rgba(255,255,255,0.07);color:#94a3b8;font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,0.1);cursor:pointer">Close</button>'
+    + '</div>';
+  document.body.appendChild(modal);
+  modal.addEventListener('click', function(e) { if (e.target === modal) modal.remove(); });
 }
 </script>
 

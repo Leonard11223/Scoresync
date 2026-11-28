@@ -41,6 +41,19 @@ router.get('/api/csrf-token', requireAuth, (req, res) => {
   res.json({ csrfToken: res.locals.csrfToken || '' });
 });
 
+// ─── AI Score Anomaly Detection ───────────────────────────────────────────────
+router.post('/api/ai/anomaly-detect', requireAuth, requireRole('admin','organizer','tabulator'), async (req, res) => {
+  try {
+    const { judgeScores, eventName, contestantName } = req.body;
+    const { detectScoreAnomalies } = await import('../utils/aiAnomalyDetector.js');
+    const result = await detectScoreAnomalies({ judgeScores, eventName, contestantName });
+    res.json(result);
+  } catch (err) {
+    console.error('[AI anomaly route]', err);
+    res.status(500).json({ hasAnomaly: false, anomalies: [], summary: 'AI analysis failed.', recommendation: '' });
+  }
+});
+
 import { getNotifications } from "../controllers/notificationController.js";
 router.get("/api/notifications", requireAuth, getNotifications);
 
