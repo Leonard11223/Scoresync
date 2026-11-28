@@ -222,19 +222,20 @@
     font-size: 13px; color: rgba(148,163,184,0.8); cursor: pointer;
   }
   .auth-remember input[type="checkbox"] {
-    width: 16px; height: 16px;
+    width: 15px; height: 15px;
     accent-color: #7c3aed;
     cursor: pointer;
     appearance: none;
     -webkit-appearance: none;
     background: rgba(255,255,255,0.08);
-    border: 1.5px solid rgba(255,255,255,0.2);
+    border: 1.5px solid rgba(255,255,255,0.25);
     border-radius: 4px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
+    transition: all 0.15s ease;
     flex-shrink: 0;
+    min-height: unset !important;
   }
   .auth-remember input[type="checkbox"]:checked {
     background: #7c3aed;
@@ -243,14 +244,13 @@
   .auth-remember input[type="checkbox"]:checked::after {
     content: '';
     display: block;
-    width: 9px; height: 5px;
-    border-left: 2px solid white;
-    border-bottom: 2px solid white;
+    width: 8px; height: 4px;
+    border-left: 1.5px solid white;
+    border-bottom: 1.5px solid white;
     transform: rotate(-45deg) translateY(-1px);
   }
   .auth-remember input[type="checkbox"]:hover {
-    border-color: rgba(124,58,237,0.6);
-    background: rgba(124,58,237,0.1);
+    border-color: rgba(124,58,237,0.7);
   }
   .auth-forgot { font-size: 13px; color: rgba(167,139,250,0.9) !important; text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
   .auth-forgot:hover { color: #c4b5fd !important; }
