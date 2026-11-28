@@ -102,26 +102,22 @@
 <div id="page-loader" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;pointer-events:none;display:none;background:transparent"><div id="page-loader-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#4f46e5,#7c3aed,#06b6d4);background-size:200% 100%;border-radius:0 3px 3px 0;transition:width 0.2s ease"></div></div>
 
 <!-- ── Full-screen Loading Spinner (classic style) ── -->
-<div id="page-loader-spinner" aria-hidden="true" aria-live="polite" style="display:none;position:fixed;inset:0;z-index:9998;background:#000;flex-direction:column;align-items:center;justify-content:center;gap:20px">
-  <!-- Classic radial spinner using conic segments -->
-  <svg width="64" height="64" viewBox="0 0 64 64" style="animation:classicSpin 1s steps(12,end) infinite">
-    <g opacity="0.15" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(0)"/></g>
-    <g opacity="0.25" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(30)"/></g>
-    <g opacity="0.35" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(60)"/></g>
-    <g opacity="0.45" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(90)"/></g>
-    <g opacity="0.55" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(120)"/></g>
-    <g opacity="0.65" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(150)"/></g>
-    <g opacity="0.75" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(180)"/></g>
+<div id="page-loader-spinner" aria-hidden="true" aria-live="polite" style="display:none;position:fixed;inset:0;z-index:99998;background:#000;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+  <svg class="classic-spinner" width="64" height="64" viewBox="0 0 64 64" style="animation:classicSpinAnim 1s steps(12,end) infinite">
+    <g opacity="0.12" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(0)"/></g>
+    <g opacity="0.22" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(30)"/></g>
+    <g opacity="0.32" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(60)"/></g>
+    <g opacity="0.42" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(90)"/></g>
+    <g opacity="0.52" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(120)"/></g>
+    <g opacity="0.62" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(150)"/></g>
+    <g opacity="0.72" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(180)"/></g>
     <g opacity="0.80" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(210)"/></g>
-    <g opacity="0.85" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(240)"/></g>
-    <g opacity="0.90" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(270)"/></g>
-    <g opacity="0.95" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(300)"/></g>
+    <g opacity="0.87" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(240)"/></g>
+    <g opacity="0.92" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(270)"/></g>
+    <g opacity="0.96" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(300)"/></g>
     <g opacity="1.00" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(330)"/></g>
   </svg>
   <span style="font-size:12px;font-weight:700;color:white;letter-spacing:0.25em;text-transform:uppercase;font-family:monospace">LOADING...</span>
-  <style>
-    @keyframes classicSpin { to { transform: rotate(360deg); } }
-  </style>
 </div>
 
 <script>
