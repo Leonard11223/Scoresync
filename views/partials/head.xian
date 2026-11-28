@@ -6,7 +6,7 @@
   <link rel="manifest" href="/manifest.json"/>
   <link rel="apple-touch-icon" href="/icon.png?v=7"/>
   <link rel="icon" type="image/png" href="/icon.png?v=7"/>
-  <meta name="theme-color" content="#10b981"/>
+  <meta name="theme-color" content="#0d1f35"/>
   <!-- build: dc85e14 -->
   <meta name="mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>

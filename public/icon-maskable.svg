@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Dark navy background (fills entire square for maskable) -->
+  <rect width="512" height="512" fill="#0d1f35"/>
+
+  <!-- Logo centered and scaled to fit safe zone (80% = 410px, centered at 256,256) -->
+  <!-- Safe zone: 51px padding on each side = logo area 51..461 -->
+
+  <!-- Bar chart bars (scaled to fit center safe zone) -->
+  <!-- Original circle ~504px, bars roughly at x:38-152, scaled to fit 51-461 -->
+  <rect x="105" y="230" width="52" height="145" rx="8" fill="#1a56db"/>
+  <rect x="175" y="175" width="52" height="200" rx="8" fill="#1e6fdb"/>
+  <rect x="245" y="128" width="52" height="247" rx="8" fill="#2a85e8"/>
+  <rect x="315" y="95"  width="52" height="280" rx="8" fill="#3b9ff5"/>
+
+  <!-- White arrow swoosh -->
+  <path d="M100 225 Q190 155 300 115 L400 82" fill="none" stroke="white" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arrow head -->
+  <polyline points="378,65 400,82 383,104" fill="none" stroke="white" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- SCORESYNC text -->
+  <text x="256" y="430" text-anchor="middle"
+    font-family="Arial Black,Arial,sans-serif"
+    font-size="58" font-weight="900"
+    letter-spacing="6"
+    fill="white">SCORE<tspan fill="#3b9ff5">SYNC</tspan></text>
+</svg>
