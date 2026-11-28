@@ -5,6 +5,7 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 serviceAccountKey.json
+serviceAccountKey.json.json
 
 # AI tool folders
 .agents/
