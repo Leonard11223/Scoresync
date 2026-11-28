@@ -221,7 +221,37 @@
     display: flex; align-items: center; gap: 8px;
     font-size: 13px; color: rgba(148,163,184,0.8); cursor: pointer;
   }
-  .auth-remember input[type="checkbox"] { width: 16px; height: 16px; accent-color: #7c3aed; cursor: pointer; }
+  .auth-remember input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: #7c3aed;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+  .auth-remember input[type="checkbox"]:checked {
+    background: #7c3aed;
+    border-color: #7c3aed;
+  }
+  .auth-remember input[type="checkbox"]:checked::after {
+    content: '';
+    display: block;
+    width: 9px; height: 5px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg) translateY(-1px);
+  }
+  .auth-remember input[type="checkbox"]:hover {
+    border-color: rgba(124,58,237,0.6);
+    background: rgba(124,58,237,0.1);
+  }
   .auth-forgot { font-size: 13px; color: rgba(167,139,250,0.9) !important; text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
   .auth-forgot:hover { color: #c4b5fd !important; }
 
@@ -423,6 +453,14 @@
   [data-theme="light"] .input-icon { color: rgba(99,102,241,0.5); }
   [data-theme="light"] .input-icon-wrap:focus-within .input-icon { color: rgba(124,58,237,0.9); }
   [data-theme="light"] .auth-remember { color: rgba(71,85,105,0.9); }
+  [data-theme="light"] .auth-remember input[type="checkbox"] {
+    background: rgba(0,0,0,0.05);
+    border-color: rgba(0,0,0,0.2);
+  }
+  [data-theme="light"] .auth-remember input[type="checkbox"]:hover {
+    border-color: rgba(99,102,241,0.5);
+    background: rgba(99,102,241,0.08);
+  }
   [data-theme="light"] .auth-forgot { color: rgba(99,102,241,0.9) !important; }
   [data-theme="light"] .auth-forgot:hover { color: #7c3aed !important; }
   [data-theme="light"] .auth-footer p { color: rgba(71,85,105,0.7); }
