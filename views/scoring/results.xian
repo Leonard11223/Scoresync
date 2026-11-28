@@ -125,6 +125,9 @@
           <svg id="auto-reload-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           <span id="auto-reload-label">Auto: 15s</span>
         </button>
+        <button type="button" onclick="runResultsAiAnomaly()" id="results-ai-btn" class="btn-sm text-xs no-print flex-shrink-0" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:white;border:none">
+          🤖 AI Check
+        </button>
         {{/if}}
       </div>
     </div>
