@@ -1,26 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Dark navy background (fills entire square for maskable) -->
-  <rect width="512" height="512" fill="#0d1f35"/>
+  <!-- White rounded square background (OS will apply the rounding mask) -->
+  <rect width="512" height="512" fill="#ffffff"/>
 
-  <!-- Logo centered and scaled to fit safe zone (80% = 410px, centered at 256,256) -->
-  <!-- Safe zone: 51px padding on each side = logo area 51..461 -->
+  <!-- Subtle gradient background like real app icons -->
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0f4ff;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#e8eeff;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
 
-  <!-- Bar chart bars (scaled to fit center safe zone) -->
-  <!-- Original circle ~504px, bars roughly at x:38-152, scaled to fit 51-461 -->
-  <rect x="105" y="230" width="52" height="145" rx="8" fill="#1a56db"/>
-  <rect x="175" y="175" width="52" height="200" rx="8" fill="#1e6fdb"/>
-  <rect x="245" y="128" width="52" height="247" rx="8" fill="#2a85e8"/>
-  <rect x="315" y="95"  width="52" height="280" rx="8" fill="#3b9ff5"/>
+  <!-- Dark navy circle (the actual ScoreSync logo circle) -->
+  <!-- Centered at 256,256 with radius 196 — fits within safe zone -->
+  <circle cx="256" cy="256" r="196" fill="#0d1f35"/>
+
+  <!-- Bar chart bars inside the circle -->
+  <rect x="128" y="224" width="38" height="105" rx="6" fill="#1a56db"/>
+  <rect x="180" y="192" width="38" height="137" rx="6" fill="#2065e0"/>
+  <rect x="232" y="162" width="38" height="167" rx="6" fill="#2a7de8"/>
+  <rect x="284" y="136" width="38" height="193" rx="6" fill="#3b9ff5"/>
 
   <!-- White arrow swoosh -->
-  <path d="M100 225 Q190 155 300 115 L400 82" fill="none" stroke="white" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Arrow head -->
-  <polyline points="378,65 400,82 383,104" fill="none" stroke="white" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M124 220 Q196 160 280 128 L360 100" fill="none" stroke="white" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="342,86 360,100 346,118" fill="none" stroke="white" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- SCORESYNC text -->
-  <text x="256" y="430" text-anchor="middle"
+  <text x="256" y="395" text-anchor="middle"
     font-family="Arial Black,Arial,sans-serif"
-    font-size="58" font-weight="900"
-    letter-spacing="6"
+    font-size="40" font-weight="900"
+    letter-spacing="3"
     fill="white">SCORE<tspan fill="#3b9ff5">SYNC</tspan></text>
 </svg>

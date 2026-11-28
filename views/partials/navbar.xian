@@ -100,9 +100,28 @@
 
 <!-- ── Global Page Loading Indicator (must be inside body) ── -->
 <div id="page-loader" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;pointer-events:none;display:none;background:transparent"><div id="page-loader-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#4f46e5,#7c3aed,#06b6d4);background-size:200% 100%;border-radius:0 3px 3px 0;transition:width 0.2s ease"></div></div>
-<div id="page-loader-spinner" aria-hidden="true" aria-live="polite" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(7,11,24,0.75);backdrop-filter:blur(6px);flex-direction:column;align-items:center;justify-content:center;gap:16px">
-  <div style="width:52px;height:52px;border-radius:50%;border:3px solid rgba(99,102,241,0.2);border-top-color:#6366f1;animation:spin 0.7s linear infinite"></div>
-  <span style="font-size:12px;font-weight:700;color:#a5b4fc;letter-spacing:0.12em;text-transform:uppercase">Loading…</span>
+
+<!-- ── Full-screen Loading Spinner (classic style) ── -->
+<div id="page-loader-spinner" aria-hidden="true" aria-live="polite" style="display:none;position:fixed;inset:0;z-index:9998;background:#000;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+  <!-- Classic radial spinner using conic segments -->
+  <svg width="64" height="64" viewBox="0 0 64 64" style="animation:classicSpin 1s steps(12,end) infinite">
+    <g opacity="0.15" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(0)"/></g>
+    <g opacity="0.25" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(30)"/></g>
+    <g opacity="0.35" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(60)"/></g>
+    <g opacity="0.45" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(90)"/></g>
+    <g opacity="0.55" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(120)"/></g>
+    <g opacity="0.65" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(150)"/></g>
+    <g opacity="0.75" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(180)"/></g>
+    <g opacity="0.80" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(210)"/></g>
+    <g opacity="0.85" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(240)"/></g>
+    <g opacity="0.90" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(270)"/></g>
+    <g opacity="0.95" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(300)"/></g>
+    <g opacity="1.00" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(330)"/></g>
+  </svg>
+  <span style="font-size:12px;font-weight:700;color:white;letter-spacing:0.25em;text-transform:uppercase;font-family:monospace">LOADING...</span>
+  <style>
+    @keyframes classicSpin { to { transform: rotate(360deg); } }
+  </style>
 </div>
 
 <script>
