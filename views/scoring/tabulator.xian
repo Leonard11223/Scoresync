@@ -96,12 +96,12 @@
 
   <!-- -- Judge legend with completion status -- -->
   {{#if judges.length}}
-  <div class="rounded-2xl p-4 animate-fadeup-1" style="background:#0d1424;border:1px solid var(--border)">
+  <div class="rounded-2xl p-4 animate-fadeup-1" style="background:var(--bg-card);border:1px solid var(--border)">
     <div class="text-xs font-extrabold uppercase tracking-wider mb-3" style="color:var(--text-muted)">Judge Scoring Status</div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
       {{#each judges}}
       <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl"
-        style="background:rgba(255,255,255,0.04);border:1px solid {{#if done}}rgba(16,185,129,0.3){{else}}rgba(255,255,255,0.08){{/if}}">
+        style="background:var(--bg-card-hover);border:1px solid {{#if done}}rgba(16,185,129,0.3){{else}}var(--border-subtle){{/if}}">
         <span class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black text-white flex-shrink-0"
           style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">{{num}}</span>
         <div class="flex-1 min-w-0">
@@ -128,7 +128,7 @@
   <div class="space-y-3 animate-fadeup-2" id="tab-contestant-list">
     {{#each contestants}}
     <div class="rounded-2xl overflow-hidden tab-contestant-card"
-      style="background:#0d1424;border:1px solid var(--border)"
+      style="background:var(--bg-card);border:1px solid var(--border)"
       data-contestant-id="{{id}}">
 
       <!-- Contestant header (click to expand) -->
@@ -177,7 +177,7 @@
 
             <!-- Criteria header -->
             <div class="px-4 py-2.5 flex items-center justify-between gap-3"
-              style="background:rgba(255,255,255,0.04);border-bottom:1px solid var(--border-subtle)">
+              style="background:var(--bg-card-hover);border-bottom:1px solid var(--border-subtle)">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:{{color}}"></span>
                 <span class="font-extrabold text-xs truncate" style="color:var(--text-primary)">{{criteriaName}}</span>
@@ -274,7 +274,7 @@
 
   {{else}}
   <div class="rounded-2xl py-20 text-center px-4 animate-fadeup-1"
-    style="background:#0d1424;border:1px solid var(--border)">
+    style="background:var(--bg-card);border:1px solid var(--border)">
     <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
       style="background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.2)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>

@@ -8,7 +8,7 @@
   <span id="rt-event-id" data-event-id="{{event.id}}" data-judge-count="{{judgeCount}}" style="display:none"></span>
 
   <!-- -- TOP BAR -- -->
-  <div class="sticky top-0 z-20 no-print" style="background:rgba(6,11,24,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-subtle)">
+  <div class="sticky top-0 z-20 no-print" style="background:var(--bg-navbar);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-subtle)">
 
     <!-- Row 1: Event + judge info + ring -->
     <div class="judge-top-row px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
@@ -27,7 +27,7 @@
         </div><!-- /.min-w-0 -->
       </div>
       <div class="judge-top-actions flex items-center gap-2 flex-shrink-0">
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs" style="background:rgba(255,255,255,0.05);border:1px solid var(--border)">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs" style="background:var(--bg-card-sub);border:1px solid var(--border)">
           <svg id="completion-ring" width="28" height="28" viewBox="0 0 28 28">
             <circle cx="14" cy="14" r="10" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
             <circle id="ring-progress" cx="14" cy="14" r="10" fill="none" stroke="#c9a227" stroke-width="3"
@@ -36,7 +36,7 @@
           </svg>
           <span id="overall-pct" class="font-extrabold" style="color:var(--text-primary)">0%</span>
         </div>
-        <div id="judges-completion-wrap" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs" style="background:rgba(255,255,255,0.05);border:1px solid var(--border)">
+        <div id="judges-completion-wrap" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs" style="background:var(--bg-card-sub);border:1px solid var(--border)">
           <svg id="judges-ring" width="22" height="22" viewBox="0 0 22 22">
             <circle cx="11" cy="11" r="7" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2.5"/>
             <circle id="judges-ring-arc" cx="11" cy="11" r="7" fill="none" stroke="#34d399" stroke-width="2.5"
@@ -63,7 +63,7 @@
         {{#each categories}}
         <a href="/events/{{../event.id}}/scoring/{{id}}"
           class="flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition"
-          style="{{#if (eq id ../activeCategoryId)}}background:rgba(99,102,241,0.3);color:#c7d2fe;border:1px solid rgba(99,102,241,0.5){{else}}background:rgba(255,255,255,0.06);color:#64748b;border:1px solid rgba(255,255,255,0.1){{/if}}">
+          style="{{#if (eq id ../activeCategoryId)}}background:rgba(99,102,241,0.3);color:#c7d2fe;border:1px solid rgba(99,102,241,0.5){{else}}background:var(--bg-card-sub);color:var(--text-muted);border:1px solid var(--border){{/if}}">
           {{name}}
           {{#if scoreCount}}<span class="ml-1 text-[9px] font-black" style="color:#6ee7b7">&#10003;</span>{{/if}}
         </a>
@@ -75,7 +75,7 @@
         <svg class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input id="contestant-search" type="search" autocomplete="off" placeholder="Search contestant by name or number..."
           class="w-full rounded-xl pl-9 pr-3 py-2 text-xs outline-none"
-          style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--text-primary)"
+          style="background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary)"
           oninput="filterContestants(this.value)"
         />
       </div>
@@ -305,7 +305,7 @@
 </div>
 
 <!-- Sticky bottom nav bar (Prev / Next contestant) -->
-<div class="judge-bottom-nav fixed bottom-0 left-0 right-0 z-30 no-print" style="background:rgba(6,11,24,0.97);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,0.06);box-shadow:0 -4px 32px rgba(0,0,0,0.5)">
+<div class="judge-bottom-nav fixed bottom-0 left-0 right-0 z-30 no-print" style="background:var(--bg-navbar);backdrop-filter:blur(16px);border-top:1px solid var(--border-subtle);box-shadow:0 -4px 32px rgba(0,0,0,0.5)">
   <div class="judge-bottom-nav-inner max-w-screen-xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-3">
     <button type="button" id="btn-prev-contestant"
       class="btn-sm btn-sm-gray disabled:opacity-30"
@@ -1651,7 +1651,7 @@ main::-webkit-scrollbar { display:none; }
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         View Results
       </a>
-      <button onclick="window.location.href='/dashboard'" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;background:rgba(255,255,255,0.07);color:#94a3b8;font-weight:700;font-size:0.85rem;border:1px solid rgba(255,255,255,0.1);cursor:pointer">
+      <button onclick="window.location.href='/dashboard'" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;background:var(--bg-card-sub);color:var(--text-muted);font-weight:700;font-size:0.85rem;border:1px solid var(--border);cursor:pointer">
         Back to Dashboard
       </button>
     </div>

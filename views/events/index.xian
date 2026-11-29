@@ -86,7 +86,7 @@
           {{/if}}
         </div>
 
-        <div class="event-card-actions {{#if ../isAdmin}}{{#if (eq status 'ongoing')}}event-card-actions-three{{else}}{{#if (eq status 'upcoming')}}event-card-actions-three{{/if}}{{/if}}{{/if}} mt-4 pt-4" style="border-top:1px solid rgba(255,255,255,0.06)">
+        <div class="event-card-actions {{#if ../isAdmin}}{{#if (eq status 'ongoing')}}event-card-actions-three{{else}}{{#if (eq status 'upcoming')}}event-card-actions-three{{/if}}{{/if}}{{/if}} mt-4 pt-4" style="border-top:1px solid var(--border-subtle)">
           <a href="/events/{{id}}" class="btn-primary btn-sm justify-center py-2">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             View
@@ -245,5 +245,6 @@ document.addEventListener('DOMContentLoaded', function() {
   }, REFRESH_MS);
 })();
 </script>
-
+
+
 

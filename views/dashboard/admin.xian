@@ -110,7 +110,7 @@
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
       </div>
       <p class="kpi-number" style="color:var(--text-bright);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:2.5rem;font-weight:900;letter-spacing:-0.02em">{{totalEvents}}</p>
-      <p class="text-xs font-semibold mt-1" style="color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Total Events</p>
+      <p class="text-xs font-semibold mt-1" style="color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Total Events</p>
       <a href="/events" class="text-xs font-bold mt-2 inline-flex items-center gap-1" style="color:#34d399">
         View all <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
@@ -129,7 +129,7 @@
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
       </div>
       <p class="kpi-number" style="color:var(--text-bright);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:2.5rem;font-weight:900;letter-spacing:-0.02em">{{totalUsers}}</p>
-      <p class="text-xs font-semibold mt-1" style="color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Active Users</p>
+      <p class="text-xs font-semibold mt-1" style="color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Active Users</p>
       <a href="/users" class="text-xs font-bold mt-2 inline-flex items-center gap-1" style="color:#60a5fa">
         Manage <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
@@ -151,7 +151,7 @@
         </div>
       </div>
       <p class="kpi-number" style="color:var(--text-bright);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:2.5rem;font-weight:900;letter-spacing:-0.02em">{{ongoingCount}}</p>
-      <p class="text-xs font-semibold mt-1" style="color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Live Now</p>
+      <p class="text-xs font-semibold mt-1" style="color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Live Now</p>
       <a href="/events" class="text-xs font-bold mt-2 inline-flex items-center gap-1" style="color:#a78bfa">
         Open events <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
@@ -308,7 +308,7 @@
               <div class="text-xs font-bold" style="color:var(--text-primary)">Create Competition</div>
               <div class="text-[11px]" style="color:var(--text-faint)">New event &amp; venue</div>
             </div>
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.5" style="transition:transform 0.2s ease"><polyline points="9 18 15 12 9 6"/></svg>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--text-faint)" stroke-width="2.5" style="transition:transform 0.2s ease"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
 
           <a href="/events" class="flex items-center gap-3 p-3 rounded-xl transition"
@@ -323,7 +323,7 @@
               <div class="text-xs font-bold" style="color:var(--text-primary)">All Events</div>
               <div class="text-[11px]" style="color:var(--text-faint)">Contestants &amp; judges</div>
             </div>
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.5" style="transition:transform 0.2s ease"><polyline points="9 18 15 12 9 6"/></svg>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--text-faint)" stroke-width="2.5" style="transition:transform 0.2s ease"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
 
           <a href="/users" class="flex items-center gap-3 p-3 rounded-xl transition"
@@ -338,7 +338,7 @@
               <div class="text-xs font-bold" style="color:var(--text-primary)">User Management</div>
               <div class="text-[11px]" style="color:var(--text-faint)">Judges &amp; encoders</div>
             </div>
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.5" style="transition:transform 0.2s ease"><polyline points="9 18 15 12 9 6"/></svg>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--text-faint)" stroke-width="2.5" style="transition:transform 0.2s ease"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
 
           <a href="/admin/backup"
@@ -358,7 +358,7 @@
               <div class="text-xs font-bold" style="color:var(--text-primary)">Download Backup</div>
               <div class="text-[11px]" style="color:var(--text-faint)">Full JSON export</div>
             </div>
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.5" style="transition:transform 0.2s ease"><polyline points="9 18 15 12 9 6"/></svg>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--text-faint)" stroke-width="2.5" style="transition:transform 0.2s ease"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
 
         </div>

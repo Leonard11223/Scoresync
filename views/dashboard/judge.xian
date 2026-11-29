@@ -61,7 +61,7 @@
         </p>
       </div>
       <div class="flex items-center gap-3 flex-wrap flex-shrink-0 judge-hero-stats">
-        <div class="rounded-2xl px-5 py-4 text-center min-w-[90px]" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1)">
+        <div class="rounded-2xl px-5 py-4 text-center min-w-[90px]" style="background:var(--bg-card-sub);border:1px solid var(--border-subtle)">
           <div class="text-2xl font-black text-white">{{recentEvents.length}}</div>
           <div class="text-[10px] font-bold uppercase tracking-wider mt-0.5" style="color:rgba(196,181,253,0.7)">Events</div>
         </div>
@@ -88,8 +88,8 @@
         <div class="w-9 h-9 rounded-xl flex items-center justify-center mb-3 shadow" style="background:linear-gradient(135deg,#4f46e5,#6366f1)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </div>
-        <div class="font-extrabold text-sm mb-1" style="color:#e2e8f0">Pick an Event</div>
-        <p class="text-[11px] leading-relaxed" style="color:#64748b">Find an <span class="font-bold" style="color:#34d399">Ongoing</span> event assigned to you below.</p>
+        <div class="font-extrabold text-sm mb-1" style="color:var(--text-primary)">Pick an Event</div>
+        <p class="text-[11px] leading-relaxed" style="color:var(--text-muted)">Find an <span class="font-bold" style="color:#34d399">Ongoing</span> event assigned to you below.</p>
       </div>
 
       <!-- Arrow connector -->
@@ -99,8 +99,8 @@
         <div class="w-9 h-9 rounded-xl flex items-center justify-center mb-3 shadow" style="background:linear-gradient(135deg,#065f46,#10b981)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </div>
-        <div class="font-extrabold text-sm mb-1" style="color:#e2e8f0">Score Contestants</div>
-        <p class="text-[11px] leading-relaxed" style="color:#64748b">Enter scores for each contestant across all criteria � one at a time.</p>
+        <div class="font-extrabold text-sm mb-1" style="color:var(--text-primary)">Score Contestants</div>
+        <p class="text-[11px] leading-relaxed" style="color:var(--text-muted)">Enter scores for each contestant across all criteria � one at a time.</p>
       </div>
 
       <div class="step-card rounded-2xl p-4 relative overflow-hidden" data-step="3"
@@ -109,8 +109,8 @@
         <div class="w-9 h-9 rounded-xl flex items-center justify-center mb-3 shadow" style="background:linear-gradient(135deg,#78350f,#d97706)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
-        <div class="font-extrabold text-sm mb-1" style="color:#e2e8f0">Submit &amp; Done</div>
-        <p class="text-[11px] leading-relaxed" style="color:#64748b">Hit <span class="font-bold" style="color:#fbbf24">Submit Scores</span> when all contestants are scored. You're done.</p>
+        <div class="font-extrabold text-sm mb-1" style="color:var(--text-primary)">Submit &amp; Done</div>
+        <p class="text-[11px] leading-relaxed" style="color:var(--text-muted)">Hit <span class="font-bold" style="color:#fbbf24">Submit Scores</span> when all contestants are scored. You're done.</p>
       </div>
 
     </div>
@@ -134,7 +134,7 @@
           <svg class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           <input id="judge-event-search" type="search" autocomplete="off" placeholder="Search by event, venue, or type"
             class="w-full rounded-xl pl-10 pr-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-            style="background:#0a0f1e;border:1px solid rgba(255,255,255,0.1);color:var(--text-primary)">
+            style="background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary)">
         </label>
         <div class="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter events">
           <button type="button" data-event-filter="all" aria-pressed="true" class="judge-event-filter btn-sm btn-sm-indigo whitespace-nowrap">
@@ -192,7 +192,7 @@
               <div class="flex flex-wrap items-center gap-2 text-xs" style="color:var(--text-muted)">
                 {{#if venue}}<span class="flex items-center gap-1"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg>{{venue}}</span>{{/if}}
                 {{#if date}}<span class="flex items-center gap-1"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>{{date}}{{#if time}} at {{time}}{{/if}}</span>{{/if}}
-                <span class="capitalize px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(255,255,255,0.07);color:var(--text-secondary)">{{#if (eq type 'other')}}{{#if otherType}}{{otherType}}{{else}}Other{{/if}}{{else}}{{type}}{{/if}}</span>
+                <span class="capitalize px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:var(--bg-card-sub);color:var(--text-secondary)">{{#if (eq type 'other')}}{{#if otherType}}{{otherType}}{{else}}Other{{/if}}{{else}}{{type}}{{/if}}</span>
               </div>
 
               <!-- Contestant / criteria counts -->
@@ -226,7 +226,7 @@
                     {{myScoreCount}}/{{contestantCount}} contestants &nbsp;�&nbsp; {{completionPct}}%
                   </span>
                 </div>
-                <div class="h-2 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.07)">
+                <div class="h-2 rounded-full overflow-hidden" style="background:var(--bg-card-sub)">
                   <div class="h-full rounded-full transition-all duration-700"
                     style="width:{{completionPct}}%;background:{{#if (gte completionPct 100)}}linear-gradient(90deg,#059669,#34d399){{else}}linear-gradient(90deg,#6366f1,#8b5cf6){{/if}}"></div>
                 </div>
@@ -265,10 +265,10 @@
                       {{#each assignedSubEvents}}
                       <a href="/events/{{id}}/scoring"
                         class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-all hover:opacity-90"
-                        style="background:{{#if (eq status 'ongoing')}}rgba(16,185,129,0.12){{else}}rgba(255,255,255,0.05){{/if}};border:1px solid {{#if (eq status 'ongoing')}}rgba(16,185,129,0.3){{else}}rgba(255,255,255,0.08){{/if}};color:{{#if (eq status 'ongoing')}}#6ee7b7{{else}}#94a3b8{{/if}}">
+                        style="background:{{#if (eq status 'ongoing')}}rgba(16,185,129,0.12){{else}}var(--bg-card-sub){{/if}};border:1px solid {{#if (eq status 'ongoing')}}rgba(16,185,129,0.3){{else}}var(--border-subtle){{/if}};color:{{#if (eq status 'ongoing')}}#6ee7b7{{else}}var(--text-muted){{/if}}">
                         <span class="truncate">{{name}}</span>
                         <span class="flex items-center gap-1 flex-shrink-0 text-[10px] px-2 py-0.5 rounded-full font-bold capitalize"
-                          style="background:{{#if (eq status 'ongoing')}}rgba(16,185,129,0.15){{else}}rgba(255,255,255,0.07){{/if}};color:{{#if (eq status 'ongoing')}}#34d399{{else}}#64748b{{/if}}">
+                          style="background:{{#if (eq status 'ongoing')}}rgba(16,185,129,0.15){{else}}var(--bg-card-sub){{/if}};color:{{#if (eq status 'ongoing')}}#34d399{{else}}var(--text-muted){{/if}}">
                           {{#if (eq status 'ongoing')}}<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1 flex-shrink-0" style="animation:ping 1.5s infinite"></span>{{/if}}
                           {{status}}
                         </span>

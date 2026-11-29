@@ -60,7 +60,7 @@
       </div>
     </div>
     <!-- Action toolbar -->
-    <div class="px-4 py-3 flex flex-wrap items-center gap-2" style="border-top:1px solid var(--border);background:rgba(255,255,255,0.03);position:relative;overflow:visible;z-index:20">
+    <div class="px-4 py-3 flex flex-wrap items-center gap-2" style="border-top:1px solid var(--border);background:var(--bg-card-hover);position:relative;overflow:visible;z-index:20">
       {{#if isAdmin}}
 
       <!-- Primary actions &mdash; always visible -->
