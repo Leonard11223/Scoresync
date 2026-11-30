@@ -1,4 +1,4 @@
-﻿{{> head }}
+{{> head }}
 <style>
   /* -- Reset & base -- */
   *, *::before, *::after { box-sizing: border-box; }
@@ -1408,7 +1408,7 @@
   <div class="section-wrap relative z-10">
     <div class="max-w-2xl mx-auto text-center">
       <div class="w-16 h-16 rounded-2xl overflow-hidden mx-auto mb-8 shadow-2xl cta-logo-wrap" style="border:1px solid rgba(255,255,255,0.12);box-shadow:0 20px 48px rgba(0,0,0,0.5),0 0 0 1px rgba(255,255,255,0.08)">
-        <img src="/scoresync-logo.png — v=8" alt="ScoreSync" class="w-full h-full object-cover"/>
+        <img src="/icon.png" alt="ScoreSync" class="w-full h-full object-cover"/>
       </div>
       <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-5" style="color:#f8fafc;letter-spacing:-0.03em">
         Make your next event<br/>run perfectly.
@@ -1437,7 +1437,7 @@
       <div>
         <div class="flex items-center gap-2 mb-3">
           <div class="w-7 h-7 rounded-lg overflow-hidden flex-shrink-0" style="border:1px solid rgba(255,255,255,0.12)">
-            <img src="/scoresync-logo.png — v=8" alt="ScoreSync" class="w-full h-full object-cover"/>
+            <img src="/icon.png" alt="ScoreSync" class="w-full h-full object-cover"/>
           </div>
           <div class="footer-brand-name">ScoreSync</div>
         </div>
