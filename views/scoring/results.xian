@@ -1,4 +1,4 @@
-﻿{{> head }}
+{{> head }}
 <style>
 @media print {
   /* Hide nav, sidebar, toolbar, buttons */
@@ -121,7 +121,7 @@
           </button>
         </form>
         <!-- Auto-reload toggle for tabulator -->
-        <button id="auto-reload-btn" type="button" onclick="toggleAutoReload()" class="btn-sm btn-sm-teal text-xs no-print" title="Auto-reload results — right-click to change interval">
+        <button id="auto-reload-btn" type="button" onclick="toggleAutoReload()" class="btn-sm btn-sm-teal text-xs no-print" title="Auto-reload results ? right-click to change interval">
           <svg id="auto-reload-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           <span id="auto-reload-label">Auto: 15s</span>
         </button>
@@ -466,7 +466,7 @@
     <!-- Print title -->
     <div class="hidden print-show px-6 py-4 border-b border-slate-100">
       <div style="text-align:center;margin-bottom:6px">
-        <img src="/scoresync-logo.png — v=8" alt="ScoreSync" style="width:40px;height:40px;border-radius:50%;display:inline-block;margin-bottom:6px"/>
+        <img src="/scoresync-logo.png ? v=8" alt="ScoreSync" style="width:40px;height:40px;border-radius:50%;display:inline-block;margin-bottom:6px"/>
       </div>
       <h2 class="font-extrabold text-lg text-slate-900" style="text-align:center">{{event.name}}</h2>
       <p class="text-sm text-slate-500" style="text-align:center">Official Tabulation Sheet &bull; {{judgeCount}} Judge(s) &bull; Generated: <span id="print-date"></span></p>
@@ -1009,7 +1009,7 @@
   .tabulation-score { background: transparent !important; border: none !important; }
 }
 
-/* -- #3: Toolbar — icons only on very small screens -- */
+/* -- #3: Toolbar ? icons only on very small screens -- */
 @media (max-width: 520px) {
   .results-toolbar-actions .btn-sm {
     padding: 8px 10px !important;
@@ -1179,7 +1179,7 @@ document.getElementById("print-date") && (document.getElementById("print-date").
   window.addEventListener('resize',upd);
   upd();
 })();
-// #4 — Tabulation scroll hint
+// #4 ? Tabulation scroll hint
 (function() {
   var wrap = document.querySelector('.tabulation-scroll-wrapper');
   var scr  = document.querySelector('.tabulation-scroll');
@@ -1227,7 +1227,7 @@ document.getElementById("print-date") && (document.getElementById("print-date").
       {{/each}}
     </tbody>
   </table>
-  <div class="print-footer">ScoreSync — Official Competition Results &bull; {{event.name}} &bull; <span class="print-date-footer"></span></div>
+  <div class="print-footer">ScoreSync ? Official Competition Results &bull; {{event.name}} &bull; <span class="print-date-footer"></span></div>
 </div>
 
 <script>
@@ -1305,7 +1305,7 @@ function resultsLockConfirm() {
 
   window.toggleAutoReload = function(){
     if(!enabled){
-      // cycle interval on first click while off: 10 ? 15 ? 30 ? 60 — back
+      // cycle interval on first click while off: 10 ? 15 ? 30 ? 60 ? back
       // Actually just turn on at current interval; right-click cycles (handled below)
       setActive(true);
     } else {

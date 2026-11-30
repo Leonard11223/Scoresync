@@ -1,4 +1,4 @@
-﻿﻿<!-- ═══════════════════════════════════════════════
+﻿<!-- ═══════════════════════════════════════════════
      ScoreSync · Premium Digital Stage Timer
      ═══════════════════════════════════════════════ -->
 
@@ -53,13 +53,13 @@
       class="flex-1 min-w-[140px] px-3 py-2 rounded-xl text-xs font-bold focus:outline-none"
       style="background:#0d1424;color:#c7d2fe;border:1px solid rgba(99,102,241,0.25)">
       <optgroup label="Pageant" style="background:#0d1424">
-        <option value="60"  data-name="Q&A Round (1 min)" selected>Q&amp;A Round — 1:00</option>
-        <option value="180" data-name="Talent (3 mins)">Talent Showcase — 3:00</option>
-        <option value="90"  data-name="Runway (1.5 mins)">Runway / Casual — 1:30</option>
-        <option value="120" data-name="Evening Gown (2 mins)">Evening Gown — 2:00</option>
-        <option value="300" data-name="Speech (5 mins)">Speech / Platform — 5:00</option>
-        <option value="600" data-name="Intermission (10 mins)">Intermission — 10:00</option>
-        <option value="30"  data-name="Speed Round (30s)">Speed Round — 0:30</option>
+        <option value="60"  data-name="Q&A Round (1 min)" selected>Q&amp;A Round ? 1:00</option>
+        <option value="180" data-name="Talent (3 mins)">Talent Showcase ? 3:00</option>
+        <option value="90"  data-name="Runway (1.5 mins)">Runway / Casual ? 1:30</option>
+        <option value="120" data-name="Evening Gown (2 mins)">Evening Gown ? 2:00</option>
+        <option value="300" data-name="Speech (5 mins)">Speech / Platform ? 5:00</option>
+        <option value="600" data-name="Intermission (10 mins)">Intermission ? 10:00</option>
+        <option value="30"  data-name="Speed Round (30s)">Speed Round ? 0:30</option>
       </optgroup>
       <optgroup label="Custom" style="background:#0d1424">
         <option value="custom">Custom Duration…</option>
@@ -474,7 +474,7 @@ window.ScoreSyncTimer = (function () {
     // Subtext
     const sub = remaining<0?'Overtime':running?'Time Remaining':remaining===total?'Ready':'Paused';
     if(el('st-subtext')) el('st-subtext').textContent=sub;
-    const fsSt = remaining<0?'OVERTIME — Stage Exceeded':running?'Running · Spacebar to Pause':remaining===total?'Ready · Press Spacebar to Start':'Paused · Press Spacebar to Resume';
+    const fsSt = remaining<0?'OVERTIME ? Stage Exceeded':running?'Running · Spacebar to Pause':remaining===total?'Ready · Press Spacebar to Start':'Paused · Press Spacebar to Resume';
     if(el('st-fs-status')) el('st-fs-status').textContent=fsSt;
 
     // Overtime label

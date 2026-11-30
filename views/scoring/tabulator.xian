@@ -1,4 +1,4 @@
-﻿{{> head }}
+{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg">
 {{> navbar }}
 <div class="flex flex-1 overflow-hidden">
@@ -355,8 +355,8 @@ function tabLockConfirm() {
   var isLocked = {{#if locked}}true{{else}}false{{/if}};
   var title = isLocked ? 'Unlock Scoring' : 'Lock Scoring';
   var msg   = isLocked
-    ? 'Unlock scoring — Judges will be able to submit scores again.'
-    : 'Lock scoring — Judges will no longer be able to submit or edit scores.';
+    ? 'Unlock scoring ? Judges will be able to submit scores again.'
+    : 'Lock scoring ? Judges will no longer be able to submit or edit scores.';
   if (confirm(title + '\n\n' + msg)) {
     document.getElementById('tab-lock-form').submit();
   }

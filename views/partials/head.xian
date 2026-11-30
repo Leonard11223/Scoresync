@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <link rel="manifest" href="/manifest.json"/>
-  <link rel="apple-touch-icon" href="/icon.png — v=7"/>
-  <link rel="icon" type="image/png" href="/icon.png — v=7"/>
+  <link rel="apple-touch-icon" href="/icon.png ? v=7"/>
+  <link rel="icon" type="image/png" href="/icon.png ? v=7"/>
   <meta name="theme-color" content="#0d1f35"/>
   <!-- build: dc85e14 -->
   <meta name="mobile-web-app-capable" content="yes"/>
@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
-  <link rel="preload" href="/scoresync-logo.png — v=8" as="image">
+  <link rel="preload" href="/scoresync-logo.png ? v=8" as="image">
   <link rel="preload" href="/fa.embedded.css" as="style">
-  <link href="https://fonts.googleapis.com/css2 — family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2 ? family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <title>{{ title }} — ScoreSync</title>
   <!-- Anti-FOUC: apply theme before paint -->
   <script>
@@ -87,10 +87,10 @@
     *, *::before, *::after { font-family: 'Inter', sans-serif; box-sizing: border-box; }
     /* Prevent horizontal overflow at root level */
     html, body { overflow-x: hidden; max-width: 100vw; margin: 0; padding: 0; }
-    /* 80ms = ~1.5 frames at 120fps — instant-feel, no perceptible lag */
+    /* 80ms = ~1.5 frames at 120fps ? instant-feel, no perceptible lag */
     a, button { transition: background-color 80ms ease, color 80ms ease, border-color 80ms ease,
                              opacity 80ms ease, box-shadow 80ms ease, transform 80ms ease; }
-    /* Larger tap targets on mobile — 44px minimum per WCAG 2.5.5
+    /* Larger tap targets on mobile ? 44px minimum per WCAG 2.5.5
        Exclude absolutely-positioned utility buttons (eye toggle, collapse btn) */
     button:not(.no-min-h):not(#eyeBtn):not(#sidebar-collapse-btn):not([data-no-min]),
     a:not(.no-min-h),
@@ -123,9 +123,9 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
-    /* Prevent horizontal scroll at content level (not body — breaks mobile vertical scroll) */
+    /* Prevent horizontal scroll at content level (not body ? breaks mobile vertical scroll) */
     main { overflow-x: hidden; }
-    /* Active press feedback — only on nav/action buttons, not utility buttons */
+    /* Active press feedback ? only on nav/action buttons, not utility buttons */
     button:not(#eyeBtn):not(#sidebar-collapse-btn):not([data-no-scale]):active,
     a.btn-primary:active,
     a.btn-secondary:active,
@@ -145,7 +145,7 @@
       pointer-events: none !important;
     }
 
-    /* ── #6: Judge dashboard stat cards — stack on 380px ── */
+    /* ── #6: Judge dashboard stat cards ? stack on 380px ── */
     @media (max-width: 380px) {
       .judge-hero-stats > div {
         min-width: unset !important;
@@ -153,7 +153,7 @@
       }
     }
 
-    /* ── #7: Modals — scrollable on mobile ── */
+    /* ── #7: Modals ? scrollable on mobile ── */
     @media (max-width: 640px) {
       .modal-inner,
       #photo-modal-inner,
@@ -332,7 +332,7 @@
         display: flex;
         flex-direction: column;
       }
-      /* Collapsed icon-only state — desktop only */
+      /* Collapsed icon-only state ? desktop only */
       .sidebar.collapsed {
         width: 60px !important;
       }
@@ -451,7 +451,7 @@
     .fa-eye::before      { content:"\f06e"; }
     .fa-eye-slash::before{ content:"\f070"; }
 
-    /* ── Dark Buttons — Liquid Glass ── */
+    /* ── Dark Buttons ? Liquid Glass ── */
     .btn-primary {
       display:inline-flex; align-items:center; justify-content:center; gap:7px;
       padding:10px 24px; border-radius:999px; font-size:0.875rem; font-weight:600;
@@ -512,7 +512,7 @@
     .btn-sm-rose:hover   { background:rgba(225,29,72,0.25); }
     .btn-sm-teal   { background:rgba(20,184,166,0.15); color:#5eead4; border-color:rgba(20,184,166,0.3); }
     .btn-sm-teal:hover   { background:rgba(20,184,166,0.25); }
-    /* Solid color variants — for primary actions needing strong visual weight */
+    /* Solid color variants ? for primary actions needing strong visual weight */
     .btn-solid-green   { background:linear-gradient(135deg,#059669,#10b981); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(16,185,129,0.3); }
     .btn-solid-green:hover   { opacity:0.9; transform:translateY(-1px); }
     .btn-solid-blue    { background:linear-gradient(135deg,#1d4ed8,#3b82f6); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(37,99,235,0.3); }
@@ -523,7 +523,7 @@
     .btn-solid-gold:hover    { opacity:0.9; transform:translateY(-1px); }
     .btn-solid-rose    { background:linear-gradient(135deg,#be123c,#e11d48); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(225,29,72,0.3); }
     .btn-solid-rose:hover    { opacity:0.9; transform:translateY(-1px); }
-    /* Icon-only button — square, centered, no distortion from global min-height */
+    /* Icon-only button ? square, centered, no distortion from global min-height */
     .btn-icon {
       display:inline-flex; align-items:center; justify-content:center;
       width:36px; height:36px; min-height:36px !important; min-width:36px;
@@ -665,7 +665,7 @@
     .list-row { padding:13px 22px; border-top:1px solid rgba(255,255,255,0.05); transition:background 60ms ease; }
     .list-row:hover { background:rgba(255,255,255,0.04); }
 
-    /* ── Animations — snappy, no perceivable delay ── */
+    /* ── Animations ? snappy, no perceivable delay ── */
     @keyframes meshMove { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
     @keyframes fadeUp   { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
     @keyframes slideIn  { from{opacity:0;transform:translateX(-8px)} to{opacity:1;transform:translateX(0)} }
@@ -731,7 +731,7 @@
     ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius:99px; }
     ::-webkit-scrollbar-thumb:hover { background:#2563eb; }
 
-    /* ── Global input/select dark overrides — scoped to dark theme ── */
+    /* ── Global input/select dark overrides ? scoped to dark theme ── */
     [data-theme="dark"] .text-slate-800 { color: #e2e8f0 !important; }
     [data-theme="dark"] .text-slate-700 { color: #cbd5e1 !important; }
     [data-theme="dark"] .text-slate-600 { color: #94a3b8 !important; }
@@ -902,7 +902,7 @@
     /* ── Light mode: boost icon bg opacity and fix table header ── */
     [data-theme="light"] th { color: #475569 !important; background: #f1f5f9 !important; }
     [data-theme="light"] th svg { stroke: #475569 !important; }
-    /* Quick action icons — boost opacity in light */
+    /* Quick action icons ? boost opacity in light */
     [data-theme="light"] div[style*="background:rgba(16,185,129,0.12)"] { background: rgba(16,185,129,0.18) !important; }
     [data-theme="light"] div[style*="background:rgba(59,130,246,0.12)"]  { background: rgba(59,130,246,0.18) !important; }
     [data-theme="light"] div[style*="background:rgba(139,92,246,0.12)"]  { background: rgba(139,92,246,0.18) !important; }
@@ -937,7 +937,7 @@
 
     /* ── Global Page Loading Indicator ── */
     /* ── CLASSIC BLACK LOADING SPINNER ── */
-    #page-loader { display: none; } /* hide the top bar — using full overlay instead */
+    #page-loader { display: none; } /* hide the top bar ? using full overlay instead */
     #page-loader-bar { display: none; }
 
     #page-loader-spinner {
@@ -1031,7 +1031,7 @@
       }
     }
 
-    /* Restore collapse state on load — desktop only */
+    /* Restore collapse state on load ? desktop only */
     (function() {
       if (window.innerWidth >= 768 && localStorage.getItem('sidebarCollapsed') === '1') {
         const sidebar = document.getElementById('main-sidebar');
@@ -1099,7 +1099,7 @@
       if (document.readyState !== 'loading') stopLoader();
     })();
 
-    // Keep Vercel serverless function warm — ping every 15s to avoid cold starts
+    // Keep Vercel serverless function warm ? ping every 15s to avoid cold starts
     (function keepWarm() {
       fetch('/_health', { method: 'GET', cache: 'no-store' }).catch(() => {});
       setTimeout(keepWarm, 15000);
@@ -1115,7 +1115,7 @@
       });
     }
 
-    // Web Push — request permission and subscribe after user interaction
+    // Web Push ? request permission and subscribe after user interaction
     (function() {
       if (!('PushManager' in window) || !('serviceWorker' in navigator)) return;
       // Only on logged-in pages (not login/register/home)
@@ -1135,7 +1135,7 @@
       function subscribeToPush(reg) {
         reg.pushManager.getSubscription().then(function(existing) {
           if (existing) {
-            // Already subscribed — re-send to server in case it was lost
+            // Already subscribed ? re-send to server in case it was lost
             fetch('/api/push/subscribe', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
@@ -1172,10 +1172,10 @@
     // bfcache fix: when user navigates back to this page, check if still logged in
     window.addEventListener('pageshow', function(e) {
       if (e.persisted) {
-        // Skip on public pages — only check on authenticated pages
+        // Skip on public pages ? only check on authenticated pages
         var path = window.location.pathname;
         if (path === '/' || path === '/login' || path === '/register' || path === '/forgot-password') return;
-        // Page was restored from bfcache — verify session is still valid
+        // Page was restored from bfcache ? verify session is still valid
         fetch('/dashboard', { method: 'HEAD', cache: 'no-store', redirect: 'manual' })
           .then(r => { if (r.type === 'opaqueredirect' || r.status === 302 || r.url.includes('/login')) { window.location.replace('/login'); } })
           .catch(() => {});
@@ -1200,7 +1200,7 @@
           banner = document.createElement('div');
           banner.id = 'pwa-install-banner';
           banner.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);z-index:9990;min-width:300px;max-width:calc(100vw - 32px);border-radius:16px;padding:16px 20px;background:rgba(10,15,30,0.97);border:1px solid rgba(99,102,241,0.3);box-shadow:0 8px 32px rgba(0,0,0,0.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;gap:14px;transition:transform 0.4s cubic-bezier(0.16,1,0.3,1),opacity 0.4s ease;';
-          banner.innerHTML = '<img src="/scoresync-logo.png — v=8" style="width:40px;height:40px;border-radius:10px;flex-shrink:0" alt="ScoreSync"/>'
+          banner.innerHTML = '<img src="/scoresync-logo.png ? v=8" style="width:40px;height:40px;border-radius:10px;flex-shrink:0" alt="ScoreSync"/>'
             + '<div style="flex:1;min-width:0">'
             + '<div style="font-size:0.85rem;font-weight:800;color:#f1f5f9">Install ScoreSync</div>'
             + '<div style="font-size:0.72rem;color:#64748b;margin-top:2px">Add to home screen for quick access</div>'
@@ -1246,9 +1246,9 @@
     })();
   </script>
 
-  <!-- Framer-Motion-style animations — smooth edition -->
+  <!-- Framer-Motion-style animations ? smooth edition -->
   <style>
-    /* ─── Base keyframes — smooth, natural motion ─────────────────── */
+    /* ─── Base keyframes ? smooth, natural motion ─────────────────── */
     @keyframes fm-fadeUp {
       from { opacity:0; transform:translateY(32px) scale(0.98); }
       to   { opacity:1; transform:translateY(0)    scale(1);    }
@@ -1315,7 +1315,7 @@
       transform: scale(1) translateY(0);
     }
 
-    /* ─── Hover spring — smooth lift ─────────────────────────────── */
+    /* ─── Hover spring ? smooth lift ─────────────────────────────── */
     .fm-hover {
       transition:
         transform  0.35s cubic-bezier(0.34,1.4,0.64,1),
@@ -1752,7 +1752,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
   <!-- Global form submit spinner + nav overlay -->
   <script>
-// Global form submit spinner — disable button and show spinner on any form submit
+// Global form submit spinner ? disable button and show spinner on any form submit
 (function() {
   function attachFormSpinner(form) {
     if (form.dataset.ssSpinner) return;
@@ -1839,7 +1839,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <style>
-/* ══ LIGHT MODE — Global Overrides ══════════════════════════════════════════ */
+/* ══ LIGHT MODE ? Global Overrides ══════════════════════════════════════════ */
 [data-theme="light"] {
   color-scheme: light;
 }
@@ -1971,7 +1971,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 /* ══ PREMIUM LOADING ANIMATION ══════════════════════════════════════════════ */
 
-/* Top progress bar — thicker + vivid */
+/* Top progress bar ? thicker + vivid */
 
   100% { background-position: 300% 0%; }
 }

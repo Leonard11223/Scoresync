@@ -1,4 +1,4 @@
-﻿﻿<aside id="main-sidebar" class="sidebar flex flex-col shadow-2xl">
+﻿<aside id="main-sidebar" class="sidebar flex flex-col shadow-2xl">
 
   <!-- Brand -->
   <div class="px-4 flex-shrink-0 flex items-center justify-between" style="height:56px;border-bottom:1px solid rgba(255,255,255,0.08);box-shadow:0 0 16px rgba(52,211,153,0.2)">
@@ -198,7 +198,7 @@
 
   </nav>
 
-  <!-- User footer — sticky at bottom, always visible -->
+  <!-- User footer ? sticky at bottom, always visible -->
   <div class="sidebar-footer px-3 py-3 flex-shrink-0 mt-auto" style="border-top:1px solid var(--border);background:var(--bg-sidebar-foot)">
     <!-- User card -->
     <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl mb-2" style="background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(37,99,235,0.08))">
@@ -236,7 +236,7 @@
   .sidebar > nav { flex:1 1 0 !important; min-height:0 !important; overflow-y:auto !important; overscroll-behavior:contain; }
   .sidebar > .sidebar-footer { flex:0 0 auto !important; margin-top:auto; position:relative; z-index:1; }
 
-  /* Collapsed sidebar — desktop only */
+  /* Collapsed sidebar ? desktop only */
   @media (min-width: 768px) {
     .sidebar.collapsed { width: 64px !important; }
     .sidebar.collapsed .sidebar-label-text,
@@ -258,7 +258,7 @@
     .sidebar.collapsed .sidebar-signout span { display: none !important; }
   }
 
-  /* Mobile — sidebar is always a full-width overlay drawer, never collapsed */
+  /* Mobile ? sidebar is always a full-width overlay drawer, never collapsed */
   @media (max-width: 767px) {
     .sidebar { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-height: 100dvh; overflow: hidden; }
     .sidebar > .sidebar-footer { padding-bottom:max(0.75rem, env(safe-area-inset-bottom)); }

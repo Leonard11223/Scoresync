@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
@@ -6,7 +6,7 @@
   <title>{{event.name}} — Live Scoreboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2 — family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2 ? family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { font-family: 'Inter', sans-serif; box-sizing: border-box; }
     body { background: #020813; color: #e2e8f0; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
@@ -73,7 +73,7 @@
   <!-- Header -->
   <div class="flex-shrink-0 px-6 py-4 flex items-center justify-between mt-1" style="background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.07)">
     <div class="flex items-center gap-4">
-      <img src="/scoresync-logo.png — v=8" alt="ScoreSync" class="w-12 h-12 rounded-full shadow-xl" style="border:2px solid rgba(255,255,255,0.2)"/>
+      <img src="/scoresync-logo.png ? v=8" alt="ScoreSync" class="w-12 h-12 rounded-full shadow-xl" style="border:2px solid rgba(255,255,255,0.2)"/>
       <div>
         <div class="text-xs font-bold uppercase tracking-widest" style="color:#34d399">Live Scoreboard</div>
         <h1 class="text-2xl font-black tracking-tight text-white">{{event.name}}</h1>
@@ -236,7 +236,7 @@
 
   <!-- Footer -->
   <div class="flex-shrink-0 px-8 py-3 flex items-center justify-between text-xs" style="background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.06);color:var(--text-faint)">
-    <span>ScoreSync — Official Tabulation System</span>
+    <span>ScoreSync ? Official Tabulation System</span>
     <span>{{criteria.length}} criteria · {{judgeCount}} judge(s)</span>
   </div>
 

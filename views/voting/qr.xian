@@ -1,8 +1,8 @@
-﻿﻿{{> head }}
+﻿{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg">
   <header class="h-14 border-b flex items-center justify-between px-4 sm:px-6" style="background:#0d1424;border-bottom-color:rgba(255,255,255,0.06)">
     <a href="/" class="flex items-center gap-2">
-      <img src="/scoresync-logo.png — v=8" alt="ScoreSync" class="w-8 h-8 object-cover rounded-full" style="border:1.5px solid rgba(255,255,255,0.15)"/>
+      <img src="/scoresync-logo.png ? v=8" alt="ScoreSync" class="w-8 h-8 object-cover rounded-full" style="border:1.5px solid rgba(255,255,255,0.15)"/>
       <span class="font-black text-white text-sm tracking-tight">ScoreSync</span>
     </a>
     <a href="{{eventPath}}" class="btn-sm btn-sm-gray" aria-label="Back to event management">

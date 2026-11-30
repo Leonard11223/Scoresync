@@ -1,4 +1,4 @@
-﻿{{> head }}
+{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg">
 {{> navbar }}
 <div class="flex flex-1 overflow-hidden">
@@ -408,13 +408,13 @@
   // Also refresh immediately on load
   refreshCsrfTokens();
 
-  // Also refresh token on every form submit — fetch fresh token first
+  // Also refresh token on every form submit ? fetch fresh token first
   document.addEventListener('submit', function(e) {
     var form = e.target;
     if (!form || !form.querySelector('[name="_csrf"]')) return;
 
     var csrfInput = form.querySelector('[name="_csrf"]');
-    var currentToken = csrfInput — csrfInput.value : '';
+    var currentToken = csrfInput ? csrfInput.value : '';
 
     // If token looks stale (empty), prevent submit and reload
     if (!currentToken) {
