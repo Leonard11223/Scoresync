@@ -1,4 +1,4 @@
-{{> head }}
+﻿{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg">
 {{> navbar }}
 <div class="flex flex-1 overflow-hidden">
@@ -473,9 +473,9 @@
     if (refreshing) return;
     const remain = Math.max(0, Math.ceil((nextRefreshAt - Date.now()) / 1000));
     const idle = Date.now() - lastActivity >= REFRESH_MS;
-    if (idle) {                          // eligible to refresh ? steady green
+    if (idle) {                          // eligible to refresh — steady green
       dot.style.opacity = '1';
-    } else {                             // user active ? paused (dim grey)
+    } else {                             // user active — paused (dim grey)
       dot.style.background = '#64748b';
       dot.style.opacity = '.55';
     }

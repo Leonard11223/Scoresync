@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <link rel="manifest" href="/manifest.json"/>
-  <link rel="apple-touch-icon" href="/icon.png?v=7"/>
-  <link rel="icon" type="image/png" href="/icon.png?v=7"/>
+  <link rel="apple-touch-icon" href="/icon.png — v=7"/>
+  <link rel="icon" type="image/png" href="/icon.png — v=7"/>
   <meta name="theme-color" content="#0d1f35"/>
   <!-- build: dc85e14 -->
   <meta name="mobile-web-app-capable" content="yes"/>
@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
-  <link rel="preload" href="/scoresync-logo.png?v=8" as="image">
+  <link rel="preload" href="/scoresync-logo.png — v=8" as="image">
   <link rel="preload" href="/fa.embedded.css" as="style">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2 — family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <title>{{ title }} — ScoreSync</title>
   <!-- Anti-FOUC: apply theme before paint -->
   <script>
@@ -1051,16 +1051,11 @@
 
       function startLoader() {
         const loader = document.getElementById('page-loader');
-        if (loader) { loader.style.display = 'block'; loader.style.opacity = '1'; loader.classList.add('active'); }
-        if (bar) { bar.style.width = '0%'; bar.style.transition = 'none'; }
-        // Animate to 85% quickly, hold there until page loads
-        requestAnimationFrame(() => {
-          if (bar) { bar.style.transition = 'width 8s cubic-bezier(0.1,0.05,0.01,1)'; bar.style.width = '85%'; }
-        });
-        // Show spinner after 200ms for slow navigations
+        if (loader) { loader.style.display = 'none'; } // hide top bar
+        // Show full-screen spinner immediately
         spinnerTimer = setTimeout(() => {
           if (spinner) { spinner.style.display = 'flex'; }
-        }, 50);
+        }, 10);
       }
 
       function stopLoader() {
@@ -1204,7 +1199,7 @@
           banner = document.createElement('div');
           banner.id = 'pwa-install-banner';
           banner.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);z-index:9990;min-width:300px;max-width:calc(100vw - 32px);border-radius:16px;padding:16px 20px;background:rgba(10,15,30,0.97);border:1px solid rgba(99,102,241,0.3);box-shadow:0 8px 32px rgba(0,0,0,0.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;gap:14px;transition:transform 0.4s cubic-bezier(0.16,1,0.3,1),opacity 0.4s ease;';
-          banner.innerHTML = '<img src="/scoresync-logo.png?v=8" style="width:40px;height:40px;border-radius:10px;flex-shrink:0" alt="ScoreSync"/>'
+          banner.innerHTML = '<img src="/scoresync-logo.png — v=8" style="width:40px;height:40px;border-radius:10px;flex-shrink:0" alt="ScoreSync"/>'
             + '<div style="flex:1;min-width:0">'
             + '<div style="font-size:0.85rem;font-weight:800;color:#f1f5f9">Install ScoreSync</div>'
             + '<div style="font-size:0.72rem;color:#64748b;margin-top:2px">Add to home screen for quick access</div>'
@@ -1488,16 +1483,7 @@
   
     /* ══ GLOBAL UI/UX IMPROVEMENTS ══════════════════════════════════════════ */
 
-    /* ── Page Load Progress Bar ── */
-    #ss-page-progress {
-      position:fixed; top:0; left:0; right:0; height:4px; z-index:99999;
-      background:linear-gradient(90deg,#10b981,#6366f1,#3b82f6,#10b981);
-      background-size:200% 100%;
-      animation:ss-progress-gradient 2s linear infinite, progressGrow 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
-      transform-origin:left;
-      box-shadow:0 0 10px rgba(99,102,241,0.6),0 0 20px rgba(99,102,241,0.3);
-    }
-    @keyframes progressGrow { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+    /* top progress bar removed */ to{transform:scaleX(1)} }
     @keyframes progressPulse { 0%,100%{background-position:0% 0%} 50%{background-position:100% 0%} }
     @keyframes ss-progress-gradient { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
 
@@ -1747,20 +1733,6 @@ document.addEventListener('submit', async function(e) {
 {{! firebase-rt removed to reduce Firestore reads }}
 
 <script>
-// ── Page Load Progress Bar
-(function() {
-  var bar = document.createElement('div');
-  bar.id = 'ss-page-progress';
-  document.documentElement.appendChild(bar);
-  window.addEventListener('load', function() {
-    setTimeout(function() {
-      bar.style.opacity = '0';
-      bar.style.transition = 'opacity 0.4s ease';
-      setTimeout(function() { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400);
-    }, 300);
-  });
-})();
-
 // ── Auto-dismiss alerts after 5 seconds
 document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.alert-success, .alert-error').forEach(function(el) {
@@ -1840,20 +1812,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </head>
 
 <script>
-// ── Page Load Progress Bar ────────────────────────────────────────────────────
-(function() {
-  var bar = document.createElement('div');
-  bar.id = 'ss-page-progress';
-  document.documentElement.appendChild(bar);
-  window.addEventListener('load', function() {
-    setTimeout(function() {
-      bar.style.opacity = '0';
-      bar.style.transition = 'opacity 0.4s ease';
-      setTimeout(function() { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400);
-    }, 300);
-  });
-})();
-
 // ── Auto-dismiss alerts + page transitions ────────────────────────────────────
 document.addEventListener('DOMContentLoaded', function() {
   // Auto-dismiss alerts after 5 seconds
@@ -2013,19 +1971,7 @@ document.addEventListener('DOMContentLoaded', function() {
 /* ══ PREMIUM LOADING ANIMATION ══════════════════════════════════════════════ */
 
 /* Top progress bar — thicker + vivid */
-#ss-page-progress {
-  position: fixed !important;
-  top: 0 !important; left: 0 !important; right: 0 !important;
-  height: 4px !important;
-  z-index: 99999 !important;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4, #10b981, #6366f1) !important;
-  background-size: 300% 100% !important;
-  animation: progressMove 1.2s linear infinite, progressGrow 0.6s cubic-bezier(0.16,1,0.3,1) forwards !important;
-  transform-origin: left !important;
-  box-shadow: 0 0 16px rgba(99,102,241,0.8), 0 0 4px rgba(6,182,212,0.6) !important;
-}
-@keyframes progressMove {
-  0%   { background-position: 0% 0%; }
+
   100% { background-position: 300% 0%; }
 }
 @keyframes progressGrow {

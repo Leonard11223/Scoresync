@@ -1,9 +1,9 @@
-﻿{{> head }}
+﻿﻿{{> head }}
 <body class="min-h-screen" style="background:radial-gradient(ellipse at 50% -15%,rgba(37,99,235,0.28),transparent 48%),#080d19;color:var(--text-primary)">
 <header class="border-b" style="background:rgba(8,13,25,0.86);border-color:rgba(255,255,255,0.08)">
   <div class="max-w-6xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between">
     <a href="/" class="flex items-center gap-2.5" aria-label="ScoreSync home">
-      <img src="/scoresync-logo.png?v=8" alt="" class="w-9 h-9 object-cover rounded-xl" style="border:1px solid rgba(255,255,255,0.16)"/>
+      <img src="/scoresync-logo.png — v=8" alt="" class="w-9 h-9 object-cover rounded-xl" style="border:1px solid rgba(255,255,255,0.16)"/>
       <span class="font-black text-white tracking-tight">ScoreSync</span>
     </a>
     <span class="hidden sm:inline text-xs font-semibold tracking-wide" style="color:var(--text-secondary)">AUDIENCE VOTING</span>
@@ -170,13 +170,13 @@
           .then(function (data) {
             var votes = data.votes || {};
             var values = Object.keys(votes).map(function (id) { return Number(votes[id]) || 0; });
-            var max = values.length ? Math.max.apply(null, values) : 0;
+            var max = values.length — Math.max.apply(null, values) : 0;
             Object.keys(votes).forEach(function (id) {
               var count = Number(votes[id]) || 0;
               var countEl = document.getElementById('count-' + id);
               var barEl = document.getElementById('bar-' + id);
               if (countEl) countEl.textContent = count + (count === 1 ? ' vote' : ' votes');
-              if (barEl) barEl.style.width = (max ? Math.round(count / max * 100) : 0) + '%';
+              if (barEl) barEl.style.width = (max — Math.round(count / max * 100) : 0) + '%';
             });
           })
           .catch(function (error) { console.error(error); });

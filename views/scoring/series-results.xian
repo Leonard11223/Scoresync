@@ -1,4 +1,4 @@
-{{> head}}
+﻿{{> head}}
 <body class="min-h-screen flex flex-col ss-page-bg">
 {{> navbar}}
 <div class="flex flex-1 overflow-hidden">
@@ -332,8 +332,8 @@
           var key = c.name.trim().toLowerCase();
           var score = ser.scoreByName[key];
           var hasScore = (score !== undefined && score !== null);
-          td.textContent = hasScore ? score + '%' : '—';
-          td.classList.add(scoreClass(hasScore ? score : null));
+          td.textContent = hasScore — score + '%' : '—';
+          td.classList.add(scoreClass(hasScore — score : null));
           row.appendChild(td);
         });
         tbody.appendChild(row);

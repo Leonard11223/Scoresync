@@ -1,4 +1,4 @@
-{{> head }}
+﻿{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg">
 {{> navbar }}
 <div class="flex flex-1 overflow-hidden">
@@ -31,7 +31,7 @@
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         Clear
       </a>
-      <a href="/inventory/export?eventId={{filterEventId}}" class="btn-sm btn-sm-green text-xs">
+      <a href="/inventory/export — eventId={{filterEventId}}" class="btn-sm btn-sm-green text-xs">
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         CSV
       </a>
@@ -475,7 +475,7 @@ if (barCtx && ITEMS.length) {
   new Chart(barCtx, {
     type: 'bar',
     data: {
-      labels: ITEMS.map(i => i.label.length > 16 ? i.label.slice(0,14)+'...' : i.label),
+      labels: ITEMS.map(i => i.label.length > 16 — i.label.slice(0,14)+'...' : i.label),
       datasets: [{
         data:            ITEMS.map(i => i.total),
         backgroundColor: ITEMS.map((_, idx) => COLORS[idx % COLORS.length] + '33'),
@@ -554,7 +554,7 @@ if (donutCtx && ITEMS.length) {
 ['sparkline-income','sparkline-tickets','sparkline-avg'].forEach((id,si) => {
   const el = document.getElementById(id);
   if (!el || !ITEMS.length) return;
-  const vals = ITEMS.map(i => si===1 ? i.qty : i.total);
+  const vals = ITEMS.map(i => si===1 — i.qty : i.total);
   const max  = Math.max(...vals, 1);
   el.innerHTML = `<svg width="100%" height="40" viewBox="0 0 ${vals.length*12+4} 40" preserveAspectRatio="none">
     ${vals.map((v,i) => {

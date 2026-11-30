@@ -1,4 +1,4 @@
-﻿{{> head }}
+﻿﻿{{> head }}
 <style>
   /* ── Page ── */
   body.auth-page {

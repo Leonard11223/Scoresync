@@ -1,4 +1,4 @@
-{{> head }}
+﻿{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg">
 {{> navbar }}
 <div class="flex flex-1 overflow-hidden">
@@ -830,7 +830,7 @@
     flex-direction: row;
     gap: 12px;
   }
-  /* Small photo on mobile � just a card thumbnail */
+  /* Small photo on mobile — just a card thumbnail */
   .judge-photo-frame {
     width: 90px !important;
     min-width: 90px !important;
@@ -1277,7 +1277,7 @@ main::-webkit-scrollbar { display:none; }
 
     // Hidden compat elements
     const disp = panel.querySelector('.score-display');
-    if (disp) disp.textContent = val > 0 ? val : '--';
+    if (disp) disp.textContent = val > 0 — val : '--';
     const pctEl = panel.querySelector('.criteria-pct');
     if (pctEl) pctEl.textContent = Math.round(pct) + '%';
     const pctLbl = panel.querySelector('.criteria-pct-label');
@@ -1387,16 +1387,16 @@ main::-webkit-scrollbar { display:none; }
   /* -- submitContestant -- */
   window.submitContestant = async function(panelIdx) {
     const cp = document.querySelector('.contestant-panel[data-idx="' + panelIdx + '"]');
-    const inputs = cp ? cp.querySelectorAll('.score-input') : [];
+    const inputs = cp — cp.querySelectorAll('.score-input') : [];
     const empty = [...inputs].filter(n => !n.value || parseFloat(n.value) < 0);
     if (empty.length > 0) {
       // Highlight empty fields
       empty.forEach(n => {
         const panel = n.closest('.criteria-panel');
-        const entryEl = panel ? panel.querySelector('.score-entry-input') : null;
+        const entryEl = panel — panel.querySelector('.score-entry-input') : null;
         if (entryEl) entryEl.style.borderColor = 'rgba(239,68,68,0.8)';
       });
-      const _ok = await window.ssConfirm({ title: 'Empty Scores', message: empty.length + ' score(s) are empty. Submit anyway? Empty scores will count as 0.', ok: 'Submit Anyway', cancel: 'Go Back', type: 'warning' });
+      const _ok = await window.ssConfirm({ title: 'Empty Scores', message: empty.length + ' score(s) are empty. Submit anyway — Empty scores will count as 0.', ok: 'Submit Anyway', cancel: 'Go Back', type: 'warning' });
     if (!_ok) return;
     }
     try { localStorage.removeItem(storeKey); } catch(e) {}
@@ -1405,7 +1405,7 @@ main::-webkit-scrollbar { display:none; }
     if (nextIdx < totalContestants) {
       try { localStorage.setItem('ss_next_contestant_' + '{{event.id}}', nextIdx); } catch(e) {}
     }
-    // Check if this is the last contestant being scored � count already-scored panels
+    // Check if this is the last contestant being scored — count already-scored panels
     var _alreadyScored = 0;
     document.querySelectorAll('.contestant-panel').forEach(function(panel, pIdx) {
       if (pIdx === panelIdx) return; // the current one being submitted counts as scoring now
@@ -1677,11 +1677,11 @@ main::-webkit-scrollbar { display:none; }
     if (el) el.textContent = count;
     if (count <= 0) {
       clearInterval(timer);
-      window.location.href = '/dashboard?scored=1';
+      window.location.href = '/dashboard — scored=1';
     }
   }, 1000);
 })();
-</script>� modal is not dismissable by outside click
+</script>— modal is not dismissable by outside click
 </script>
 {{/if}}
 

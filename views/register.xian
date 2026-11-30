@@ -1,4 +1,4 @@
-﻿{{> head }}
+﻿﻿{{> head }}
 <style>
   /* ── Page ── */
   body.auth-page {
@@ -555,7 +555,7 @@ function checkPwdStrength() {
   var labels = ['Weak','Medium','Strong'];
   bar.style.width = (score * 33.3) + '%';
   bar.style.background = colors[score-1] || '#ef4444';
-  lbl.textContent = score > 0 ? labels[score-1] : '';
+  lbl.textContent = score > 0 — labels[score-1] : '';
   lbl.style.color = colors[score-1] || '#ef4444';
 }
 document.getElementById('passwordInput') && document.getElementById('passwordInput').addEventListener('input', checkPwdStrength);
