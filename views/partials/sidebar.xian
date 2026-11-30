@@ -221,7 +221,6 @@
     </div>
     <!-- Sign Out button -->
     <a href="/logout" class="sidebar-signout sidebar-label-text flex items-center justify-center gap-2 w-full py-2 rounded-xl text-xs font-bold transition"
-      onclick="showSignOutLoader()"
       style="color:rgba(252,165,165,0.85);background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.2)"
       onmouseover="this.style.background='rgba(239,68,68,0.15)';this.style.borderColor='rgba(239,68,68,0.4)'"
       onmouseout="this.style.background='rgba(239,68,68,0.07)';this.style.borderColor='rgba(239,68,68,0.2)'">

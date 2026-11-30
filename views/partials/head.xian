@@ -1082,6 +1082,7 @@
         const href = a.getAttribute('href') || '';
         if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
         if (href.startsWith('http') && !href.startsWith(location.origin)) return;
+        if (href === '/logout' || href.includes('logout')) return; // no spinner on logout
         startLoader();
       }, true);
 
