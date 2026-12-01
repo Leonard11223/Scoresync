@@ -222,18 +222,18 @@ export const forgotPassword = async (req, res) => {
 // ─── Logout ───────────────────────────────────────────────────────────────────
 
 export const logoutUser = async (req, res) => {
-  try { await signOut(auth); } catch (_) {}
-  // Clear session keys individually instead of setting to null
+  // Redirect immediately — don't wait for Firebase signOut or session destroy
+  res.setHeader('Clear-Site-Data', '"cache"');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
   if (req.session) {
     req.session.userId   = null;
     req.session.userName = null;
     req.session.userRole = null;
     req.session._flash   = {};
   }
-  // Prevent browser back-button from showing cached dashboard (bfcache)
-  res.setHeader('Clear-Site-Data', '"cache"');
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
   res.redirect("/login");
+  // Fire-and-forget Firebase signOut in the background
+  try { signOut(auth).catch(() => {}); } catch (_) {}
 };
 
 // ─── Helper ───────────────────────────────────────────────────────────────────
