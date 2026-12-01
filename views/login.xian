@@ -207,7 +207,7 @@
     display: flex; align-items: center; gap: 8px;
     font-size: 13px; color: rgba(148,163,184,0.8); cursor: pointer;
   }
-  .auth-remember input[type="checkbox"] { width: 16px; height: 16px; accent-color: #7c3aed; cursor: pointer; }
+  .auth-remember input[type="checkbox"] { width: 14px; height: 14px; accent-color: #7c3aed; cursor: pointer; flex-shrink: 0; }
   .auth-forgot { font-size: 13px; color: rgba(167,139,250,0.9) !important; text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
   .auth-forgot:hover { color: #c4b5fd !important; }
 
