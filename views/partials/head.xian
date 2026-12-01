@@ -1487,18 +1487,6 @@
     }
 
     /* ── Route transition shimmer overlay ── */
-    #ss-nav-overlay {
-      position: fixed; inset: 0; z-index: 9998;
-      background: var(--bg-overlay);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s ease;
-    }
-    #ss-nav-overlay.active {
-      opacity: 1;
-      pointer-events: none;
-    }
-
     /* ── Premium Status Badges ── */
     .badge-premium-green {
       display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;
@@ -1748,23 +1736,6 @@ document.addEventListener('submit', async function(e) {
     });
     obs.observe(document.body || document.documentElement, { childList: true, subtree: true });
   }
-})();
-// Navigation transition shimmer
-(function() {
-  var overlay = document.createElement('div');
-  overlay.id = 'ss-nav-overlay';
-  document.addEventListener('DOMContentLoaded', function() {
-    document.body.appendChild(overlay);
-    document.querySelectorAll('a[href]').forEach(function(a) {
-      var href = a.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('javascript') || href.startsWith('mailto') || a.target === '_blank') return;
-      a.addEventListener('click', function(e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-        overlay.classList.add('active');
-        setTimeout(function() { overlay.classList.remove('active'); }, 600);
-      });
-    });
-  });
 })();
   </script>
 </head>
