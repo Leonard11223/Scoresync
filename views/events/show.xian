@@ -1508,6 +1508,84 @@ window._onTimerEventEnd = function() {
 </div>
 {{/unless}}
 
+<!-- -- Assign Tabulator Modal -- -->
+{{#unless event.isEventSeries}}
+<div id="add-tabulator-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4"
+  style="background:rgba(0,0,0,0.7);backdrop-filter:blur(6px)">
+  <div class="rounded-2xl overflow-hidden shadow-2xl"
+    style="background:var(--bg-card);border:1px solid rgba(234,179,8,0.3);max-height:80vh;overflow-y:auto;width:min(300px,calc(100vw - 2rem));max-width:300px">
+    <div class="px-3 py-2 flex items-center justify-between"
+      style="border-bottom:1px solid var(--border);background:rgba(234,179,8,0.08)">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0"
+          style="background:linear-gradient(135deg,#b45309,#d97706)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-extrabold text-sm" style="color:var(--text-primary)">Assign Tabulator</h3>
+          <p class="text-[10px]" style="color:var(--text-muted)">Assign a tabulator to this event</p>
+        </div>
+      </div>
+      <button onclick="document.getElementById('add-tabulator-modal').classList.add('hidden')"
+        class="w-6 h-6 rounded-lg flex items-center justify-center transition hover:bg-white/10"
+        style="color:var(--text-muted);min-height:unset">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    {{#if assignedTabulators.length}}
+    <div class="px-3 pt-2">
+      <p class="text-[10px] font-bold uppercase tracking-wider mb-1.5" style="color:var(--text-muted)">Currently Assigned</p>
+      <div class="space-y-1 mb-2">
+        {{#each assignedTabulators}}
+        <div class="flex items-center justify-between px-2 py-1 rounded-lg" style="background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.18)">
+          <div class="flex items-center gap-1.5">
+            <div class="w-5 h-5 rounded-full flex items-center justify-center text-white text-[9px] font-black flex-shrink-0" style="background:linear-gradient(135deg,#b45309,#d97706)">{{name.[0]}}</div>
+            <div>
+              <div class="text-[11px] font-bold" style="color:var(--text-primary)">{{name}}</div>
+              <div class="text-[9px]" style="color:var(--text-muted)">{{email}}</div>
+            </div>
+          </div>
+          <form method="POST" action="/events/{{../event.id}}/tabulators/{{id}}/remove" class="inline">
+            <input type="hidden" name="_csrf" value="{{csrfToken}}">
+            <button type="submit" class="text-[9px] font-bold px-2 py-0.5 rounded-md" style="background:rgba(239,68,68,0.12);color:#fca5a5;border:1px solid rgba(239,68,68,0.2);min-height:unset">Remove</button>
+          </form>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+
+    <form method="POST" action="/events/{{event.id}}/tabulators/assign" class="px-3 py-2 space-y-2">
+      <input type="hidden" name="_csrf" value="{{csrfToken}}">
+      {{#if availableTabulators.length}}
+      <p class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--text-muted)">Add Tabulator</p>
+      <select name="tabulatorId" required class="form-input-bare w-full" style="font-size:0.8rem;min-height:unset;height:32px">
+        <option value="">— Select a tabulator —</option>
+        {{#each availableTabulators}}
+        <option value="{{id}}">{{name}} ({{email}})</option>
+        {{/each}}
+      </select>
+      <div class="flex gap-2 pt-0.5 justify-end">
+        <button type="button" onclick="document.getElementById('add-tabulator-modal').classList.add('hidden')" class="btn-secondary px-3" style="min-height:unset;height:30px;font-size:0.72rem">Cancel</button>
+        <button type="submit" class="btn-primary px-4" style="min-height:unset;height:30px;font-size:0.72rem;background:linear-gradient(135deg,#b45309,#d97706)">
+          Assign Tabulator
+        </button>
+      </div>
+      {{else}}
+      <div class="py-3 text-center text-xs" style="color:var(--text-faint)">
+        All tabulators are already assigned, or no tabulator accounts exist yet.
+        <br><a href="/users" class="font-semibold mt-1 inline-block" style="color:#fcd34d">Create tabulator accounts →</a>
+      </div>
+      <div class="flex justify-end pb-1">
+        <button type="button" onclick="document.getElementById('add-tabulator-modal').classList.add('hidden')" class="btn-secondary px-4" style="min-height:unset;height:34px;font-size:0.8rem">Close</button>
+      </div>
+      {{/if}}
+    </form>
+  </div>
+</div>
+{{/unless}}
+
 <!-- -- Dropdown content (portaled to body via JS to avoid overflow clipping) -- -->
 <div id="admin-more-content" data-dropdown class="dropdown-menu-premium" style="display:none">
   <div class="dropdown-section-label">Event Settings</div>
@@ -1517,6 +1595,10 @@ window._onTimerEventEnd = function() {
   {{#unless event.isEventSeries}}
   <button type="button" onclick="openAddJudgeModal();closeDropdown('admin-more')" class="dropdown-item w-full text-left">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Assign Judge</button>
+  {{/unless}}
+  {{#unless event.isEventSeries}}
+  <button type="button" onclick="openAddTabulatorModal();closeDropdown('admin-more')" class="dropdown-item w-full text-left">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Assign Tabulator</button>
   {{/unless}}
   <a href="/events/{{event.id}}/criteria" class="dropdown-item">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Scoring Criteria</a>
@@ -1707,6 +1789,15 @@ function closeAddJudgeModal() {
 }
 document.getElementById('add-judge-modal').addEventListener('click', function(e) {
   if (e.target === this) closeAddJudgeModal();
+});
+
+// Tabulator modal
+function openAddTabulatorModal() {
+  const m = document.getElementById('add-tabulator-modal');
+  if (m) m.classList.remove('hidden');
+}
+document.getElementById('add-tabulator-modal') && document.getElementById('add-tabulator-modal').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.add('hidden');
 });
 </script>
 

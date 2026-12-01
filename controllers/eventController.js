@@ -327,6 +327,14 @@ export const showEvent = async (req, res) => {
     // Unassigned judges (available to assign)
     const availableJudges = allJudges.filter(j => !assignedJudgeIds.includes(j.id));
 
+    // Load tabulators for assignment
+    const allTabulators = usersSnap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .filter(u => u.role === 'tabulator' && u.status !== 'pending');
+    const assignedTabulatorIds = ev.assignedTabulators || [];
+    const assignedTabulators = allTabulators.filter(t => assignedTabulatorIds.includes(t.id));
+    const availableTabulators = allTabulators.filter(t => !assignedTabulatorIds.includes(t.id));
+
     res.render("events/show", {
       title:       ev.name,
       event:       ev,
@@ -343,6 +351,9 @@ export const showEvent = async (req, res) => {
       allJudges,
       assignedJudges,
       availableJudges,
+      allTabulators,
+      assignedTabulators,
+      availableTabulators,
       userName:    req.session.userName,
       userRole:    req.session.userRole,
       userInitial: (req.session.userName || "U")[0].toUpperCase(),
@@ -540,7 +551,7 @@ export const assignJudge = async (req, res) => {
   }
 };
 
-// --- Remove judge from event --------------------------------------------------
+// --- Remove judge from event ----------------------------------------------------
 export const removeJudge = async (req, res) => {
   const { id, judgeId } = req.params;
   try {
@@ -555,6 +566,53 @@ export const removeJudge = async (req, res) => {
   } catch (err) {
     console.error(err);
     req.flash("error_msg", "Failed to remove judge.");
+    res.redirect(`/events/${id}`);
+  }
+};
+
+// --- Assign tabulator to event -----------------------------------------------
+export const assignTabulator = async (req, res) => {
+  const { id } = req.params;
+  const { tabulatorId } = req.body;
+  try {
+    if (!tabulatorId) {
+      req.flash("error_msg", "Please select a tabulator.");
+      return res.redirect(`/events/${id}`);
+    }
+    const evSnap = await getDoc(doc(db, EVENTS, id));
+    if (!evSnap.exists()) return res.redirect("/events");
+    const current = evSnap.data().assignedTabulators || [];
+    if (current.includes(tabulatorId)) {
+      req.flash("error_msg", "This tabulator is already assigned to the event.");
+      return res.redirect(`/events/${id}`);
+    }
+    await updateDoc(doc(db, EVENTS, id), {
+      assignedTabulators: [...current, tabulatorId],
+    });
+    req.flash("success_msg", "Tabulator assigned successfully.");
+    res.redirect(`/events/${id}`);
+  } catch (err) {
+    console.error(err);
+    req.flash("error_msg", "Failed to assign tabulator.");
+    res.redirect(`/events/${id}`);
+  }
+};
+
+// --- Remove tabulator from event ---------------------------------------------
+export const removeTabulator = async (req, res) => {
+  const { id, tabulatorId } = req.params;
+  try {
+    const snap = await getDoc(doc(db, EVENTS, id));
+    if (!snap.exists()) return res.redirect("/events");
+    const current = snap.data().assignedTabulators || [];
+    await updateDoc(doc(db, EVENTS, id), {
+      assignedTabulators: current.filter(t => t !== tabulatorId),
+    });
+    req.flash("success_msg", "Tabulator removed from event.");
+    res.redirect(`/events/${id}`);
+  } catch (err) {
+    console.error(err);
+    req.flash("error_msg", "Failed to remove tabulator.");
     res.redirect(`/events/${id}`);
   }
 };

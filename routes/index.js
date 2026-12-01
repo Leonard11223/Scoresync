@@ -130,6 +130,7 @@ import {
   listEvents, createEventPage, storeEvent,
   showEvent, editEventPage, updateEvent, deleteEvent, updateEventStatus,
   assignJudge, removeJudge, toggleResultsLock, duplicateEvent,
+  assignTabulator, removeTabulator,
 } from "../controllers/eventController.js";
 
 router.get( "/events",                requireAuth,                                      listEvents);
@@ -142,6 +143,8 @@ router.post("/events/:id/status",     requireAuth, requireRole("admin","organize
 router.post("/events/:id/delete",     requireAuth, requireRole("admin","organizer"),     deleteEvent);
 router.post("/events/:id/judges/assign",          requireAuth, requireRole("admin","organizer"), assignJudge);
 router.post("/events/:id/judges/:judgeId/remove", requireAuth, requireRole("admin","organizer"), removeJudge);
+router.post("/events/:id/tabulators/assign",          requireAuth, requireRole("admin","organizer"), assignTabulator);
+router.post("/events/:id/tabulators/:tabulatorId/remove", requireAuth, requireRole("admin","organizer"), removeTabulator);
 router.post("/events/:id/duplicate",              requireAuth, requireRole("admin","organizer"), duplicateEvent);
 
 // ─── Contestants (admin, organizer & encoder can mutate) ──────────────────────
