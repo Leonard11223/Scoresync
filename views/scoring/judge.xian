@@ -1,4 +1,4 @@
-{{> head }}
+﻿{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg">
 {{> navbar }}
 <div class="flex flex-1 overflow-hidden">
@@ -830,7 +830,7 @@
     flex-direction: row;
     gap: 12px;
   }
-  /* Small photo on mobile � just a card thumbnail */
+  /* Small photo on mobile - just a card thumbnail */
   .judge-photo-frame {
     width: 90px !important;
     min-width: 90px !important;
@@ -1405,7 +1405,7 @@ main::-webkit-scrollbar { display:none; }
     if (nextIdx < totalContestants) {
       try { localStorage.setItem('ss_next_contestant_' + '{{event.id}}', nextIdx); } catch(e) {}
     }
-    // Check if this is the last contestant being scored � count already-scored panels
+    // Check if this is the last contestant being scored - count already-scored panels
     var _alreadyScored = 0;
     document.querySelectorAll('.contestant-panel').forEach(function(panel, pIdx) {
       if (pIdx === panelIdx) return; // the current one being submitted counts as scoring now
@@ -1681,7 +1681,7 @@ main::-webkit-scrollbar { display:none; }
     }
   }, 1000);
 })();
-</script>� modal is not dismissable by outside click
+</script>- modal is not dismissable by outside click
 </script>
 {{/if}}
 

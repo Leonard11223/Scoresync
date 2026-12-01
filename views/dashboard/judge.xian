@@ -1,4 +1,4 @@
-﻿{{> head }}
+﻿﻿{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg">
 {{> navbar }}
 <div class="flex flex-1 overflow-hidden">
@@ -57,7 +57,7 @@
           Welcome, <span style="background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent">{{userName}}</span>
         </h1>
         <p class="text-sm font-medium" style="color:rgba(196,181,253,0.7)">
-          {{#if isTabulator}}Review and correct scores for any event from this panel.{{else}}Score your assigned events below � work through one contestant at a time.{{/if}}
+          {{#if isTabulator}}Review and correct scores for any event from this panel.{{else}}Score your assigned events below - work through one contestant at a time.{{/if}}
         </p>
       </div>
       <div class="flex items-center gap-3 flex-wrap flex-shrink-0 judge-hero-stats">
@@ -74,7 +74,7 @@
   </div>
 
   {{#unless isTabulator}}
-  <!-- -- How It Works � 3-step flow -- -->
+  <!-- -- How It Works - 3-step flow -- -->
   <div class="fm-fade-up fm-delay-2">
     <div class="flex items-center gap-2 mb-3 px-1">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -100,7 +100,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </div>
         <div class="font-extrabold text-sm mb-1" style="color:var(--text-primary)">Score Contestants</div>
-        <p class="text-[11px] leading-relaxed" style="color:var(--text-muted)">Enter scores for each contestant across all criteria � one at a time.</p>
+        <p class="text-[11px] leading-relaxed" style="color:var(--text-muted)">Enter scores for each contestant across all criteria - one at a time.</p>
       </div>
 
       <div class="step-card rounded-2xl p-4 relative overflow-hidden" data-step="3"
@@ -223,7 +223,7 @@
                 <div class="flex justify-between text-[10px] mb-1.5" style="color:var(--text-muted)">
                   <span>Your progress</span>
                   <span class="font-extrabold" style="color:{{#if (gte completionPct 100)}}#34d399{{else}}var(--text-primary){{/if}}">
-                    {{myScoreCount}}/{{contestantCount}} contestants &nbsp;�&nbsp; {{completionPct}}%
+                    {{myScoreCount}}/{{contestantCount}} contestants &nbsp;-&nbsp; {{completionPct}}%
                   </span>
                 </div>
                 <div class="h-2 rounded-full overflow-hidden" style="background:var(--bg-card-sub)">
@@ -391,7 +391,7 @@
       </div>
       <div>
         <div class="text-xs font-bold mb-0.5" style="color:#fca5a5">Locked Events</div>
-        <p class="text-[11px] leading-relaxed" style="color:var(--text-faint)">When scoring is locked by the admin, scores are read-only � no edits allowed.</p>
+        <p class="text-[11px] leading-relaxed" style="color:var(--text-faint)">When scoring is locked by the admin, scores are read-only - no edits allowed.</p>
       </div>
     </div>
   </div>
