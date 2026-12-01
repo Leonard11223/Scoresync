@@ -107,6 +107,20 @@
     /* Smooth image rendering */
     img { image-rendering: -webkit-optimize-contrast; max-width: 100%; height: auto; }
 
+    /* ── Crop white border from icon.png logo ── */
+    img[src*="icon.png"] {
+      transform: scale(1.14);
+      border-radius: 9999px;
+    }
+    /* Clip overflow on the parent so scale doesn't bleed out */
+    a img[src*="icon.png"],
+    div img[src*="icon.png"] {
+      display: block;
+    }
+    .auth-logomark img[src*="icon.png"] {
+      transform: scale(1.12);
+    }
+
     /* â”€â”€ #5: Sidebar overlay smooth animation â”€â”€ */
     #sidebar-overlay {
       transition: opacity 0.2s ease !important;
