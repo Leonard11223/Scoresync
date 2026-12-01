@@ -4,6 +4,18 @@ import {
   setDoc, updateDoc, addDoc, serverTimestamp, orderBy, query, where,
 } from "firebase/firestore";
 import { sanitizeText } from "../utils/sanitize.js";
+
+// ── Helper: check if tabulator is assigned to this event ─────────────────────
+function checkTabulatorAssigned(ev, req, res) {
+  if (req.session.userRole !== 'tabulator') return true; // only check for tabulator role
+  const assigned = ev.assignedTabulators || [];
+  if (!assigned.includes(req.session.userId)) {
+    req.flash("error_msg", "You are not assigned as tabulator for this event.");
+    res.redirect("/dashboard");
+    return false;
+  }
+  return true;
+}
 import { applyAutoStatus } from "../utils/autoStatus.js";
 import { sortContestantsByNumber } from "../utils/contestantOrder.js";
 
@@ -707,6 +719,8 @@ export const toggleScoreLock = async (req, res) => {
   try {
     const eSnap = await getDoc(doc(db, "events", eventId));
     if (!eSnap.exists()) return res.redirect("/events");
+    // Check tabulator assignment
+    if (!checkTabulatorAssigned({ ...eSnap.data(), id: eSnap.id }, req, res)) return;
     const locked = !eSnap.data().scoringLocked;
     await updateDoc(doc(db, "events", eventId), { scoringLocked: locked });
     req.flash("success_msg", locked ? "Scoring locked. Judges can no longer submit scores." : "Scoring unlocked. Judges can now submit scores.");
@@ -1381,6 +1395,9 @@ export const tabulatorUpdateScore = async (req, res) => {
       req.flash("error_msg", "Event not found.");
       return res.redirect("/events");
     }
+    // Check tabulator assignment
+    if (!checkTabulatorAssigned({ ...eSnap.data(), id: eSnap.id }, req, res)) return;
+
     if (eSnap.data().scoringLocked) {
       req.flash("error_msg", "Scoring is locked. No edits are allowed.");
       return res.redirect(`/events/${eventId}/tabulator`);
@@ -1440,6 +1457,9 @@ export const exportAuditLog = async (req, res) => {
     if (!eSnap.exists()) return res.status(404).send("Event not found.");
 
     const ev = { id: eSnap.id, ...eSnap.data() };
+    // Check tabulator assignment
+    if (!checkTabulatorAssigned(ev, req, res)) return;
+
     const contestantMap = {};
     cSnap.docs.forEach(d => { contestantMap[d.id] = d.data().name || d.id; });
     const criteriaMap = {};
@@ -1485,6 +1505,8 @@ export const seriesOverallResults = async (req, res) => {
       return res.redirect(`/events/${eventId}`);
     }
     const parentEv = { id: eventId, ...parentSnap.data() };
+    // Check tabulator assignment
+    if (!checkTabulatorAssigned(parentEv, req, res)) return;
 
     // Get all sub-events
     const subSnap = await getDocs(query(collection(db, 'events'), where('parentEventId', '==', eventId)));
