@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "toolbar": false,
   "crons": [
     {
       "path": "/api/cron/event-status",
