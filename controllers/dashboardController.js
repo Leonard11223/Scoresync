@@ -169,14 +169,22 @@ export const dashboardPage = async (req, res) => {
 
     if (role === "admin")     return res.render("dashboard/admin",     viewData);
     if (role === "judge" || role === "tabulator") {
+      // For tabulator: only show events they are assigned to
+      const eventsToShow = role === "tabulator"
+        ? recentEvents.filter(ev => {
+            const assigned = ev.assignedTabulators || [];
+            return assigned.includes(req.session.userId);
+          })
+        : recentEvents;
+
       // Show all events to judges so they can find ongoing scoring assignments.
       await Promise.all(
-        recentEvents
+        eventsToShow
           .filter(ev => ev.date && ev.status !== "cancelled")
           .map(ev => applyAutoStatus(ev.id, ev))
       );
       const judgeEvents = await Promise.all(
-        recentEvents.map(async (ev) => {
+        eventsToShow.map(async (ev) => {
           try {
             const [cSnap, crSnap, catSnap, sSnap] = await Promise.all([
               getDocs(collection(db, "events", ev.id, "contestants")),

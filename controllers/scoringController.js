@@ -419,7 +419,7 @@ export const resultsPage = async (req, res) => {
     // Check if tabulator is assigned to this event
     if (req.session.userRole === 'tabulator') {
       const assignedTabulators = ev.assignedTabulators || [];
-      if (assignedTabulators.length > 0 && !assignedTabulators.includes(req.session.userId)) {
+      if (!assignedTabulators.includes(req.session.userId)) {
         req.flash("error_msg", "You are not assigned as tabulator for this event.");
         return res.redirect("/dashboard");
       }
@@ -1246,7 +1246,7 @@ export const tabulatorScoringPage = async (req, res) => {
     // Check if tabulator is assigned to this event
     if (req.session.userRole === 'tabulator') {
       const assignedTabulators = ev.assignedTabulators || [];
-      if (assignedTabulators.length > 0 && !assignedTabulators.includes(req.session.userId)) {
+      if (!assignedTabulators.includes(req.session.userId)) {
         req.flash("error_msg", "You are not assigned as tabulator for this event.");
         return res.redirect("/dashboard");
       }
