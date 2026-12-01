@@ -27,6 +27,7 @@
   <style>
     /* â”€â”€ Fix 300ms tap delay on all mobile browsers â”€â”€ */
     html { touch-action: manipulation; margin: 0; padding: 0; background: var(--bg-page); scroll-behavior: smooth; }
+    body { scroll-behavior: smooth; }
     body { margin: 0 !important; padding: 0 !important; background: var(--bg-page) !important; gap: 0 !important; line-height: 1.6 !important; }
     nav, header { margin-top: 0 !important; padding-top: 0 !important; }
     * { -webkit-tap-highlight-color: transparent; }
@@ -82,7 +83,7 @@
       min-height: 44px;
       touch-action: manipulation;
     }
-    :focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; border-radius: 8px; box-shadow: 0 0 0 4px rgba(99,102,241,0.15); }
+    :focus-visible { outline: none; }
 
     /* â”€â”€ Smooth scrolling + touch â”€â”€ */
     html { -webkit-tap-highlight-color: transparent; background: #0f1117; }
@@ -1540,9 +1541,21 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 5000);
   });
 
-  // Add page transition class to main
-  var main = document.querySelector('main');
-  if (main) main.classList.add('ss-page-transition');
+  // Add page transition class to main on every load
+  function applyPageTransition() {
+    var main = document.querySelector('main');
+    if (!main) return;
+    main.classList.remove('ss-page-transition');
+    // force reflow so animation restarts
+    void main.offsetWidth;
+    main.classList.add('ss-page-transition');
+  }
+  applyPageTransition();
+
+  // Also re-apply on bfcache restore (back/forward)
+  window.addEventListener('pageshow', function(e) {
+    if (e.persisted) applyPageTransition();
+  });
 });
 </script>
   <!-- Global form submit spinner + nav overlay -->
