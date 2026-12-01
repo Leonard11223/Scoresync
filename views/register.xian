@@ -3,7 +3,7 @@
   /* ── Page ── */
   body.auth-page {
     min-height: 100vh; min-height: 100svh;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; align-items: flex-start; justify-content: center;
     padding: 24px 16px;
     position: relative; isolation: isolate;
     overflow-y: auto; overflow-x: hidden;
@@ -363,12 +363,13 @@
 <div class="auth-bg-particles" id="auth-particles"></div>
 <div class="auth-loader" id="auth-loader"><div class="auth-loader-bar" id="auth-loader-bar"></div></div>
 
-<body class="auth-page" style="overflow-x:hidden">
-<!-- Loading overlay -->
+<!-- Centered loading overlay -->
 <div id="auth-spin-overlay" style="display:none;position:fixed;inset:0;z-index:99999;background:#000;flex-direction:column;align-items:center;justify-content:center;gap:20px">
   <div class="ss-loader"></div>
   <span style="font-size:12px;font-weight:700;color:white;letter-spacing:0.25em;text-transform:uppercase;font-family:monospace">LOADING...</span>
 </div>
+
+<body class="auth-page" style="overflow-x:hidden">
 <div class="auth-shell fm-fade-up">
 
   <div class="auth-logomark">
