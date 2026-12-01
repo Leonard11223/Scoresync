@@ -1,4 +1,5 @@
 ﻿{{> head }}
+<body class="auth-page" style="overflow-x:hidden">
 <style>
   /* ── Page ── */
   body.auth-page {
@@ -369,7 +370,6 @@
   <span style="font-size:12px;font-weight:700;color:white;letter-spacing:0.25em;text-transform:uppercase;font-family:monospace">LOADING...</span>
 </div>
 
-<body class="auth-page" style="overflow-x:hidden">
 <div class="auth-shell fm-fade-up">
 
   <div class="auth-logomark">
