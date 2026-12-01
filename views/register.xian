@@ -227,7 +227,7 @@
     border-radius: 14px; font-size: 14px; font-weight: 700;
     color: #fff; border: none; cursor: pointer;
     background: linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #3b82f6 100%);
-    box-shadow: 0 6px 24px rgba(124,58,237,0.45), 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
     transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
     display: flex; align-items: center; justify-content: center; gap: 8px;
     letter-spacing: 0.02em;
@@ -240,7 +240,7 @@
     transform: skewX(-20deg);
     transition: left 0.55s cubic-bezier(0.16,1,0.3,1);
   }
-  .auth-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(124,58,237,0.55), 0 4px 12px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .auth-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25); }
   .auth-btn:hover::before { left: 150%; }
   .auth-btn:active { transform: translateY(0); transition-duration: 0.1s; }
   .auth-btn.loading { opacity: 0.8; cursor: not-allowed; pointer-events: none; }
