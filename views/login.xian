@@ -560,6 +560,22 @@ document.querySelectorAll('.auth-card form').forEach(function(f){
     if(btn){btn.classList.add('loading');var t=btn.querySelector('.btn-text');if(t)t.textContent=btn.dataset.loading||'Please wait...';}
   });
 });
+// ── Show overlay on any internal link click (tabs, back to home, etc.) ──
+document.addEventListener('click', function(e) {
+  var a = e.target.closest('a');
+  if (!a) return;
+  if (a.getAttribute('target') === '_blank') return;
+  if (a.hasAttribute('download')) return;
+  var href = a.getAttribute('href') || '';
+  if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+  if (href.startsWith('http') && !href.startsWith(location.origin)) return;
+  var overlay = document.getElementById('auth-spin-overlay');
+  if (overlay) overlay.style.display = 'flex';
+}, true);
+window.addEventListener('pageshow', function() {
+  var overlay = document.getElementById('auth-spin-overlay');
+  if (overlay) overlay.style.display = 'none';
+});
 // ── Floating particles ──
 (function(){
   var wrap=document.getElementById('auth-particles');
