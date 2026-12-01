@@ -897,7 +897,7 @@
     // Keep Vercel serverless function warm â€” ping every 15s to avoid cold starts
     (function keepWarm() {
       fetch('/_health', { method: 'GET', cache: 'no-store' }).catch(() => {});
-      setTimeout(keepWarm, 15000);
+      setTimeout(keepWarm, 60000);
     })();
     // Register Service Worker for PWA
     if ('serviceWorker' in navigator) {

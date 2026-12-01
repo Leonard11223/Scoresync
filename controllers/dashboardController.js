@@ -2,7 +2,6 @@ import { db } from "../models/firebaseConfig.js";
 import {
   collection, getDocs, getDoc, doc, updateDoc, query, orderBy, limit, where,
 } from "firebase/firestore";
-import { applyAutoStatus } from "../utils/autoStatus.js";
 
 export const dashboardPage = async (req, res) => {
   let role = req.session.userRole;
@@ -11,17 +10,7 @@ export const dashboardPage = async (req, res) => {
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');
   try {
-    // Re-sync role from Firestore in case session is stale
-    if (req.session.userId) {
-      const freshSnap = await getDoc(doc(db, "users", req.session.userId));
-      if (freshSnap.exists()) {
-        const freshRole = freshSnap.data().role;
-        if (freshRole && freshRole !== role) {
-          req.session.userRole = freshRole;
-          role = freshRole;
-        }
-      }
-    }
+    // Role is already in session (set by injectUser middleware); no extra Firestore read needed.
     // Load all events for judges, but only recent events for other roles.
     const eventsQuery = role === "judge" || role === "tabulator"
       ? query(collection(db, "events"), orderBy("createdAt", "desc"))
@@ -75,12 +64,7 @@ export const dashboardPage = async (req, res) => {
         getDocs(collection(db, "events")),
         getDocs(collection(db, "users")),
       ]);
-      // Run auto-status on all events first
       const allEvs = evSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      await Promise.all(
-        allEvs.filter(e => e.date && e.status !== 'cancelled')
-              .map(e => applyAutoStatus(e.id, e))
-      );
       totalEvents  = evSnap.size;
       ongoingCount = allEvs.filter(e => e.status === 'ongoing').length;
 
@@ -112,15 +96,6 @@ export const dashboardPage = async (req, res) => {
 
     // Organizer: load ongoing events + judges list
     if (role === "organizer") {
-      // First: run auto-status on all events so Firestore is up-to-date
-      const allEvForStatus = await getDocs(query(collection(db, "events")));
-      await Promise.all(
-        allEvForStatus.docs
-          .map(d => ({ id: d.id, ...d.data() }))
-          .filter(e => e.date && e.status !== 'cancelled')
-          .map(e => applyAutoStatus(e.id, e))
-      );
-
       const [ongoingSnap, allEvSnap, usersSnap] = await Promise.all([
         getDocs(query(collection(db, "events"), where("status", "==", "ongoing"))),
         getDocs(collection(db, "events")),
@@ -178,9 +153,9 @@ export const dashboardPage = async (req, res) => {
         const assignedSubEventParents = new Set();
         for (const ev of recentEvents) {
           if (ev.isEventSeries && ev.subEvents && ev.subEvents.length > 0) {
-            for (const subId of ev.subEvents) {
-              try {
-                const subSnap = await getDoc(doc(db, "events", subId));
+            try {
+              const subSnaps = await Promise.all(ev.subEvents.map(sid => getDoc(doc(db, "events", sid))));
+              for (const subSnap of subSnaps) {
                 if (subSnap.exists()) {
                   const subAssigned = subSnap.data().assignedTabulators || [];
                   if (subAssigned.includes(tabulatorId)) {
@@ -188,8 +163,8 @@ export const dashboardPage = async (req, res) => {
                     break;
                   }
                 }
-              } catch (_) {}
-            }
+              }
+            } catch (_) {}
           }
         }
         eventsToShow = recentEvents.filter(ev => {
@@ -203,11 +178,6 @@ export const dashboardPage = async (req, res) => {
       }
 
       // Show all events to judges so they can find ongoing scoring assignments.
-      await Promise.all(
-        eventsToShow
-          .filter(ev => ev.date && ev.status !== "cancelled")
-          .map(ev => applyAutoStatus(ev.id, ev))
-      );
       const judgeEvents = await Promise.all(
         eventsToShow.map(async (ev) => {
           try {

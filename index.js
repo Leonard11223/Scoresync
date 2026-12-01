@@ -34,6 +34,12 @@ const staticOpts = {
 app.use(express.static(path.join(__dirname, "public"), staticOpts));
 app.use(express.static(path.join(process.cwd(), "public"), staticOpts));
 
+// ─── Health / keep-warm ping — registered BEFORE all middleware for zero overhead ──
+app.get("/_health", (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ status: "ok" });
+});
+
 // ─── Session (cookie-based — survives Vercel cold starts, no server store) ───
 app.use(cookieSession({
   name:     "ss_sid",
@@ -161,12 +167,6 @@ app.use((req, res, next) => {
   next();
 });
 app.use("/", router);
-
-// ─── Health / keep-warm ping (hit this every 25s from client to avoid cold starts) ──
-app.get("/_health", (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  res.json({ status: "ok", ts: Date.now(), env: process.env.NODE_ENV || "production", vercel: !!process.env.VERCEL });
-});
 
 // ─── 404 handler ─────────────────────────────────────────────────────────────
 app.use((req, res) => {

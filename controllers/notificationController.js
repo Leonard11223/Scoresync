@@ -1,5 +1,5 @@
 import { db } from "../models/firebaseConfig.js";
-import { collection, getDocs, getDoc, doc } from "firebase/firestore";
+import { collection, getDocs, getDoc, doc, query, where, limit } from "firebase/firestore";
 
 // ── GET /api/notifications ────────────────────────────────────────────────────
 // Role-specific alerts for all logged-in users
@@ -9,11 +9,9 @@ export const getNotifications = async (req, res) => {
     const userId = req.session.userId;
     const alerts = [];
 
-    // Load ongoing events
-    const evSnap = await getDocs(collection(db, "events"));
-    const ongoingEvents = evSnap.docs
-      .map(d => ({ id: d.id, ...d.data() }))
-      .filter(e => e.status === "ongoing");
+    // Load ongoing events (filtered at query level)
+    const evSnap = await getDocs(query(collection(db, "events"), where("status", "==", "ongoing"), limit(20)));
+    const ongoingEvents = evSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
     for (const ev of ongoingEvents) {
       // Filter by role

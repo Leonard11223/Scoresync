@@ -3,7 +3,7 @@ import { getFinanceSummary } from "./financeController.js";
 import {
   collection, addDoc, getDocs, getDoc, doc,
   updateDoc, deleteDoc, query, orderBy, serverTimestamp,
-  arrayUnion, arrayRemove, where,
+  arrayUnion, arrayRemove, where, limit,
 } from "firebase/firestore";
 import { applyAutoStatus } from "../utils/autoStatus.js";
 import { sanitizeText } from "../utils/sanitize.js";
@@ -24,12 +24,6 @@ export const listEvents = async (req, res) => {
     const events = snap.docs
       .map(d => ({ id: d.id, ...d.data() }))
       .filter(e => !e.parentEventId);
-
-    await Promise.all(
-      events
-        .filter(e => e.date && e.status !== 'cancelled')
-        .map(e => applyAutoStatus(e.id, e))
-    );
 
     res.render("events/index", {
       title:       "Events",
@@ -275,13 +269,15 @@ export const showEvent = async (req, res) => {
       } catch (e) { console.error('Sub-events fetch error:', e); }
     }
 
-    const [cSnap, crSnap, finance, usersSnap, auditSnap] = await Promise.all([
+    const [cSnap, crSnap, finance, judgeSnap, tabSnap, auditSnap] = await Promise.all([
       getDocs(collection(db, EVENTS, req.params.id, "contestants")),
       getDocs(collection(db, EVENTS, req.params.id, "criteria")),
       getFinanceSummary(req.params.id),
-      getDocs(collection(db, "users")),
+      getDocs(query(collection(db, "users"), where("role", "==", "judge"))),
+      getDocs(query(collection(db, "users"), where("role", "==", "tabulator"))),
       getDocs(collection(db, EVENTS, req.params.id, "audit_log")),
     ]);
+    const usersSnap = { docs: [...judgeSnap.docs, ...tabSnap.docs] };
     // Strip Base64 photo data — send only a flag; photos are loaded via /api/contestant-photo
     const contestants = sortContestantsByNumber(cSnap.docs.map(d => {
       const data = d.data();
