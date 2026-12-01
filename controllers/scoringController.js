@@ -416,6 +416,15 @@ export const resultsPage = async (req, res) => {
 
     const ev          = { id: eSnap.id, ...eSnap.data() };
 
+    // Check if tabulator is assigned to this event
+    if (req.session.userRole === 'tabulator') {
+      const assignedTabulators = ev.assignedTabulators || [];
+      if (assignedTabulators.length > 0 && !assignedTabulators.includes(req.session.userId)) {
+        req.flash("error_msg", "You are not assigned as tabulator for this event.");
+        return res.redirect("/dashboard");
+      }
+    }
+
     // Results lock: judges see a locked page if resultsLocked is true
     if (ev.resultsLocked && req.session.userRole === 'judge') {
       return res.render("scoring/results", {
@@ -1233,6 +1242,15 @@ export const tabulatorScoringPage = async (req, res) => {
 
     const ev = { id: eSnap.id, ...eSnap.data() };
     const locked = ev.scoringLocked || false;
+
+    // Check if tabulator is assigned to this event
+    if (req.session.userRole === 'tabulator') {
+      const assignedTabulators = ev.assignedTabulators || [];
+      if (assignedTabulators.length > 0 && !assignedTabulators.includes(req.session.userId)) {
+        req.flash("error_msg", "You are not assigned as tabulator for this event.");
+        return res.redirect("/dashboard");
+      }
+    }
 
     const contestants = sortContestantsByNumber(cSnap.docs.map(d => ({ id: d.id, ...d.data() })));
     const criteria = Array.isArray(crSnap) ? crSnap : crSnap.docs.map((d,i)=>({id:d.id,...d.data(),color:CRITERIA_COLORS[i%CRITERIA_COLORS.length]}));

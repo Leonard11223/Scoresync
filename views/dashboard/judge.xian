@@ -1,4 +1,4 @@
-{{> head }}
+﻿{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg">
 {{> navbar }}
 <div class="flex flex-1 overflow-hidden">
@@ -168,7 +168,7 @@
         {{#if (eq status 'ongoing')}}
         <div class="flex items-center gap-2 px-5 pt-3 pb-0">
           <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" style="animation:ping 1.5s cubic-bezier(0,0,.2,1) infinite"></span>
-          <span class="text-[10px] font-extrabold uppercase tracking-widest" style="color:#34d399">Live � Scoring Open</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest" style="color:#34d399">LIVE • SCORING OPEN</span>
         </div>
         {{/if}}
 
