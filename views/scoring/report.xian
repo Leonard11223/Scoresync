@@ -270,7 +270,7 @@
     <div class="report-header">
       <div class="header-top">
         <div class="header-logos">
-          <img src="/scoresync-logo.png?v=8" alt="ScoreSync" class="header-logo"/>
+          <img src="/icon.png" alt="ScoreSync" class="header-logo"/>
         </div>
         <div class="header-brand">
           ScoreSync
