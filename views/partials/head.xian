@@ -1713,9 +1713,8 @@ document.addEventListener('submit', async function(e) {
   </script>
 <script>
 // ── Global full-screen spinner ─────────────────────────────────────────────
-// Runs inside <head> — body doesn't exist yet, so we defer injection to
-// DOMContentLoaded. Event listeners are attached immediately (they queue
-// fine before body exists).
+// Appends to <html> (not body) so the between-head-and-body script tag
+// does not trigger an implicit body, which would break auth page centering.
 (function() {
   var _navigating = false;
 
@@ -1726,14 +1725,17 @@ document.addEventListener('submit', async function(e) {
     document.head.appendChild(style);
     var el = document.createElement('div');
     el.id = 'ss-global-spinner';
-    el.setAttribute('aria-label','Loading');
-    el.setAttribute('role','status');
+    el.setAttribute('aria-label', 'Loading');
+    el.setAttribute('role', 'status');
     el.innerHTML = '<div class="ss-spin-ring"></div><span style="font-size:12px;font-weight:700;color:white;letter-spacing:0.25em;text-transform:uppercase;font-family:monospace">LOADING...</span>';
-    document.body.appendChild(el);
+    // Append to <html>, NOT document.body — avoids implicit-body side effects
+    // when this script runs between </head> and the view's own <body> tag.
+    document.documentElement.appendChild(el);
   }
 
   window._ssShowSpinner = function() {
     _navigating = true;
+    injectSpinner();
     var sp = document.getElementById('ss-global-spinner');
     if (sp) sp.style.display = 'flex';
   };
@@ -1755,14 +1757,12 @@ document.addEventListener('submit', async function(e) {
     window._ssShowSpinner();
   }, true);
 
-  // Reset on bfcache restore
+  // Reset on bfcache restore (back/forward button)
   window.addEventListener('pageshow', function() {
     _navigating = false;
     var sp = document.getElementById('ss-global-spinner');
     if (sp) sp.style.display = 'none';
   });
-
-  document.addEventListener('DOMContentLoaded', injectSpinner);
 })();
 </script>
 </head>
