@@ -4,11 +4,11 @@
   /* ── Page ── */
   body.auth-page {
     min-height: 100vh; min-height: 100svh;
-    display: flex; align-items: flex-start; justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     padding: 24px 16px;
     position: relative; isolation: isolate;
     overflow-y: auto; overflow-x: hidden;
-    background: var(--bg-page);
+    background: #0f1117;
   }
 
   /* ── Mesh gradient background ── */
