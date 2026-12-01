@@ -203,18 +203,7 @@
   .auth-btn:hover::before { left: 150%; }
   .auth-btn:active { transform: translateY(0); transition-duration: 0.1s; }
   .auth-btn.loading { opacity: 0.8; cursor: not-allowed; pointer-events: none; }
-  .auth-btn .btn-spinner {
-    display: none; width: 18px; height: 18px;
-    aspect-ratio: 1;
-    display: grid;
-    border-radius: 50%;
-    background:
-      linear-gradient(0deg ,rgb(0 0 0/50%) 30%,#0000 0 70%,rgb(0 0 0/100%) 0) 50%/8% 100%,
-      linear-gradient(90deg,rgb(0 0 0/25%) 30%,#0000 0 70%,rgb(0 0 0/75%) 0) 50%/100% 8%;
-    background-repeat: no-repeat;
-    animation: l23 1s infinite steps(12);
-  }
-  .auth-btn.loading .btn-spinner { display: block; }
+
 
   /* ── Remember + Forgot ── */
   .auth-remember-forgot {
@@ -531,7 +520,6 @@
       </div>
 
       <button type="submit" class="auth-btn fm-tap" data-loading="Signing in...">
-        <div class="btn-spinner"></div>
         <span class="btn-text">Sign in</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </button>
