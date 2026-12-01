@@ -264,7 +264,13 @@
 <script>
 function showSignOutLoader() {
   var sp = document.getElementById('page-loader-spinner');
-  if (sp) sp.style.display = 'flex';
+  if (sp) {
+    sp.style.display = 'flex';
+    // Keep spinner visible until the browser unloads this page
+    window.addEventListener('beforeunload', function() {
+      sp.style.display = 'flex';
+    });
+  }
 }
 function toggleSection(sectionId, chevronId) {
   var section = document.getElementById(sectionId);

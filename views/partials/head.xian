@@ -1044,40 +1044,35 @@
     })();
     // ── Page loading indicator ──
     (function() {
-      const bar     = document.getElementById('page-loader-bar');
-      const spinner = document.getElementById('page-loader-spinner');
-      let timer, spinnerTimer;
+      let spinnerTimer;
+      let navigating = false;
+
+      // Always look up the element at call time — the spinner lives in navbar.xian
+      // which is rendered after head.xian, so capturing it at IIFE init returns null.
+      function getSpinner() { return document.getElementById('page-loader-spinner'); }
 
       function startLoader() {
-        const loader = document.getElementById('page-loader');
-        if (loader) { loader.style.display = 'none'; } // hide top bar
-        spinnerTimer = setTimeout(() => {
-          if (spinner) { spinner.style.display = 'flex'; }
-        }, 10);
+        navigating = true;
+        clearTimeout(spinnerTimer);
+        var sp = getSpinner();
+        if (sp) { sp.style.display = 'flex'; }
       }
 
       function stopLoader() {
+        // Only hide if we haven't started navigating away
+        if (navigating) return;
         clearTimeout(spinnerTimer);
-        const loader = document.getElementById('page-loader');
-        if (loader) loader.classList.remove('active');
-        if (bar) { bar.style.transition = 'width 0.2s ease'; bar.style.width = '100%'; }
-        if (spinner) spinner.style.display = 'none';
-        setTimeout(() => {
-          if (bar) { bar.style.transition = 'opacity 0.3s ease'; bar.style.opacity = '0'; }
-          setTimeout(() => {
-            if (bar) { bar.style.width = '0%'; bar.style.opacity = '1'; bar.style.transition = ''; }
-            if (loader) { loader.style.display = 'none'; }
-          }, 300);
-        }, 200);
+        var sp = getSpinner();
+        if (sp) sp.style.display = 'none';
       }
 
-      // Start on any link click (except anchors, external, download, target=_blank)
+      // Start on any internal link click
       document.addEventListener('click', function(e) {
-        const a = e.target.closest('a');
+        var a = e.target.closest('a');
         if (!a) return;
         if (a.getAttribute('target') === '_blank') return;
         if (a.hasAttribute('download')) return;
-        const href = a.getAttribute('href') || '';
+        var href = a.getAttribute('href') || '';
         if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
         if (href.startsWith('http') && !href.startsWith(location.origin)) return;
         startLoader();
@@ -1088,12 +1083,13 @@
         startLoader();
       }, true);
 
-      // Stop when page fully loads
+      // Stop when the new page finishes loading (fires on the NEW page, not this one)
       window.addEventListener('load', stopLoader);
-      // Also stop on pageshow (bfcache restore)
-      window.addEventListener('pageshow', stopLoader);
-      // If DOMContentLoaded already fired, stop now
-      if (document.readyState !== 'loading') stopLoader();
+      // Also stop on bfcache restore (back/forward button)
+      window.addEventListener('pageshow', function() {
+        navigating = false;
+        stopLoader();
+      });
     })();
 
     // Keep Vercel serverless function warm — ping every 15s to avoid cold starts
@@ -1684,7 +1680,10 @@
         // Show the full-screen loader immediately when the user confirms,
         // so there's no blank wait while the follow-up form/navigation runs.
         var sp = document.getElementById('page-loader-spinner');
-        if (sp) sp.style.display = 'flex';
+        if (sp) {
+          sp.style.display = 'flex';
+          window.addEventListener('beforeunload', function() { sp.style.display = 'flex'; });
+        }
         close(true);
       });
       cancelBtn.addEventListener('click', function() { close(false); });
