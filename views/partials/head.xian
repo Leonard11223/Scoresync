@@ -36,8 +36,15 @@
       removeVercelToolbar();
       document.addEventListener('DOMContentLoaded', removeVercelToolbar);
       window.addEventListener('load', removeVercelToolbar);
+      // Watch for late injection
+      var obs = new MutationObserver(function() { removeVercelToolbar(); });
+      obs.observe(document.documentElement, { childList: true, subtree: true });
     })();
   </script>
+  <style>
+    /* Kill Vercel toolbar before it renders */
+    vercel-live-feedback { display: none !important; visibility: hidden !important; height: 0 !important; width: 0 !important; position: absolute !important; pointer-events: none !important; }
+  </style>
   <style>
     /* ── Fix 300ms tap delay on all mobile browsers ── */
     html { touch-action: manipulation; margin: 0 !important; padding: 0 !important; background: var(--bg-page); scroll-behavior: smooth; }
