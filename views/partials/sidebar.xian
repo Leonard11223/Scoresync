@@ -106,6 +106,19 @@
     </a>
     {{/if}}
 
+    {{#if isTabulator}}
+    <div class="sidebar-section"><span style="display:inline-block;width:5px;height:5px;border-radius:9999px;background:linear-gradient(135deg,#34d399,#2563eb);vertical-align:middle;margin-right:6px;margin-bottom:1px"></span>Scoring</div>
+    <a href="/events" class="sidebar-link"
+      style="border-left:3px solid transparent;padding:10px 12px;border-radius:10px;margin-bottom:2px;transition:all 0.2s ease;display:flex;align-items:center;gap:10px"
+      onmouseover="this.style.borderLeftColor='#4f46e5';this.style.background='rgba(79,70,229,0.08)';this.style.boxShadow='inset 3px 0 12px rgba(79,70,229,0.06)'"
+      onmouseout="this.style.borderLeftColor='transparent';this.style.background='';this.style.boxShadow=''">
+      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#312e81,#4f46e5);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </div>
+      <span>All Events</span>
+    </a>
+    {{/if}}
+
     {{#if isEncoder}}
     <div class="sidebar-section"><span style="display:inline-block;width:5px;height:5px;border-radius:9999px;background:linear-gradient(135deg,#34d399,#2563eb);vertical-align:middle;margin-right:6px;margin-bottom:1px"></span>Encoder</div>
 
@@ -185,7 +198,7 @@
 
   </nav>
 
-  <!-- User footer ? sticky at bottom, always visible -->
+  <!-- User footer — sticky at bottom, always visible -->
   <div class="sidebar-footer px-3 py-3 flex-shrink-0 mt-auto" style="border-top:1px solid var(--border);background:var(--bg-sidebar-foot)">
     <!-- User card -->
     <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl mb-2" style="background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(37,99,235,0.08))">
@@ -224,7 +237,7 @@
   .sidebar > nav { flex:1 1 0 !important; min-height:0 !important; overflow-y:auto !important; overscroll-behavior:contain; }
   .sidebar > .sidebar-footer { flex:0 0 auto !important; margin-top:auto; position:relative; z-index:1; }
 
-  /* Collapsed sidebar ? desktop only */
+  /* Collapsed sidebar — desktop only */
   @media (min-width: 768px) {
     .sidebar.collapsed { width: 64px !important; }
     .sidebar.collapsed .sidebar-label-text,
@@ -246,7 +259,7 @@
     .sidebar.collapsed .sidebar-signout span { display: none !important; }
   }
 
-  /* Mobile ? sidebar is always a full-width overlay drawer, never collapsed */
+  /* Mobile — sidebar is always a full-width overlay drawer, never collapsed */
   @media (max-width: 767px) {
     .sidebar { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-height: 100dvh; overflow: hidden; }
     .sidebar > .sidebar-footer { padding-bottom:max(0.75rem, env(safe-area-inset-bottom)); }
@@ -262,10 +275,6 @@
   }
 </style>
 <script>
-function showSignOutLoader() {
-  var sp = document.getElementById('page-loader-spinner');
-  if (sp) sp.style.display = 'flex';
-}
 function toggleSection(sectionId, chevronId) {
   var section = document.getElementById(sectionId);
   var chevron = document.getElementById(chevronId);

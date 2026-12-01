@@ -6,7 +6,7 @@
   <link rel="manifest" href="/manifest.json"/>
   <link rel="apple-touch-icon" href="/icon.png?v=7"/>
   <link rel="icon" type="image/png" href="/icon.png?v=7"/>
-  <meta name="theme-color" content="#0d1f35"/>
+  <meta name="theme-color" content="#10b981"/>
   <!-- build: dc85e14 -->
   <meta name="mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -18,44 +18,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
-  <link rel="preload" href="/icon.png" as="image">
+  <link rel="preload" href="/scoresync-logo.png?v=8" as="image">
   <link rel="preload" href="/fa.embedded.css" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <title>{{ title }} — ScoreSync</title>
   <!-- Anti-FOUC: apply theme before paint -->
   <script>
     (function(){
-      // Always dark mode
-      localStorage.removeItem('ss-theme');
-      document.documentElement.setAttribute('data-theme','dark');
-      // Remove Vercel toolbar if present
-      function removeVercelToolbar() {
-        var el = document.querySelector('vercel-live-feedback, #__vercel-toolbar-wrapper, [data-vercel-toolbar]');
-        if (el) el.remove();
-      }
-      removeVercelToolbar();
-      document.addEventListener('DOMContentLoaded', removeVercelToolbar);
-      window.addEventListener('load', removeVercelToolbar);
-      // Watch for late injection
-      var obs = new MutationObserver(function() { removeVercelToolbar(); });
-      obs.observe(document.documentElement, { childList: true, subtree: true });
+      var t = localStorage.getItem('ss-theme');
+      if (t === 'light') document.documentElement.setAttribute('data-theme','light');
+      else document.documentElement.setAttribute('data-theme','dark');
     })();
   </script>
   <style>
-    /* Kill Vercel toolbar before it renders */
-    vercel-live-feedback { display: none !important; visibility: hidden !important; height: 0 !important; width: 0 !important; position: absolute !important; pointer-events: none !important; }
-  </style>
-  <style>
     /* ── Fix 300ms tap delay on all mobile browsers ── */
-    html { touch-action: manipulation; margin: 0 !important; padding: 0 !important; background: var(--bg-page); scroll-behavior: smooth; }
-    body { margin: 0 !important; padding: 0 !important; background: var(--bg-page) !important; gap: 0 !important; line-height: 1.6 !important; display: flex; flex-direction: column; }
-    body > *:first-child { margin-top: 0 !important; padding-top: 0 !important; }
+    html { touch-action: manipulation; margin: 0; padding: 0; background: var(--bg-page); scroll-behavior: smooth; }
+    body { margin: 0 !important; padding: 0 !important; background: var(--bg-page) !important; gap: 0 !important; line-height: 1.6 !important; }
     nav, header { margin-top: 0 !important; padding-top: 0 !important; }
-    /* Hide Vercel toolbar completely */
-    vercel-live-feedback,
-    #__vercel-toolbar-wrapper,
-    [data-vercel-toolbar],
-    .vercel-toolbar { display: none !important; height: 0 !important; }
     * { -webkit-tap-highlight-color: transparent; }
 
     /* ── Theme CSS Variables ── */
@@ -876,13 +855,29 @@
       background: #ffffff !important;
       color: #0f172a !important;
     }
-    /* Light mode: fix dark hero gradient panels */
-    [data-theme="light"] div[style*="background:linear-gradient(135deg,#071a0e"],
-    [data-theme="light"] div[style*="background:linear-gradient(135deg,#060d1f"],
-    [data-theme="light"] div[style*="background:linear-gradient(160deg,#060d1f"] {
-      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 50%, #ede9fe 100%) !important;
-      border-color: rgba(37,99,235,0.15) !important;
+    /* Override dark gradient hero panels to a clean light version */
+    [data-theme="light"] div[style*="background:linear-gradient"] {
+      background: #f0f4f8 !important;
+      color: #0f172a !important;
     }
+    /* KEEP only explicitly colored branded gradients */
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#064e3b"],
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#052e16"],
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#1e3a8a"],
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#4c1d95"],
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#b45309"],
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#92400e"],
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#881337"],
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#1e40af"],
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#0f2156"],
+    [data-theme="light"] div[style*="background:linear-gradient(90deg,#fbbf24"],
+    [data-theme="light"] div[style*="background:linear-gradient(90deg,#f59e0b"],
+    [data-theme="light"] div[style*="background:linear-gradient(180deg,#060e22"],
+    [data-theme="light"] div[style*="background:linear-gradient(180deg,#1e3a8a"],
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#065f46"],
+    [data-theme="light"] div[style*="background:linear-gradient(160deg,#052e16"],
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#0f172a"],
+    [data-theme="light"] div[style*="background:linear-gradient(135deg,#111827"] { background: revert !important; color: revert !important; }
     /* Table head */
     [data-theme="light"] th[style*="background:#"] {
       background: #f1f5f9 !important;
@@ -957,34 +952,49 @@
     }
 
     /* ── Global Page Loading Indicator ── */
-        /* ── CSS SPINNER (applies globally) ── */
-    #page-loader { display: none; }
-    #page-loader-bar { display: none; }
+    #page-loader {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      z-index: 9999;
+      pointer-events: none;
+      display: none;
+    }
+    #page-loader-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #7c3aed, #06b6d4);
+      background-size: 200% 100%;
+      border-radius: 0 3px 3px 0;
+      transition: width 0.2s ease;
+    }
+    #page-loader.active #page-loader-bar {
+      animation: loaderShimmer 1.4s linear infinite;
+      box-shadow: 0 0 10px rgba(99,102,241,0.6);
+    }
     #page-loader-spinner {
-      position: fixed !important; inset: 0 !important; z-index: 99998 !important;
-      background: #000 !important; display: none;
-      flex-direction: column !important; align-items: center !important;
-      justify-content: center !important; gap: 20px !important;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9998;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
-    #page-loader-spinner .spinner-ring, #page-loader-spinner .classic-spinner { display: none; }
+    #page-loader-spinner .spinner-ring {
+      width: 44px; height: 44px;
+      border: 3px solid rgba(99,102,241,0.2);
+      border-top-color: #6366f1;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
     #page-loader-spinner span {
-      font-size: 12px !important; font-weight: 700 !important; color: white !important;
-      letter-spacing: 0.25em !important; text-transform: uppercase !important; font-family: monospace !important;
+      font-size: 12px; font-weight: 700;
+      color: #6366f1; letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
-    .ss-loader {
-      width: 50px; aspect-ratio: 1; display: grid; border-radius: 50%;
-      background:
-        linear-gradient(0deg ,rgb(255 255 255/50%) 30%,#0000 0 70%,rgb(255 255 255/100%) 0) 50%/8% 100%,
-        linear-gradient(90deg,rgb(255 255 255/25%) 30%,#0000 0 70%,rgb(255 255 255/75%) 0) 50%/100% 8%;
-      background-repeat: no-repeat;
-      animation: ssLoaderSpin 1s infinite steps(12);
-    }
-    .ss-loader::before, .ss-loader::after {
-      content: ""; grid-area: 1/1; border-radius: 50%; background: inherit;
-      opacity: 0.915; transform: rotate(30deg);
-    }
-    .ss-loader::after { opacity: 0.83; transform: rotate(60deg); }
-    @keyframes ssLoaderSpin { 100% { transform: rotate(1turn); } }
     @keyframes loaderShimmer {
       0%   { background-position: 200% center; }
       100% { background-position: -200% center; }
@@ -1050,10 +1060,16 @@
 
       function startLoader() {
         const loader = document.getElementById('page-loader');
-        if (loader) { loader.style.display = 'none'; } // hide top bar
+        if (loader) { loader.style.display = 'block'; loader.style.opacity = '1'; loader.classList.add('active'); }
+        if (bar) { bar.style.width = '0%'; bar.style.transition = 'none'; }
+        // Animate to 85% quickly, hold there until page loads
+        requestAnimationFrame(() => {
+          if (bar) { bar.style.transition = 'width 8s cubic-bezier(0.1,0.05,0.01,1)'; bar.style.width = '85%'; }
+        });
+        // Show spinner after 200ms for slow navigations
         spinnerTimer = setTimeout(() => {
           if (spinner) { spinner.style.display = 'flex'; }
-        }, 10);
+        }, 200);
       }
 
       function stopLoader() {
@@ -1080,7 +1096,6 @@
         const href = a.getAttribute('href') || '';
         if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
         if (href.startsWith('http') && !href.startsWith(location.origin)) return;
-        if (href === '/logout' || href.includes('logout')) return;
         startLoader();
       }, true);
 
@@ -1198,7 +1213,7 @@
           banner = document.createElement('div');
           banner.id = 'pwa-install-banner';
           banner.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);z-index:9990;min-width:300px;max-width:calc(100vw - 32px);border-radius:16px;padding:16px 20px;background:rgba(10,15,30,0.97);border:1px solid rgba(99,102,241,0.3);box-shadow:0 8px 32px rgba(0,0,0,0.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;gap:14px;transition:transform 0.4s cubic-bezier(0.16,1,0.3,1),opacity 0.4s ease;';
-          banner.innerHTML = '<img src="/icon.png" style="width:40px;height:40px;border-radius:10px;flex-shrink:0" alt="ScoreSync"/>'
+          banner.innerHTML = '<img src="/scoresync-logo.png?v=8" style="width:40px;height:40px;border-radius:10px;flex-shrink:0" alt="ScoreSync"/>'
             + '<div style="flex:1;min-width:0">'
             + '<div style="font-size:0.85rem;font-weight:800;color:#f1f5f9">Install ScoreSync</div>'
             + '<div style="font-size:0.72rem;color:#64748b;margin-top:2px">Add to home screen for quick access</div>'
@@ -1482,6 +1497,19 @@
   
     /* ══ GLOBAL UI/UX IMPROVEMENTS ══════════════════════════════════════════ */
 
+    /* ── Page Load Progress Bar ── */
+    #ss-page-progress {
+      position:fixed; top:0; left:0; right:0; height:4px; z-index:99999;
+      background:linear-gradient(90deg,#10b981,#6366f1,#3b82f6,#10b981);
+      background-size:200% 100%;
+      animation:ss-progress-gradient 2s linear infinite, progressGrow 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
+      transform-origin:left;
+      box-shadow:0 0 10px rgba(99,102,241,0.6),0 0 20px rgba(99,102,241,0.3);
+    }
+    @keyframes progressGrow { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+    @keyframes progressPulse { 0%,100%{background-position:0% 0%} 50%{background-position:100% 0%} }
+    @keyframes ss-progress-gradient { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
     /* ── Skeleton loaders ── */
     .ss-skeleton {
       background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-sub) 50%, var(--bg-card) 75%);
@@ -1508,6 +1536,18 @@
     }
 
     /* ── Route transition shimmer overlay ── */
+    #ss-nav-overlay {
+      position: fixed; inset: 0; z-index: 9998;
+      background: var(--bg-overlay);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+    #ss-nav-overlay.active {
+      opacity: 1;
+      pointer-events: none;
+    }
+
     /* ── Premium Status Badges ── */
     .badge-premium-green {
       display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;
@@ -1719,7 +1759,37 @@ document.addEventListener('submit', async function(e) {
 </script>
 {{! firebase-rt removed to reduce Firestore reads }}
 
+<script>
+// ── Page Load Progress Bar
+(function() {
+  var bar = document.createElement('div');
+  bar.id = 'ss-page-progress';
+  document.documentElement.appendChild(bar);
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      bar.style.opacity = '0';
+      bar.style.transition = 'opacity 0.4s ease';
+      setTimeout(function() { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400);
+    }, 300);
+  });
+})();
 
+// ── Auto-dismiss alerts after 5 seconds
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.alert-success, .alert-error').forEach(function(el) {
+    setTimeout(function() {
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(-8px)';
+      setTimeout(function() { el.style.display = 'none'; }, 500);
+    }, 5000);
+  });
+
+  // Add page transition class to main
+  var main = document.querySelector('main');
+  if (main) main.classList.add('ss-page-transition');
+});
+</script>
   <!-- Global form submit spinner + nav overlay -->
   <script>
 // Global form submit spinner — disable button and show spinner on any form submit
@@ -1762,10 +1832,65 @@ document.addEventListener('submit', async function(e) {
     obs.observe(document.body || document.documentElement, { childList: true, subtree: true });
   }
 })();
+// Navigation transition shimmer
+(function() {
+  var overlay = document.createElement('div');
+  overlay.id = 'ss-nav-overlay';
+  document.addEventListener('DOMContentLoaded', function() {
+    document.body.appendChild(overlay);
+    document.querySelectorAll('a[href]').forEach(function(a) {
+      var href = a.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('javascript') || href.startsWith('mailto') || a.target === '_blank') return;
+      a.addEventListener('click', function(e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        overlay.classList.add('active');
+        setTimeout(function() { overlay.classList.remove('active'); }, 600);
+      });
+    });
+  });
+})();
   </script>
 </head>
 
+<script>
+// ── Page Load Progress Bar ────────────────────────────────────────────────────
+(function() {
+  var bar = document.createElement('div');
+  bar.id = 'ss-page-progress';
+  document.documentElement.appendChild(bar);
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      bar.style.opacity = '0';
+      bar.style.transition = 'opacity 0.4s ease';
+      setTimeout(function() { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400);
+    }, 300);
+  });
+})();
 
+// ── Auto-dismiss alerts + page transitions ────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  // Auto-dismiss alerts after 5 seconds
+  document.querySelectorAll('.alert-success, .alert-error').forEach(function(el) {
+    setTimeout(function() {
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, max-height 0.5s ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(-8px)';
+      el.style.maxHeight = '0';
+      el.style.overflow = 'hidden';
+      setTimeout(function() { el.style.display = 'none'; }, 500);
+    }, 5000);
+  });
+
+  // Smooth page transition on main content
+  var main = document.querySelector('main');
+  if (main) main.classList.add('ss-page-transition');
+
+  // Add hover lift to event cards
+  document.querySelectorAll('.contestant-card, .event-card, .kpi-card').forEach(function(el) {
+    el.classList.add('card-hover-lift');
+  });
+});
+</script>
 
 <style>
 /* ══ LIGHT MODE — Global Overrides ══════════════════════════════════════════ */
@@ -1900,6 +2025,27 @@ document.addEventListener('submit', async function(e) {
 
 /* ══ PREMIUM LOADING ANIMATION ══════════════════════════════════════════════ */
 
+/* Top progress bar — thicker + vivid */
+#ss-page-progress {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  height: 4px !important;
+  z-index: 99999 !important;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4, #10b981, #6366f1) !important;
+  background-size: 300% 100% !important;
+  animation: progressMove 1.2s linear infinite, progressGrow 0.6s cubic-bezier(0.16,1,0.3,1) forwards !important;
+  transform-origin: left !important;
+  box-shadow: 0 0 16px rgba(99,102,241,0.8), 0 0 4px rgba(6,182,212,0.6) !important;
+}
+@keyframes progressMove {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 300% 0%; }
+}
+@keyframes progressGrow {
+  from { transform: scaleX(0); opacity:0; }
+  to   { transform: scaleX(1); opacity:1; }
+}
+
 /* Page entrance animation */
 main.ss-page-transition {
   animation: pageSlideIn 0.4s cubic-bezier(0.16,1,0.3,1) both !important;
@@ -1987,171 +2133,6 @@ main.ss-page-transition {
   to   { opacity:1; transform:translateY(0) scale(1); }
 }
 /* ══ END IMPROVEMENTS ════════════════════════════════════════════════════════ */
-
-/* ── Light mode: main structural elements ── */
-[data-theme="light"] .ss-page-bg { background: #f0f4f8 !important; }
-[data-theme="light"] main { background: #f0f4f8 !important; color: #0f172a !important; }
-
-/* ── Light mode: section cards ── */
-[data-theme="light"] .section-card {
-  background: #ffffff !important;
-  border-color: rgba(0,0,0,0.08) !important;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06) !important;
-}
-[data-theme="light"] .section-header {
-  background: #f8fafc !important;
-  border-bottom-color: rgba(0,0,0,0.07) !important;
-}
-[data-theme="light"] .section-header h2 { color: #0f172a !important; }
-
-/* ── Light mode: flat cards ── */
-[data-theme="light"] .card-flat {
-  background: #ffffff !important;
-  border-color: rgba(0,0,0,0.08) !important;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.06) !important;
-}
-[data-theme="light"] .card {
-  background: rgba(255,255,255,0.9) !important;
-  border-color: rgba(0,0,0,0.08) !important;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
-}
-
-/* ── Light mode: KPI cards ── */
-[data-theme="light"] .kpi-card {
-  background: #ffffff !important;
-  border-color: rgba(0,0,0,0.08) !important;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
-}
-[data-theme="light"] .kpi-number { color: #0f172a !important; }
-
-/* ── Light mode: headings and text ── */
-[data-theme="light"] h1,
-[data-theme="light"] h2,
-[data-theme="light"] h3,
-[data-theme="light"] h4 { color: #0f172a !important; }
-[data-theme="light"] .page-header h1 { color: #0f172a !important; }
-[data-theme="light"] .page-header p { color: #64748b !important; }
-
-/* ── Light mode: data table ── */
-[data-theme="light"] .data-table thead th {
-  background: #f8fafc !important;
-  color: #64748b !important;
-  border-bottom-color: rgba(0,0,0,0.08) !important;
-}
-[data-theme="light"] .data-table tbody tr { border-top-color: rgba(0,0,0,0.05) !important; }
-[data-theme="light"] .data-table tbody tr:nth-child(even) { background: rgba(0,0,0,0.015) !important; }
-[data-theme="light"] .data-table tbody tr:hover { background: rgba(37,99,235,0.05) !important; }
-[data-theme="light"] .data-table tbody td { color: #0f172a !important; }
-
-/* ── Light mode: list rows ── */
-[data-theme="light"] .list-row { border-top-color: rgba(0,0,0,0.05) !important; }
-[data-theme="light"] .list-row:hover { background: rgba(0,0,0,0.02) !important; }
-
-/* ── Light mode: breadcrumb ── */
-[data-theme="light"] .breadcrumb a {
-  background: rgba(0,0,0,0.03) !important;
-  border-color: rgba(0,0,0,0.08) !important;
-  color: #475569 !important;
-}
-[data-theme="light"] .breadcrumb a:hover {
-  background: rgba(0,0,0,0.06) !important;
-  color: #0f172a !important;
-}
-[data-theme="light"] .breadcrumb span { color: #475569 !important; }
-
-/* ── Light mode: secondary button ── */
-[data-theme="light"] .btn-secondary {
-  background: rgba(0,0,0,0.04) !important;
-  color: #475569 !important;
-  border-color: rgba(0,0,0,0.12) !important;
-}
-[data-theme="light"] .btn-secondary:hover {
-  background: rgba(0,0,0,0.08) !important;
-  color: #0f172a !important;
-}
-
-/* ── Light mode: btn-sm variants (gray) ── */
-[data-theme="light"] .btn-sm-gray {
-  background: rgba(0,0,0,0.04) !important;
-  color: #475569 !important;
-  border-color: rgba(0,0,0,0.10) !important;
-}
-[data-theme="light"] .btn-sm-gray:hover {
-  background: rgba(0,0,0,0.08) !important;
-  color: #0f172a !important;
-}
-
-/* ── Light mode: btn-icon ── */
-[data-theme="light"] .btn-icon {
-  background: rgba(0,0,0,0.04) !important;
-  border-color: rgba(0,0,0,0.10) !important;
-  color: #64748b !important;
-}
-[data-theme="light"] .btn-icon:hover {
-  background: rgba(0,0,0,0.08) !important;
-  color: #0f172a !important;
-}
-
-/* ── Light mode: modal glass ── */
-[data-theme="light"] .modal-glass {
-  background: rgba(255,255,255,0.97) !important;
-  border-color: rgba(0,0,0,0.10) !important;
-  box-shadow: 0 24px 64px rgba(0,0,0,0.15) !important;
-}
-
-/* ── Light mode: navbar notification panel ── */
-[data-theme="light"] #notif-panel {
-  background: rgba(255,255,255,0.98) !important;
-  border-color: rgba(0,0,0,0.10) !important;
-  box-shadow: 0 24px 60px rgba(0,0,0,0.15) !important;
-}
-
-/* ── Light mode: event cards (bg-card via CSS variable should work, but reinforce) ── */
-[data-theme="light"] .event-card {
-  background: #ffffff !important;
-  border-color: rgba(0,0,0,0.08) !important;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.07) !important;
-}
-
-/* ── Light mode: dashboard action buttons ── */
-[data-theme="light"] .dashboard-event-actions a,
-[data-theme="light"] .dashboard-event-actions button {
-  background: rgba(0,0,0,0.03) !important;
-  border-color: rgba(0,0,0,0.08) !important;
-  color: #64748b !important;
-}
-[data-theme="light"] .dashboard-event-actions a:hover,
-[data-theme="light"] .dashboard-event-actions button:hover {
-  background: rgba(99,102,241,0.08) !important;
-  border-color: rgba(99,102,241,0.2) !important;
-  color: #4f46e5 !important;
-}
-
-/* ── Light mode: hardcoded dark text color classes used in users/index.xian ── */
-[data-theme="light"] .text-slate-800 { color: #1e293b !important; }
-[data-theme="light"] .text-slate-700 { color: #334155 !important; }
-[data-theme="light"] .text-slate-600 { color: #475569 !important; }
-[data-theme="light"] .text-slate-500 { color: #64748b !important; }
-[data-theme="light"] .text-slate-400 { color: #94a3b8 !important; }
-
-/* ── Light mode: specific inline dark text colors ── */
-[data-theme="light"] [style*="color:#94a3b8"],
-[data-theme="light"] [style*="color: #94a3b8"] { color: #64748b !important; }
-[data-theme="light"] [style*="color:#a8b8cc"],
-[data-theme="light"] [style*="color: #a8b8cc"] { color: #475569 !important; }
-[data-theme="light"] [style*="color:#cbd5e1"],
-[data-theme="light"] [style*="color: #cbd5e1"] { color: #334155 !important; }
-[data-theme="light"] [style*="color:#64748b"],
-[data-theme="light"] [style*="color: #64748b"] { color: #475569 !important; }
-[data-theme="light"] [style*="color:#475569"],
-[data-theme="light"] [style*="color: #475569"] { color: #334155 !important; }
-
-/* ── Light mode: loading spinner overlay ── */
-[data-theme="light"] #page-loader-spinner { background: rgba(240,244,248,0.85) !important; }
-
-/* ── Light mode: scrollbar ── */
-[data-theme="light"] ::-webkit-scrollbar-track { background: #e2e8f0 !important; }
-[data-theme="light"] ::-webkit-scrollbar-thumb { background: #94a3b8 !important; }
 </style>
 
 <script>
