@@ -170,12 +170,37 @@ export const dashboardPage = async (req, res) => {
     if (role === "admin")     return res.render("dashboard/admin",     viewData);
     if (role === "judge" || role === "tabulator") {
       // For tabulator: only show events they are assigned to
-      const eventsToShow = role === "tabulator"
-        ? recentEvents.filter(ev => {
-            const assigned = ev.assignedTabulators || [];
-            return assigned.includes(req.session.userId);
-          })
-        : recentEvents;
+      // Also show parent (series) events where tabulator is assigned to any sub-event
+      let eventsToShow;
+      if (role === "tabulator") {
+        const tabulatorId = req.session.userId;
+        // Find all sub-events where this tabulator is assigned
+        const assignedSubEventParents = new Set();
+        for (const ev of recentEvents) {
+          if (ev.isEventSeries && ev.subEvents && ev.subEvents.length > 0) {
+            for (const subId of ev.subEvents) {
+              try {
+                const subSnap = await getDoc(doc(db, "events", subId));
+                if (subSnap.exists()) {
+                  const subAssigned = subSnap.data().assignedTabulators || [];
+                  if (subAssigned.includes(tabulatorId)) {
+                    assignedSubEventParents.add(ev.id);
+                    break;
+                  }
+                }
+              } catch (_) {}
+            }
+          }
+        }
+        eventsToShow = recentEvents.filter(ev => {
+          const assigned = ev.assignedTabulators || [];
+          if (assigned.includes(tabulatorId)) return true;
+          if (assignedSubEventParents.has(ev.id)) return true;
+          return false;
+        });
+      } else {
+        eventsToShow = recentEvents;
+      }
 
       // Show all events to judges so they can find ongoing scoring assignments.
       await Promise.all(

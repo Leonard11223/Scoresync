@@ -1,4 +1,4 @@
-﻿import { db } from "../models/firebaseConfig.js";
+import { db } from "../models/firebaseConfig.js";
 import {
   collection, getDocs, getDoc, doc,
   setDoc, updateDoc, addDoc, serverTimestamp, orderBy, query, where,
@@ -6,15 +6,40 @@ import {
 import { sanitizeText } from "../utils/sanitize.js";
 
 // ── Helper: check if tabulator is assigned to this event ─────────────────────
-function checkTabulatorAssigned(ev, req, res) {
-  if (req.session.userRole !== 'tabulator') return true; // only check for tabulator role
+async function checkTabulatorAssigned(ev, req, res) {
+  if (req.session.userRole !== 'tabulator') return true;
   const assigned = ev.assignedTabulators || [];
-  if (!assigned.includes(req.session.userId)) {
+
+  // Direct assignment check
+  if (assigned.includes(req.session.userId)) return true;
+
+  // Option C: if this is a PARENT (series) event, check if tabulator is assigned
+  // to any of its sub-events — allow read-only series-results access
+  if (ev.isEventSeries && ev.subEvents && ev.subEvents.length > 0) {
+    try {
+      const { getDocs: gd, collection: col } = await import("firebase/firestore");
+      for (const subId of ev.subEvents) {
+        const subSnap = await getDoc(doc(db, "events", subId));
+        if (subSnap.exists()) {
+          const subAssigned = subSnap.data().assignedTabulators || [];
+          if (subAssigned.includes(req.session.userId)) return true;
+        }
+      }
+    } catch (_) {}
+  }
+
+  // Also check: if this event has a parentEventId, check if tabulator is assigned
+  // to a sibling sub-event under the same parent (allow parent series-results)
+  if (ev.parentEventId) {
+    // This is a sub-event — direct assignment already checked above, block it
     req.flash("error_msg", "You are not assigned as tabulator for this event.");
     res.redirect("/dashboard");
     return false;
   }
-  return true;
+
+  req.flash("error_msg", "You are not assigned as tabulator for this event.");
+  res.redirect("/dashboard");
+  return false;
 }
 import { applyAutoStatus } from "../utils/autoStatus.js";
 import { sortContestantsByNumber } from "../utils/contestantOrder.js";
@@ -720,7 +745,7 @@ export const toggleScoreLock = async (req, res) => {
     const eSnap = await getDoc(doc(db, "events", eventId));
     if (!eSnap.exists()) return res.redirect("/events");
     // Check tabulator assignment
-    if (!checkTabulatorAssigned({ ...eSnap.data(), id: eSnap.id }, req, res)) return;
+    if (!await checkTabulatorAssigned({ ...eSnap.data(), id: eSnap.id }, req, res)) return;
     const locked = !eSnap.data().scoringLocked;
     await updateDoc(doc(db, "events", eventId), { scoringLocked: locked });
     req.flash("success_msg", locked ? "Scoring locked. Judges can no longer submit scores." : "Scoring unlocked. Judges can now submit scores.");
@@ -1396,7 +1421,7 @@ export const tabulatorUpdateScore = async (req, res) => {
       return res.redirect("/events");
     }
     // Check tabulator assignment
-    if (!checkTabulatorAssigned({ ...eSnap.data(), id: eSnap.id }, req, res)) return;
+    if (!await checkTabulatorAssigned({ ...eSnap.data(), id: eSnap.id }, req, res)) return;
 
     if (eSnap.data().scoringLocked) {
       req.flash("error_msg", "Scoring is locked. No edits are allowed.");
@@ -1458,7 +1483,7 @@ export const exportAuditLog = async (req, res) => {
 
     const ev = { id: eSnap.id, ...eSnap.data() };
     // Check tabulator assignment
-    if (!checkTabulatorAssigned(ev, req, res)) return;
+    if (!await checkTabulatorAssigned(ev, req, res)) return;
 
     const contestantMap = {};
     cSnap.docs.forEach(d => { contestantMap[d.id] = d.data().name || d.id; });
@@ -1506,7 +1531,7 @@ export const seriesOverallResults = async (req, res) => {
     }
     const parentEv = { id: eventId, ...parentSnap.data() };
     // Check tabulator assignment
-    if (!checkTabulatorAssigned(parentEv, req, res)) return;
+    if (!await checkTabulatorAssigned(parentEv, req, res)) return;
 
     // Get all sub-events
     const subSnap = await getDocs(query(collection(db, 'events'), where('parentEventId', '==', eventId)));
