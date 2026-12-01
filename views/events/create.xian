@@ -48,18 +48,27 @@
             <div class="grid grid-cols-2 gap-4">
               <div><label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Event Type</label>
                 <select name="type" id="event-type-select" onchange="handleEventType(this)" class="form-input-bare bg-white">
-                  <option value="pageant">Pageant (Beauty / Royalty)</option>
-                  <option value="cultural">Street Dancing &amp; Cultural</option>
-                  <option value="float">Float Parade Competition</option>
-                  <option value="marching">Drum &amp; Lyre / Marching Band</option>
-                  <option value="choral">Choral &amp; Vocal Contest</option>
-                  <option value="dance">Dance Crew / Modern Dance</option>
-                  <option value="booth">Agro-Industrial &amp; Booth Display</option>
-                  <option value="sports">Sports &amp; Palaro</option>
-                  <option value="academic">Academic &amp; Quiz Bee</option>
-                  <option value="culinary">Culinary &amp; Cooking Contest</option>
-                  <option value="talent">Talent Show</option>
-                  <option value="other">Other LGU Competition</option>
+                  <optgroup label="🏆 Scoring Events (with judges &amp; criteria)">
+                    <option value="pageant">👑 Pageant (Beauty / Royalty)</option>
+                    <option value="cultural">💃 Street Dancing &amp; Cultural</option>
+                    <option value="float">🎪 Float Parade Competition</option>
+                    <option value="marching">🥁 Drum &amp; Lyre / Marching Band</option>
+                    <option value="choral">🎵 Choral &amp; Vocal Contest</option>
+                    <option value="dance">🕺 Dance Crew / Modern Dance</option>
+                    <option value="sports">🏅 Sports &amp; Palaro</option>
+                    <option value="academic">📚 Academic &amp; Quiz Bee</option>
+                    <option value="culinary">🍳 Culinary &amp; Cooking Contest</option>
+                    <option value="talent">🎭 Talent Show</option>
+                    <option value="other">🏆 Other LGU Competition</option>
+                  </optgroup>
+                  <optgroup label="🎫 Non-Scoring Events (ticketing only)">
+                    <option value="concert">🎤 Concert / Live Performance</option>
+                    <option value="exhibit">🖼️ Exhibit / Display</option>
+                    <option value="booth">🏪 Agro-Industrial &amp; Booth Display</option>
+                    <option value="seminar">📋 Seminar / Workshop</option>
+                    <option value="festival">🎉 Festival / Celebration</option>
+                    <option value="fundraiser">💰 Fundraiser / Charity Event</option>
+                  </optgroup>
                 </select>
               </div>
               <div><label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Status</label>
