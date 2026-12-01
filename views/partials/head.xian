@@ -32,8 +32,9 @@
   </script>
   <style>
     /* ── Fix 300ms tap delay on all mobile browsers ── */
-    html { touch-action: manipulation; margin: 0; padding: 0; background: var(--bg-page); scroll-behavior: smooth; }
-    body { margin: 0 !important; padding: 0 !important; background: var(--bg-page) !important; gap: 0 !important; line-height: 1.6 !important; }
+    html { touch-action: manipulation; margin: 0 !important; padding: 0 !important; background: var(--bg-page); scroll-behavior: smooth; }
+    body { margin: 0 !important; padding: 0 !important; background: var(--bg-page) !important; gap: 0 !important; line-height: 1.6 !important; display: flex; flex-direction: column; }
+    body > *:first-child { margin-top: 0 !important; padding-top: 0 !important; }
     nav, header { margin-top: 0 !important; padding-top: 0 !important; }
     * { -webkit-tap-highlight-color: transparent; }
 
