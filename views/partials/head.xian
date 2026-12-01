@@ -28,6 +28,14 @@
       // Always dark mode
       localStorage.removeItem('ss-theme');
       document.documentElement.setAttribute('data-theme','dark');
+      // Remove Vercel toolbar if present
+      function removeVercelToolbar() {
+        var el = document.querySelector('vercel-live-feedback, #__vercel-toolbar-wrapper, [data-vercel-toolbar]');
+        if (el) el.remove();
+      }
+      removeVercelToolbar();
+      document.addEventListener('DOMContentLoaded', removeVercelToolbar);
+      window.addEventListener('load', removeVercelToolbar);
     })();
   </script>
   <style>
@@ -36,6 +44,11 @@
     body { margin: 0 !important; padding: 0 !important; background: var(--bg-page) !important; gap: 0 !important; line-height: 1.6 !important; display: flex; flex-direction: column; }
     body > *:first-child { margin-top: 0 !important; padding-top: 0 !important; }
     nav, header { margin-top: 0 !important; padding-top: 0 !important; }
+    /* Hide Vercel toolbar completely */
+    vercel-live-feedback,
+    #__vercel-toolbar-wrapper,
+    [data-vercel-toolbar],
+    .vercel-toolbar { display: none !important; height: 0 !important; }
     * { -webkit-tap-highlight-color: transparent; }
 
     /* ── Theme CSS Variables ── */
