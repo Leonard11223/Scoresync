@@ -1726,18 +1726,6 @@ main.ss-page-transition {
   pointer-events: none !important;
   opacity: 0.75 !important;
 }
-.ss-btn-loading::after {
-  content: '';
-  position: absolute;
-  width: 16px; height: 16px;
-  top: 50%; right: 14px;
-  transform: translateY(-50%);
-  border: 2px solid rgba(255,255,255,0.3);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: btnSpin 0.65s linear infinite;
-}
-@keyframes btnSpin { to { transform: translateY(-50%) rotate(360deg); } }
 
 /* Card entrance stagger */
 .card-stagger > * {
