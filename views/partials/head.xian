@@ -1711,45 +1711,30 @@ document.addEventListener('submit', async function(e) {
   }
 })();
   </script>
-</head>
 <script>
 // ── Global full-screen spinner ─────────────────────────────────────────────
-// Injected via JS so the <div> lands inside <body> regardless of which
-// partial or view is used — placing it directly in HTML between </head>
-// and a view's own <body> tag breaks layout on auth pages.
+// Runs inside <head> — body doesn't exist yet, so we defer injection to
+// DOMContentLoaded. Event listeners are attached immediately (they queue
+// fine before body exists).
 (function() {
   var _navigating = false;
-  var _spInjected = false;
 
   function injectSpinner() {
-    if (_spInjected || document.getElementById('ss-global-spinner')) { _spInjected = true; return; }
+    if (document.getElementById('ss-global-spinner')) return;
     var style = document.createElement('style');
-    style.textContent = [
-      '#ss-global-spinner{display:none;position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,0.85);flex-direction:column;align-items:center;justify-content:center;gap:20px}',
-      '.ss-spin-ring{width:50px;aspect-ratio:1;display:grid;border-radius:50%;background:linear-gradient(0deg,rgb(255 255 255/50%) 30%,#0000 0 70%,rgb(255 255 255/100%) 0) 50%/8% 100%,linear-gradient(90deg,rgb(255 255 255/25%) 30%,#0000 0 70%,rgb(255 255 255/75%) 0) 50%/100% 8%;background-repeat:no-repeat;animation:ssSpinAnim 1s infinite steps(12)}',
-      '.ss-spin-ring::before,.ss-spin-ring::after{content:"";grid-area:1/1;border-radius:50%;background:inherit}',
-      '.ss-spin-ring::before{opacity:.915;transform:rotate(30deg)}',
-      '.ss-spin-ring::after{opacity:.83;transform:rotate(60deg)}',
-      '@keyframes ssSpinAnim{100%{transform:rotate(1turn)}}'
-    ].join('');
+    style.textContent = '#ss-global-spinner{display:none;position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,0.85);flex-direction:column;align-items:center;justify-content:center;gap:20px}.ss-spin-ring{width:50px;aspect-ratio:1;display:grid;border-radius:50%;background:linear-gradient(0deg,rgb(255 255 255/50%) 30%,#0000 0 70%,rgb(255 255 255/100%) 0) 50%/8% 100%,linear-gradient(90deg,rgb(255 255 255/25%) 30%,#0000 0 70%,rgb(255 255 255/75%) 0) 50%/100% 8%;background-repeat:no-repeat;animation:ssSpinAnim 1s infinite steps(12)}.ss-spin-ring::before,.ss-spin-ring::after{content:"";grid-area:1/1;border-radius:50%;background:inherit}.ss-spin-ring::before{opacity:.915;transform:rotate(30deg)}.ss-spin-ring::after{opacity:.83;transform:rotate(60deg)}@keyframes ssSpinAnim{100%{transform:rotate(1turn)}}';
     document.head.appendChild(style);
     var el = document.createElement('div');
     el.id = 'ss-global-spinner';
-    el.setAttribute('aria-label', 'Loading');
-    el.setAttribute('role', 'status');
+    el.setAttribute('aria-label','Loading');
+    el.setAttribute('role','status');
     el.innerHTML = '<div class="ss-spin-ring"></div><span style="font-size:12px;font-weight:700;color:white;letter-spacing:0.25em;text-transform:uppercase;font-family:monospace">LOADING...</span>';
     document.body.appendChild(el);
-    _spInjected = true;
-  }
-
-  function getSpinner() {
-    if (!_spInjected) injectSpinner();
-    return document.getElementById('ss-global-spinner');
   }
 
   window._ssShowSpinner = function() {
     _navigating = true;
-    var sp = getSpinner();
+    var sp = document.getElementById('ss-global-spinner');
     if (sp) sp.style.display = 'flex';
   };
 
@@ -1770,21 +1755,17 @@ document.addEventListener('submit', async function(e) {
     window._ssShowSpinner();
   }, true);
 
-  // Hide on bfcache restore (back/forward) — reset navigating flag
+  // Reset on bfcache restore
   window.addEventListener('pageshow', function() {
     _navigating = false;
     var sp = document.getElementById('ss-global-spinner');
     if (sp) sp.style.display = 'none';
   });
 
-  // Inject as soon as body is available
-  if (document.body) {
-    injectSpinner();
-  } else {
-    document.addEventListener('DOMContentLoaded', injectSpinner);
-  }
+  document.addEventListener('DOMContentLoaded', injectSpinner);
 })();
 </script>
+</head>
 
 
 <style>
