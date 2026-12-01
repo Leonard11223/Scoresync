@@ -1080,7 +1080,6 @@
         const href = a.getAttribute('href') || '';
         if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
         if (href.startsWith('http') && !href.startsWith(location.origin)) return;
-        if (href === '/logout' || href.includes('logout')) return;
         startLoader();
       }, true);
 
@@ -1681,7 +1680,13 @@
         if (_resolve) { _resolve(result); _resolve = null; }
       }
 
-      okBtn.addEventListener('click',     function() { close(true);  });
+      okBtn.addEventListener('click', function() {
+        // Show the full-screen loader immediately when the user confirms,
+        // so there's no blank wait while the follow-up form/navigation runs.
+        var sp = document.getElementById('page-loader-spinner');
+        if (sp) sp.style.display = 'flex';
+        close(true);
+      });
       cancelBtn.addEventListener('click', function() { close(false); });
       overlay.addEventListener('click', function(e) {
         if (e.target === overlay) close(false);
