@@ -722,7 +722,7 @@
       color: #e2e8f0 !important;
       border: 1.5px solid rgba(255,255,255,0.13) !important;
     }
-    input:focus, textarea:focus, select:focus { border-color: #3b82f6 !important; box-shadow: 0 0 0 3px rgba(59,130,246,0.20) !important; outline: none !important; }
+    input:not([type="checkbox"]):not([type="radio"]):focus, textarea:focus, select:focus { border-color: #3b82f6 !important; box-shadow: 0 0 0 3px rgba(59,130,246,0.20) !important; outline: none !important; }
     [data-theme="dark"] input:-webkit-autofill,
     [data-theme="dark"] input:-webkit-autofill:hover,
     [data-theme="dark"] input:-webkit-autofill:focus {
