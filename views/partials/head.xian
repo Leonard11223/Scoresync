@@ -1174,25 +1174,37 @@
     // â”€â”€â”€ Scroll-reveal observer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     (function() {
       if (!window.IntersectionObserver) return;
+      var style = document.createElement('style');
+      style.textContent = '.ss-reveal{opacity:0;transform:translateY(22px);transition:opacity 0.55s cubic-bezier(0.16,1,0.3,1),transform 0.55s cubic-bezier(0.16,1,0.3,1);will-change:opacity,transform}.ss-reveal.ss-visible{opacity:1!important;transform:translateY(0)!important}@media(prefers-reduced-motion:reduce){.ss-reveal{opacity:1!important;transform:none!important;transition:none!important}}';
+      document.head.appendChild(style);
       var obs = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('fm-visible');
+            entry.target.classList.add('ss-visible');
             obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      var SELECTORS = '.card,.kpi-card,.event-card,.contestant-card,.stat-card,.info-card,.score-card,.table-wrap,table,.fm-reveal,.fm-reveal-scale,.fm-fade-up,[data-reveal]';
       function observe() {
-        document.querySelectorAll('.fm-reveal, .fm-reveal-scale').forEach(function(el) {
+        document.querySelectorAll(SELECTORS).forEach(function(el, i) {
+          if (el.classList.contains('ss-reveal')) return;
+          if (el.classList.contains('no-reveal')) return;
+          var rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.9 && rect.top >= 0) {
+            el.classList.add('ss-reveal');
+            setTimeout(function() { el.classList.add('ss-visible'); }, i * 35);
+            return;
+          }
+          el.classList.add('ss-reveal');
           obs.observe(el);
         });
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', observe);
-      } else {
-        observe();
-      }
+      } else { observe(); }
+      window.addEventListener('load', observe);
     })();
 
     // â”€â”€â”€ Auto-stagger children of [data-stagger] â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
