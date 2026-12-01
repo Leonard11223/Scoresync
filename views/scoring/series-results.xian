@@ -54,7 +54,7 @@
 
   <!-- Print-only header -->
   <div class="print-header">
-    <div style="font-size:1.3rem;font-weight:900">ScoreSync ? Overall Results</div>
+    <div style="font-size:1.3rem;font-weight:900">ScoreSync — Overall Results</div>
     <div style="font-size:.85rem;color:#555">{{parentEvent.name}} &bull; <span id="sr-print-date"></span></div>
   </div>
 

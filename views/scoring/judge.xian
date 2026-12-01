@@ -185,7 +185,7 @@
             </div>
 
             {{#if description}}
-            <!-- Criteria description ? hidden by default, shown on input focus -->
+            <!-- Criteria description — hidden by default, shown on input focus -->
             <div class="criteria-desc" style="display:none;font-size:0.75rem;color:#94a3b8;margin-bottom:6px;padding:8px 12px;background:rgba(99,102,241,0.08);border-left:3px solid rgba(99,102,241,0.4);border-radius:0 8px 8px 0;line-height:1.5">
               📋 {{description}}
             </div>
@@ -830,7 +830,7 @@
     flex-direction: row;
     gap: 12px;
   }
-  /* Small photo on mobile ? just a card thumbnail */
+  /* Small photo on mobile � just a card thumbnail */
   .judge-photo-frame {
     width: 90px !important;
     min-width: 90px !important;
@@ -1396,7 +1396,7 @@ main::-webkit-scrollbar { display:none; }
         const entryEl = panel ? panel.querySelector('.score-entry-input') : null;
         if (entryEl) entryEl.style.borderColor = 'rgba(239,68,68,0.8)';
       });
-      const _ok = await window.ssConfirm({ title: 'Empty Scores', message: empty.length + ' score(s) are empty. Submit anyway ? Empty scores will count as 0.', ok: 'Submit Anyway', cancel: 'Go Back', type: 'warning' });
+      const _ok = await window.ssConfirm({ title: 'Empty Scores', message: empty.length + ' score(s) are empty. Submit anyway? Empty scores will count as 0.', ok: 'Submit Anyway', cancel: 'Go Back', type: 'warning' });
     if (!_ok) return;
     }
     try { localStorage.removeItem(storeKey); } catch(e) {}
@@ -1405,7 +1405,7 @@ main::-webkit-scrollbar { display:none; }
     if (nextIdx < totalContestants) {
       try { localStorage.setItem('ss_next_contestant_' + '{{event.id}}', nextIdx); } catch(e) {}
     }
-    // Check if this is the last contestant being scored ? count already-scored panels
+    // Check if this is the last contestant being scored � count already-scored panels
     var _alreadyScored = 0;
     document.querySelectorAll('.contestant-panel').forEach(function(panel, pIdx) {
       if (pIdx === panelIdx) return; // the current one being submitted counts as scoring now
@@ -1677,11 +1677,11 @@ main::-webkit-scrollbar { display:none; }
     if (el) el.textContent = count;
     if (count <= 0) {
       clearInterval(timer);
-      window.location.href = '/dashboard ? scored=1';
+      window.location.href = '/dashboard?scored=1';
     }
   }, 1000);
 })();
-</script>— modal is not dismissable by outside click
+</script>� modal is not dismissable by outside click
 </script>
 {{/if}}
 
@@ -1751,7 +1751,7 @@ main::-webkit-scrollbar { display:none; }
   }
 
   window.addEventListener('offline', function() {
-    showOfflineBanner('📵 You are offline. Scores saved locally ? will sync when reconnected.', 'rgba(30,10,10,0.97)', 'rgba(239,68,68,0.3)');
+    showOfflineBanner('📵 You are offline. Scores saved locally — will sync when reconnected.', 'rgba(30,10,10,0.97)', 'rgba(239,68,68,0.3)');
     if (offlineBanner && !offlineBanner._si) {
       offlineBanner._si = setInterval(saveScoresLocally, 10000);
     }
@@ -1769,7 +1769,7 @@ main::-webkit-scrollbar { display:none; }
     }
   });
 
-  // On page load ? sync pending offline scores
+  // On page load — sync pending offline scores
   if (navigator.onLine) {
     var pending = localStorage.getItem(OFFLINE_KEY);
     if (pending) syncOfflineScores();

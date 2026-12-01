@@ -1,4 +1,4 @@
-﻿<!-- ═══════════════════════════════════════════════
+<!-- ═══════════════════════════════════════════════
      ScoreSync · Premium Digital Stage Timer
      ═══════════════════════════════════════════════ -->
 
@@ -497,7 +497,7 @@ window.ScoreSyncTimer = (function () {
     if(el('st-fs-contestant')) el('st-fs-contestant').textContent=cval?`On Stage: ${cval}`:'';
     ['st-active-label','st-fs-stage-name'].forEach(id=>{ const e=el(id); if(e) e.textContent=stage; });
     if(el('st-current-stage-desc')) el('st-current-stage-desc').textContent=stage;
-    if(el('st-fs-stage-sub')) el('st-fs-stage-sub').textContent='Official Competition Display — '+stage;
+    if(el('st-fs-stage-sub')) el('st-fs-stage-sub').textContent='Official Competition Display ? '+stage;
 
     // Glow bg color
     const gb=el('st-glow-bg');

@@ -189,7 +189,7 @@
     </div>
     <div class="flex-1">
       <div class="text-sm font-extrabold" style="color:#34d399">{{ongoingCount}} Live Events in Progress</div>
-      <div class="text-xs mt-0.5" style="color:rgba(52,211,153,0.6)">Scoring is active ? real-time updates enabled</div>
+      <div class="text-xs mt-0.5" style="color:rgba(52,211,153,0.6)">Scoring is active — real-time updates enabled</div>
     </div>
     <a href="/events" class="btn-sm btn-solid-green flex-shrink-0">View Live</a>
   </div>
@@ -463,7 +463,7 @@
   };
 
   // ── Unobtrusive "Live" indicator (bottom-right, dark theme) ──
-  const dot = { style: {} };   // no-op stub ? indicator not shown on admin dashboard
+  const dot = { style: {} };   // no-op stub — indicator not shown on admin dashboard
   const label = { textContent: '' };
 
   // 1s ticker: countdown + idle/active state

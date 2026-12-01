@@ -51,7 +51,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         </div>
         <div class="min-w-0">
-          <div class="font-extrabold text-sm truncate" style="color:var(--text-primary)">Official Results — {{event.name}}</div>
+          <div class="font-extrabold text-sm truncate" style="color:var(--text-primary)">Official Results � {{event.name}}</div>
           <span id="rt-live-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(16,185,129,0.15);color:#34d399;display:none">
             <span id="rt-pulse-dot" class="w-1.5 h-1.5 rounded-full" style="background:#34d399;animation:rt-pulse 1.5s infinite"></span>
             LIVE
@@ -121,7 +121,7 @@
           </button>
         </form>
         <!-- Auto-reload toggle for tabulator -->
-        <button id="auto-reload-btn" type="button" onclick="toggleAutoReload()" class="btn-sm btn-sm-teal text-xs no-print" title="Auto-reload results ? right-click to change interval">
+        <button id="auto-reload-btn" type="button" onclick="toggleAutoReload()" class="btn-sm btn-sm-teal text-xs no-print" title="Auto-reload results � right-click to change interval">
           <svg id="auto-reload-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           <span id="auto-reload-label">Auto: 15s</span>
         </button>
@@ -466,7 +466,7 @@
     <!-- Print title -->
     <div class="hidden print-show px-6 py-4 border-b border-slate-100">
       <div style="text-align:center;margin-bottom:6px">
-        <img src="/scoresync-logo.png ? v=8" alt="ScoreSync" style="width:40px;height:40px;border-radius:50%;display:inline-block;margin-bottom:6px"/>
+        <img src="/scoresync-logo.png?v=8" alt="ScoreSync" style="width:40px;height:40px;border-radius:50%;display:inline-block;margin-bottom:6px"/>
       </div>
       <h2 class="font-extrabold text-lg text-slate-900" style="text-align:center">{{event.name}}</h2>
       <p class="text-sm text-slate-500" style="text-align:center">Official Tabulation Sheet &bull; {{judgeCount}} Judge(s) &bull; Generated: <span id="print-date"></span></p>
@@ -549,7 +549,7 @@
           </td>
           <td class="text-center no-print">
             {{#if (eq rank 1)}}
-            <span class="text-[10px] font-bold" style="color:#64748b">—</span>
+            <span class="text-[10px] font-bold" style="color:#64748b">�</span>
             {{else}}
             <span class="text-[11px] font-bold" style="color:rgba(239,68,68,0.75)">-{{gapToFirst}}%</span>
             {{/if}}
@@ -1009,7 +1009,7 @@
   .tabulation-score { background: transparent !important; border: none !important; }
 }
 
-/* -- #3: Toolbar ? icons only on very small screens -- */
+/* -- #3: Toolbar � icons only on very small screens -- */
 @media (max-width: 520px) {
   .results-toolbar-actions .btn-sm {
     padding: 8px 10px !important;
@@ -1179,7 +1179,7 @@ document.getElementById("print-date") && (document.getElementById("print-date").
   window.addEventListener('resize',upd);
   upd();
 })();
-// #4 ? Tabulation scroll hint
+// #4 � Tabulation scroll hint
 (function() {
   var wrap = document.querySelector('.tabulation-scroll-wrapper');
   var scr  = document.querySelector('.tabulation-scroll');
@@ -1196,7 +1196,7 @@ document.getElementById("print-date") && (document.getElementById("print-date").
 
 <!-- -- Print-only Rankings Table -- -->
 <div class="print-rank-table" style="display:none">
-  <h2>Official Results — {{event.name}}</h2>
+  <h2>Official Results � {{event.name}}</h2>
   <div class="print-event-meta">
     {{#if event.date}}Date: {{event.date}} &nbsp;|&nbsp;{{/if}}
     {{judgeCount}} Judge(s) &nbsp;|&nbsp; {{ranked.length}} Contestant(s) &nbsp;|&nbsp; {{criteria.length}} Criteria &nbsp;|&nbsp;
@@ -1227,7 +1227,7 @@ document.getElementById("print-date") && (document.getElementById("print-date").
       {{/each}}
     </tbody>
   </table>
-  <div class="print-footer">ScoreSync ? Official Competition Results &bull; {{event.name}} &bull; <span class="print-date-footer"></span></div>
+  <div class="print-footer">ScoreSync � Official Competition Results &bull; {{event.name}} &bull; <span class="print-date-footer"></span></div>
 </div>
 
 <script>
@@ -1406,7 +1406,7 @@ function showAiModal(data, eventName) {
         + '<span style="font-weight:800;color:#e2e8f0;font-size:12px">' + a.judge + ' — ' + a.criteria + '</span>'
         + '<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(239,68,68,0.15);color:' + sc + '">' + (a.severity||'medium').toUpperCase() + '</span>'
         + '</div>'
-        + '<div style="font-size:11px;color:#94a3b8">Score: <strong style="color:#f1f5f9">' + a.score + '</strong> vs avg: <strong style="color:#f1f5f9">' + (typeof a.average === 'number'  — a.average.toFixed(1) : a.average) + '</strong></div>'
+        + '<div style="font-size:11px;color:#94a3b8">Score: <strong style="color:#f1f5f9">' + a.score + '</strong> vs avg: <strong style="color:#f1f5f9">' + (typeof a.average === 'number' ? a.average.toFixed(1) : a.average) + '</strong></div>'
         + (a.note ? '<div style="font-size:11px;color:#64748b;margin-top:3px">' + a.note + '</div>' : '')
         + '</div>';
     });

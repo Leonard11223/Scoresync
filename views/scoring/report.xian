@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>{{title}}</title>
-  <link href="https://fonts.googleapis.com/css2 ? family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
   <style>
     /* ── Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -136,7 +136,7 @@
     tbody td.center { text-align: center; }
     /* Make criteria columns compact */
     .criteria-col { max-width: 70px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    /* Remove horizontal scroll ? let table compress */
+    /* Remove horizontal scroll — let table compress */
     .paper { overflow: hidden; }
     div[style*="overflow-x:auto"] { overflow-x: visible !important; }
     @media (max-width: 700px) {
@@ -270,7 +270,7 @@
     <div class="report-header">
       <div class="header-top">
         <div class="header-logos">
-          <img src="/scoresync-logo.png ? v=8" alt="ScoreSync" class="header-logo"/>
+          <img src="/scoresync-logo.png?v=8" alt="ScoreSync" class="header-logo"/>
         </div>
         <div class="header-brand">
           ScoreSync
@@ -322,7 +322,7 @@
       </div>
       <div>
         <div class="section-title">Scoring Criteria</div>
-        <div class="section-sub">{{criteria.length}} criteria ? weights must total 100% per category</div>
+        <div class="section-sub">{{criteria.length}} criteria — weights must total 100% per category</div>
       </div>
     </div>
     {{#if isMultiCatReport}}
@@ -383,7 +383,7 @@
       </div>
       <div>
         <div class="section-title">Official Ranked Results</div>
-        <div class="section-sub">Final weighted scores ? averaged across all judges</div>
+        <div class="section-sub">Final weighted scores — averaged across all judges</div>
       </div>
     </div>
     <div style="overflow-x:auto">
@@ -430,7 +430,7 @@
     {{/if}}
 
     <div class="report-footer">
-      ScoreSync ? Official Competition Report &bull; {{generatedAt}}
+      ScoreSync — Official Competition Report &bull; {{generatedAt}}
     </div>
   </div>
 
