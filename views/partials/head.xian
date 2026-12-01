@@ -1042,55 +1042,7 @@
         if (sidebar) sidebar.classList.remove('collapsed');
       }
     })();
-    // ── Page loading indicator ──
-    (function() {
-      let spinnerTimer;
-      let navigating = false;
-
-      // Always look up the element at call time — the spinner lives in navbar.xian
-      // which is rendered after head.xian, so capturing it at IIFE init returns null.
-      function getSpinner() { return document.getElementById('page-loader-spinner'); }
-
-      function startLoader() {
-        navigating = true;
-        clearTimeout(spinnerTimer);
-        var sp = getSpinner();
-        if (sp) { sp.style.display = 'flex'; }
-      }
-
-      function stopLoader() {
-        // Only hide if we haven't started navigating away
-        if (navigating) return;
-        clearTimeout(spinnerTimer);
-        var sp = getSpinner();
-        if (sp) sp.style.display = 'none';
-      }
-
-      // Start on any internal link click
-      document.addEventListener('click', function(e) {
-        var a = e.target.closest('a');
-        if (!a) return;
-        if (a.getAttribute('target') === '_blank') return;
-        if (a.hasAttribute('download')) return;
-        var href = a.getAttribute('href') || '';
-        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
-        if (href.startsWith('http') && !href.startsWith(location.origin)) return;
-        startLoader();
-      }, true);
-
-      // Start on form submit
-      document.addEventListener('submit', function() {
-        startLoader();
-      }, true);
-
-      // Stop when the new page finishes loading (fires on the NEW page, not this one)
-      window.addEventListener('load', stopLoader);
-      // Also stop on bfcache restore (back/forward button)
-      window.addEventListener('pageshow', function() {
-        navigating = false;
-        stopLoader();
-      });
-    })();
+    // ── Page loading indicator handled by #ss-global-spinner below </head> ──
 
     // Keep Vercel serverless function warm — ping every 15s to avoid cold starts
     (function keepWarm() {
@@ -1679,11 +1631,7 @@
       okBtn.addEventListener('click', function() {
         // Show the full-screen loader immediately when the user confirms,
         // so there's no blank wait while the follow-up form/navigation runs.
-        var sp = document.getElementById('page-loader-spinner');
-        if (sp) {
-          sp.style.display = 'flex';
-          window.addEventListener('beforeunload', function() { sp.style.display = 'flex'; });
-        }
+        window._ssShowSpinner && window._ssShowSpinner();
         close(true);
       });
       cancelBtn.addEventListener('click', function() { close(false); });
@@ -1764,6 +1712,90 @@ document.addEventListener('submit', async function(e) {
 })();
   </script>
 </head>
+
+<!-- ── Full-screen Loading Spinner (injected here so it's always in the DOM) ── -->
+<style>
+#ss-global-spinner {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(0,0,0,0.85);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.ss-global-spinner-ring {
+  width: 50px;
+  aspect-ratio: 1;
+  display: grid;
+  border-radius: 50%;
+  background:
+    linear-gradient(0deg, rgb(255 255 255/50%) 30%, #0000 0 70%, rgb(255 255 255/100%) 0) 50%/8% 100%,
+    linear-gradient(90deg, rgb(255 255 255/25%) 30%, #0000 0 70%, rgb(255 255 255/75%) 0) 50%/100% 8%;
+  background-repeat: no-repeat;
+  animation: ssGlobalSpin 1s infinite steps(12);
+}
+.ss-global-spinner-ring::before,
+.ss-global-spinner-ring::after {
+  content: "";
+  grid-area: 1/1;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.915;
+  transform: rotate(30deg);
+}
+.ss-global-spinner-ring::after {
+  opacity: 0.83;
+  transform: rotate(60deg);
+}
+@keyframes ssGlobalSpin { 100% { transform: rotate(1turn); } }
+</style>
+<div id="ss-global-spinner" aria-label="Loading" role="status">
+  <div class="ss-global-spinner-ring"></div>
+  <span style="font-size:12px;font-weight:700;color:white;letter-spacing:0.25em;text-transform:uppercase;font-family:monospace">LOADING...</span>
+</div>
+<script>
+(function() {
+  var _navigating = false;
+
+  window._ssShowSpinner = function() {
+    _navigating = true;
+    var sp = document.getElementById('ss-global-spinner');
+    if (sp) sp.style.display = 'flex';
+  };
+  window._ssHideSpinner = function() {
+    if (_navigating) return;
+    var sp = document.getElementById('ss-global-spinner');
+    if (sp) sp.style.display = 'none';
+  };
+
+  // Show on any internal link click
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    if (a.getAttribute('target') === '_blank') return;
+    if (a.hasAttribute('download')) return;
+    var href = a.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    if (href.startsWith('http') && !href.startsWith(location.origin)) return;
+    window._ssShowSpinner();
+  }, true);
+
+  // Show on any form submit
+  document.addEventListener('submit', function() {
+    window._ssShowSpinner();
+  }, true);
+
+  // Hide on bfcache restore (back/forward) — reset navigating flag
+  window.addEventListener('pageshow', function() {
+    _navigating = false;
+    var sp = document.getElementById('ss-global-spinner');
+    if (sp) sp.style.display = 'none';
+  });
+})();
+</script>
 
 
 
