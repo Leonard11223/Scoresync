@@ -149,6 +149,7 @@ import {
   addContestantPage, storeContestant,
   editContestantPage, updateContestant, deleteContestant,
   selfRegisterPage, selfRegister,
+  eliminateContestant, restoreContestant, autoEliminate,
 } from "../controllers/contestantController.js";
 
 router.get( "/events/:eventId/contestants/add",              requireAuth, requireRole("admin","organizer","encoder"), addContestantPage);
@@ -156,6 +157,10 @@ router.post("/events/:eventId/contestants",                  requireAuth, requir
 router.get( "/events/:eventId/contestants/:id/edit",         requireAuth, requireRole("admin","organizer","encoder"), editContestantPage);
 router.post("/events/:eventId/contestants/:id/update",       requireAuth, requireRole("admin","organizer","encoder"), updateContestant);
 router.post("/events/:eventId/contestants/:id/delete",       requireAuth, requireRole("admin","organizer"),           deleteContestant);
+// Elimination routes
+router.post("/events/:eventId/contestants/:id/eliminate",    requireAuth, requireRole("admin","organizer"), eliminateContestant);
+router.post("/events/:eventId/contestants/:id/restore",      requireAuth, requireRole("admin","organizer"), restoreContestant);
+router.post("/events/:eventId/auto-eliminate",               requireAuth, requireRole("admin","organizer"), autoEliminate);
 // Public self-registration (no login)
 router.get( "/events/:eventId/self-register",  selfRegisterPage);
 router.post("/events/:eventId/self-register",  selfRegister);

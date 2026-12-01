@@ -6,6 +6,109 @@ import {
 import { autoCreateRegistrationRecord, autoDeleteRegistrationRecord } from "./inventoryController.js";
 import { sanitizeText } from "../utils/sanitize.js";
 
+// ─── Eliminate contestant (manual) ───────────────────────────────────────────
+export const eliminateContestant = async (req, res) => {
+  const { eventId, id } = req.params;
+  try {
+    const cSnap = await getDoc(doc(db, "events", eventId, "contestants", id));
+    if (!cSnap.exists()) {
+      req.flash("error_msg", "Contestant not found.");
+      return res.redirect(`/events/${eventId}`);
+    }
+    await updateDoc(doc(db, "events", eventId, "contestants", id), {
+      eliminated: true,
+      eliminatedAt: serverTimestamp(),
+      eliminatedBy: "manual",
+      eliminatedRound: "eliminations",
+    });
+    req.flash("success_msg", `"${cSnap.data().name}" has been eliminated.`);
+    res.redirect(`/events/${eventId}`);
+  } catch (err) {
+    console.error(err);
+    req.flash("error_msg", "Failed to eliminate contestant.");
+    res.redirect(`/events/${eventId}`);
+  }
+};
+
+// ─── Restore eliminated contestant ───────────────────────────────────────────
+export const restoreContestant = async (req, res) => {
+  const { eventId, id } = req.params;
+  try {
+    const cSnap = await getDoc(doc(db, "events", eventId, "contestants", id));
+    if (!cSnap.exists()) {
+      req.flash("error_msg", "Contestant not found.");
+      return res.redirect(`/events/${eventId}`);
+    }
+    await updateDoc(doc(db, "events", eventId, "contestants", id), {
+      eliminated: false,
+      eliminatedAt: null,
+      eliminatedBy: null,
+      eliminatedRound: null,
+    });
+    req.flash("success_msg", `"${cSnap.data().name}" has been restored.`);
+    res.redirect(`/events/${eventId}`);
+  } catch (err) {
+    console.error(err);
+    req.flash("error_msg", "Failed to restore contestant.");
+    res.redirect(`/events/${eventId}`);
+  }
+};
+
+// ─── Auto-eliminate: keep top N by score, eliminate the rest ─────────────────
+export const autoEliminate = async (req, res) => {
+  const { eventId } = req.params;
+  const topN = parseInt(req.body.topN, 10);
+  if (!topN || topN < 1) {
+    req.flash("error_msg", "Invalid Top N value.");
+    return res.redirect(`/events/${eventId}`);
+  }
+  try {
+    const [cSnap, sSnap] = await Promise.all([
+      getDocs(collection(db, "events", eventId, "contestants")),
+      getDocs(collection(db, "events", eventId, "scores")),
+    ]);
+
+    const contestants = cSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const allScores = sSnap.docs.map(d => d.data());
+
+    // Compute total score per contestant (sum of all score values averaged per criterion)
+    const scored = contestants.map(c => {
+      const myScores = allScores.filter(s => s.contestantId === c.id);
+      const total = myScores.reduce((sum, s) => sum + (Number(s.score) || 0), 0);
+      return { ...c, _total: total };
+    });
+
+    // Sort descending by total score
+    scored.sort((a, b) => b._total - a._total);
+
+    // Update event with eliminationTopN
+    await updateDoc(doc(db, "events", eventId), {
+      eliminationTopN: topN,
+      currentRound: "eliminations",
+    });
+
+    // Eliminate all except top N
+    const writes = scored.map((c, i) => {
+      const shouldEliminate = i >= topN;
+      return updateDoc(doc(db, "events", eventId, "contestants", c.id), {
+        eliminated: shouldEliminate,
+        eliminatedAt: shouldEliminate ? serverTimestamp() : null,
+        eliminatedBy: shouldEliminate ? "auto" : null,
+        eliminatedRound: shouldEliminate ? "eliminations" : null,
+      });
+    });
+    await Promise.all(writes);
+
+    const eliminatedCount = Math.max(0, scored.length - topN);
+    req.flash("success_msg", `Auto-elimination complete. Top ${topN} advance; ${eliminatedCount} eliminated.`);
+    res.redirect(`/events/${eventId}`);
+  } catch (err) {
+    console.error(err);
+    req.flash("error_msg", "Auto-elimination failed.");
+    res.redirect(`/events/${eventId}`);
+  }
+};
+
 // Contestants are sub-collections under events: events/{eventId}/contestants
 
 // ─── Add contestant form ──────────────────────────────────────────────────────

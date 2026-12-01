@@ -102,7 +102,9 @@ export const scoringPage = async (req, res) => {
       }
     }
 
-    const contestants = sortContestantsByNumber(cSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+    const contestants = sortContestantsByNumber(
+      cSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => !c.eliminated)
+    );
     const criteria = crSnap.docs ? crSnap.docs.map((d,i) => ({id:d.id,...d.data(),color:CRITERIA_COLORS[i%CRITERIA_COLORS.length]})) : crSnap;
 
     const scoreMap = {};

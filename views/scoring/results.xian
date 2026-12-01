@@ -367,7 +367,8 @@
       style="border-radius:14px;background:linear-gradient(135deg,#0d1526,#111827);border:1px solid rgba(255,255,255,0.07);box-shadow:0 2px 12px rgba(0,0,0,0.3);
       {{#if (eq rank 1)}}border-color:rgba(245,158,11,0.35);box-shadow:0 4px 20px rgba(245,158,11,0.12);{{/if}}
       {{#if (eq rank 2)}}border-color:rgba(148,163,184,0.25);{{/if}}
-      {{#if (eq rank 3)}}border-color:rgba(205,127,50,0.25);{{/if}}">
+      {{#if (eq rank 3)}}border-color:rgba(205,127,50,0.25);{{/if}}
+      {{#if eliminated}}opacity:0.65;{{/if}}">
 
       <!-- Contestant row -->
       <div class="results-standing-row px-4 py-3.5 flex items-center gap-3">
@@ -386,7 +387,13 @@
         <!-- Name + breakdown -->
         <div class="results-standing-name flex-1 min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <div class="font-extrabold text-sm leading-tight" style="color:var(--text-primary)">{{name}}</div>
+            <div class="font-extrabold text-sm leading-tight {{#if eliminated}}line-through{{/if}}" style="color:{{#if eliminated}}#94a3b8{{else}}var(--text-primary){{/if}}">{{name}}</div>
+            {{#if eliminated}}
+            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-black tracking-wider" style="background:rgba(220,38,38,0.2);color:#f87171;border:1px solid rgba(220,38,38,0.35)">
+              <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              ELIMINATED
+            </span>
+            {{/if}}
             {{#if tieDetected}}
               {{#if tieBroken}}
               <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold" style="background:rgba(217,119,6,0.18);color:#d97706">? Tie Broken</span>
@@ -503,7 +510,7 @@
       </thead>
       <tbody>
         {{#each ranked}}
-        <tr data-contestant-id="{{id}}" style="{{#if (eq rank 1)}}background:rgba(217,119,6,0.07){{else}}{{#if (eq rank 2)}}background:rgba(100,116,139,0.04){{/if}}{{/if}}">
+        <tr data-contestant-id="{{id}}" style="{{#if (eq rank 1)}}background:rgba(217,119,6,0.07){{else}}{{#if (eq rank 2)}}background:rgba(100,116,139,0.04){{/if}}{{/if}}{{#if eliminated}};opacity:0.6{{/if}}">
           <td class="text-center tabulation-sticky-rank">
             <span data-rank-cell class="inline-flex items-center justify-center w-8 h-8 rounded-full text-xs font-black"
               style="{{#if (eq rank 1)}}background:linear-gradient(135deg,#92400e,#f59e0b);color:#fff{{else}}{{#if (eq rank 2)}}background:linear-gradient(135deg,#334155,#94a3b8);color:#fff{{else}}{{#if (eq rank 3)}}background:linear-gradient(135deg,#78350f,#f97316);color:#fff{{else}}background:rgba(255,255,255,0.06);color:#64748b{{/if}}{{/if}}{{/if}}">
@@ -512,7 +519,10 @@
           </td>
           <td class="font-mono text-xs text-center tabulation-sticky-number" style="color:#64748b">{{number}}</td>
           <td class="tabulation-sticky-contestant">
-            <div class="font-extrabold text-sm" style="color:var(--text-primary)">{{name}}</div>
+            <div class="font-extrabold text-sm {{#if eliminated}}line-through{{/if}}" style="color:{{#if eliminated}}#64748b{{else}}var(--text-primary){{/if}}">{{name}}</div>
+            {{#if eliminated}}
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-black tracking-wider" style="background:rgba(220,38,38,0.18);color:#f87171;border:1px solid rgba(220,38,38,0.3)">ELIMINATED</span>
+            {{/if}}
             {{#if tieDetected}}
               {{#if tieBroken}}
               <span class="inline-flex items-center px-1 py-0.5 rounded text-[9px] font-bold" style="background:rgba(217,119,6,0.18);color:#d97706">? Tie Broken</span>

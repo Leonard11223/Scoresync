@@ -285,11 +285,43 @@
         {{#if isAdmin}}<a href="/events/{{event.id}}/contestants/add" class="btn-primary btn-sm text-xs px-3 py-1.5"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</a>{{/if}}
         {{#if isOrganizer}}<a href="/events/{{event.id}}/contestants/add" class="btn-primary btn-sm text-xs px-3 py-1.5"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</a>{{/if}}
       </div>
+
+      {{#if (or isAdmin isOrganizer)}}
+      <!-- Elimination Panel -->
+      <div class="px-4 pt-3 pb-2" style="border-bottom:1px solid var(--border-subtle);background:rgba(220,38,38,0.04)">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <span class="text-xs font-bold" style="color:#f87171">Elimination Round</span>
+            {{#if event.currentRound}}<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(220,38,38,0.15);color:#f87171;border:1px solid rgba(220,38,38,0.3)">{{event.currentRound}}</span>{{/if}}
+            {{#if event.eliminationTopN}}<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(37,99,235,0.12);color:#60a5fa;border:1px solid rgba(37,99,235,0.2)">Top {{event.eliminationTopN}} advance</span>{{/if}}
+          </div>
+          <form method="POST" action="/events/{{event.id}}/auto-eliminate" class="flex items-center gap-2" onsubmit="return confirmAutoElim(this)">
+            <input type="hidden" name="_csrf" value="{{csrfToken}}">
+            <input type="number" name="topN" min="1" placeholder="Top N" value="{{event.eliminationTopN}}"
+              class="rounded-lg px-2 py-1 text-xs font-bold w-20 text-center"
+              style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:var(--text-primary)">
+            <button type="submit" class="btn-sm text-xs font-bold flex items-center gap-1.5" style="background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border:none">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              Auto-Eliminate
+            </button>
+          </form>
+        </div>
+      </div>
+      <script>
+      function confirmAutoElim(form) {
+        var n = form.querySelector('[name="topN"]').value;
+        if (!n || n < 1) { alert('Enter a valid Top N number.'); return false; }
+        return confirm('Auto-eliminate all except the Top ' + n + ' by current scores? This will also restore any previously eliminated contestants.');
+      }
+      </script>
+      {{/if}}
+
       {{#if contestants.length}}
       <div class="p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3" data-stagger="fm-scale-in">
         {{#each contestants}}
         <div class="group contestant-card"
-          style="border:1px solid var(--border)">
+          style="border:1px solid var(--border){{#if eliminated}};opacity:0.6;filter:grayscale(60%){{/if}}">
           <!-- Photo or premium placeholder — loaded lazily after page render -->
           {{#if photo}}
           <div class="absolute inset-0 w-full h-full ss-lazy-photo" data-eid="{{../event.id}}" data-cid="{{id}}" style="background:linear-gradient(135deg,#1e293b,#334155)"></div>
@@ -302,18 +334,43 @@
           <!-- Gradient overlay always -->
           <div class="absolute inset-0" style="background:linear-gradient(0deg,rgba(10,20,60,0.75) 0%,rgba(10,20,60,0.15) 45%,transparent 70%)"></div>
 
+          <!-- Eliminated overlay -->
+          {{#if eliminated}}
+          <div class="absolute inset-0 flex items-center justify-center" style="background:rgba(127,0,0,0.45);z-index:5">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-black tracking-wider" style="background:rgba(220,38,38,0.9);color:#fff;border:1px solid rgba(255,80,80,0.5);box-shadow:0 2px 8px rgba(0,0,0,0.5)">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mr-1"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              ELIMINATED
+            </span>
+          </div>
+          {{/if}}
+
           <!-- Number badge top-left -->
-          <div class="absolute top-2 left-2">
+          <div class="absolute top-2 left-2" style="z-index:6">
             <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-white text-xs font-extrabold shadow-md border border-white/30" style="background:rgba(37,99,235,0.85)">{{number}}</span>
           </div>
 
           <!-- Admin/Organizer actions top-right -->
           {{#if ../isAdmin}}
-          <div class="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div class="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity" style="z-index:6">
             <a href="/events/{{../event.id}}/contestants/{{id}}/edit"
               class="btn-icon no-min-h" title="Edit">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             </a>
+            {{#if eliminated}}
+            <form method="POST" action="/events/{{../event.id}}/contestants/{{id}}/restore" class="inline">
+              <input type="hidden" name="_csrf" value="{{csrfToken}}">
+              <button class="btn-icon no-min-h" title="Restore" style="background:rgba(5,150,105,0.7)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              </button>
+            </form>
+            {{else}}
+            <form method="POST" action="/events/{{../event.id}}/contestants/{{id}}/eliminate" class="inline" onsubmit="return confirm('Manually eliminate this contestant?')">
+              <input type="hidden" name="_csrf" value="{{csrfToken}}">
+              <button class="btn-icon no-min-h" title="Eliminate" style="background:rgba(220,38,38,0.7)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </form>
+            {{/if}}
             <form method="POST" action="/events/{{../event.id}}/contestants/{{id}}/delete" class="inline" onsubmit="return false" data-confirm-title="Remove Contestant" data-confirm-msg="Remove this contestant from the event? This cannot be undone." data-confirm-ok="Remove" data-confirm-type="danger">
     <input type="hidden" name="_csrf" value="{{csrfToken}}">
               <button class="btn-icon no-min-h" title="Delete">
@@ -323,11 +380,26 @@
           </div>
           {{/if}}
           {{#if ../isOrganizer}}
-          <div class="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div class="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity" style="z-index:6">
             <a href="/events/{{../event.id}}/contestants/{{id}}/edit"
               class="btn-icon no-min-h" title="Edit">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             </a>
+            {{#if eliminated}}
+            <form method="POST" action="/events/{{../event.id}}/contestants/{{id}}/restore" class="inline">
+              <input type="hidden" name="_csrf" value="{{csrfToken}}">
+              <button class="btn-icon no-min-h" title="Restore" style="background:rgba(5,150,105,0.7)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              </button>
+            </form>
+            {{else}}
+            <form method="POST" action="/events/{{../event.id}}/contestants/{{id}}/eliminate" class="inline" onsubmit="return confirm('Manually eliminate this contestant?')">
+              <input type="hidden" name="_csrf" value="{{csrfToken}}">
+              <button class="btn-icon no-min-h" title="Eliminate" style="background:rgba(220,38,38,0.7)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </form>
+            {{/if}}
             <form method="POST" action="/events/{{../event.id}}/contestants/{{id}}/delete" class="inline" onsubmit="return false" data-confirm-title="Remove Contestant" data-confirm-msg="Remove this contestant from the event? This cannot be undone." data-confirm-ok="Remove" data-confirm-type="danger">
     <input type="hidden" name="_csrf" value="{{csrfToken}}">
               <button class="btn-icon no-min-h" title="Delete">
