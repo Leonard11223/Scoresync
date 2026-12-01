@@ -8,6 +8,7 @@ import { fileURLToPath } from "url";
 import { dirname } from "path";
 import { injectUser } from "./middleware/auth.js";
 import { csrfMiddleware, csrfProtect } from "./middleware/csrf.js";
+import { logoutUser } from "./controllers/authController.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname  = dirname(__filename);
@@ -76,6 +77,10 @@ app.use((req, res, next) => {
   res.locals.success_html = (msgs.success_msg || [])[0] || ""; // allows HTML in success
   next();
 });
+// ─── Logout — registered BEFORE injectUser to skip Firestore avatar lookup ───
+app.get("/logout",  logoutUser);
+app.post("/logout", logoutUser);
+
 app.use(injectUser);
 app.use(csrfMiddleware);  // generates + exposes csrfToken to all views
 app.use(csrfProtect);     // validates token on every POST/PUT/DELETE
