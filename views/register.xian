@@ -244,10 +244,9 @@
   .auth-btn:hover::before { left: 150%; }
   .auth-btn:active { transform: translateY(0); transition-duration: 0.1s; }
   .auth-btn.loading { opacity: 0.8; cursor: not-allowed; pointer-events: none; }
-  .auth-btn .btn-spinner { display: none; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+  .auth-btn .btn-spinner { display: none; width: 18px; height: 18px; aspect-ratio: 1; display: grid; border-radius: 50%; background: linear-gradient(0deg,rgb(0 0 0/50%) 30%,#0000 0 70%,rgb(0 0 0/100%) 0) 50%/8% 100%, linear-gradient(90deg,rgb(0 0 0/25%) 30%,#0000 0 70%,rgb(0 0 0/75%) 0) 50%/100% 8%; background-repeat: no-repeat; animation: l23 1s infinite steps(12); }
   .auth-btn.loading .btn-spinner { display: block; }
   .auth-btn.loading .btn-text { opacity: 0.8; }
-  @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ── Note ── */
   .auth-note { text-align: center; font-size: 11.5px; color: rgba(100,116,139,0.6); margin-top: 10px; }
@@ -267,33 +266,12 @@
   .auth-home-link:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.18); }
 
   /* ── Loader ── */
-  .auth-loader { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 9999; background: rgba(255,255,255,0.06); overflow: hidden; opacity: 0; transition: opacity 0.2s ease; }
-  .auth-loader.active { opacity: 1; }
-  .auth-loader-bar {
-    height: 100%; width: 0%;
-    background: linear-gradient(90deg,
-      #4f46e5, #7c3aed, #a78bfa, #6366f1, #06b6d4, #7c3aed, #4f46e5);
-    background-size: 300% 100%;
-    animation: loaderFlow 1.2s linear infinite;
-    border-radius: 0 3px 3px 0;
-    box-shadow: 0 0 20px rgba(124,58,237,1), 0 0 40px rgba(124,58,237,0.5);
-    transition: width 0.25s cubic-bezier(0.16,1,0.3,1);
-    position: relative; overflow: hidden;
-  }
-  .auth-loader-bar::after {
-    content: '';
-    position: absolute; top: 0; right: 0;
-    width: 60px; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
-    animation: loaderGlow 0.8s ease-in-out infinite;
-  }
-  @keyframes loaderFlow {
-    from { background-position: 100% 0; }
-    to   { background-position: -200% 0; }
-  }
-  @keyframes loaderGlow {
-    0%,100% { opacity: 0; transform: translateX(-30px); }
-    50%     { opacity: 1; transform: translateX(0); }
+  .auth-loader-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(7,11,24,0.85);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    flex-direction: column; align-items: center; justify-content: center; gap: 16px;
   }
 
   /* ── Stagger field entrance ── */
@@ -362,12 +340,10 @@
 
 <div class="auth-bg"></div>
 <div class="auth-bg-particles" id="auth-particles"></div>
-<div class="auth-loader" id="auth-loader"><div class="auth-loader-bar" id="auth-loader-bar"></div></div>
 
 <!-- Centered loading overlay -->
-<div id="auth-spin-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(7,11,24,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);flex-direction:column;align-items:center;justify-content:center;gap:16px">
-  <div style="width:52px;height:52px;border-radius:50%;border:3px solid rgba(99,102,241,0.2);border-top-color:#6366f1;animation:spin 0.7s linear infinite"></div>
-  <span style="font-size:12px;font-weight:700;color:#a5b4fc;letter-spacing:0.12em;text-transform:uppercase">Submitting...</span>
+<div id="auth-spin-overlay" class="auth-loader-overlay" style="display:none">
+  <div class="loader"></div>
 </div>
 
 <body class="auth-page" style="overflow-x:hidden">
@@ -560,25 +536,7 @@ document.querySelectorAll('input[name="role"]').forEach(function(r){
     };
     if(colors[r.value]){card.style.background=colors[r.value][0];card.style.borderColor=colors[r.value][1];card.style.boxShadow=colors[r.value][2];}
   });
-});// ── Premium loader with completion ──
-function startLoader(){
-  var l=document.getElementById('auth-loader'),b=document.getElementById('auth-loader-bar');
-  if(!l||!b)return;
-  l.classList.add('active'); b.style.transition='none'; b.style.width='0%';
-  requestAnimationFrame(function(){
-    b.style.transition='width 0.3s cubic-bezier(0.16,1,0.3,1)';
-    setTimeout(function(){b.style.width='30%'},40);
-    setTimeout(function(){b.style.width='60%'},400);
-    setTimeout(function(){b.style.width='80%'},900);
-  });
-}
-function completeLoader(){
-  var l=document.getElementById('auth-loader'),b=document.getElementById('auth-loader-bar');
-  if(!l||!b)return;
-  b.style.transition='width 0.3s cubic-bezier(0.16,1,0.3,1)';
-  b.style.width='100%';
-  setTimeout(function(){ l.style.opacity='0'; setTimeout(function(){ l.classList.remove('active'); b.style.width='0%'; l.style.opacity=''; },300); },350);
-}
+});// ── Loader ──
 document.querySelectorAll('.auth-card form').forEach(function(f){
   f.addEventListener('submit',function(e){
     // Validate password match before submit
@@ -591,15 +549,12 @@ document.querySelectorAll('.auth-card form').forEach(function(f){
       p2.focus();
       return;
     }
-    startLoader();
-    // Show centered spinner overlay
     var overlay=document.getElementById('auth-spin-overlay');
     if(overlay) overlay.style.display='flex';
     var btn=f.querySelector('.auth-btn');
     if(btn){btn.classList.add('loading');var t=btn.querySelector('.btn-text');if(t)t.textContent=btn.dataset.loading||'Please wait...';}
   });
 });
-window.addEventListener('pagehide', completeLoader);
 // ── Floating particles ──
 (function(){
   var wrap=document.getElementById('auth-particles');

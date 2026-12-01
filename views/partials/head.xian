@@ -163,7 +163,7 @@
         -webkit-overflow-scrolling: touch !important;
       }
       /* Generic modals inside fixed overlay */
-      .fixed.inset-0 > div:not([id="sidebar-overlay"]):not([id="page-loader"]):not([id="page-loader-spinner"]) {
+      .fixed.inset-0 > div:not([id="sidebar-overlay"]):not([id="page-loader-spinner"]) {
         max-height: 92dvh !important;
         overflow-y: auto !important;
       }
@@ -952,55 +952,45 @@
     }
 
     /* ── Global Page Loading Indicator ── */
-    #page-loader {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      z-index: 9999;
-      pointer-events: none;
-      display: none;
-    }
-    #page-loader-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #4f46e5, #7c3aed, #06b6d4);
-      background-size: 200% 100%;
-      border-radius: 0 3px 3px 0;
-      transition: width 0.2s ease;
-    }
-    #page-loader.active #page-loader-bar {
-      animation: loaderShimmer 1.4s linear infinite;
-      box-shadow: 0 0 10px rgba(99,102,241,0.6);
-    }
     #page-loader-spinner {
       position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+      inset: 0;
       z-index: 9998;
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      justify-content: center;
+      background: rgba(7,11,24,0.75);
+      backdrop-filter: blur(6px);
     }
-    #page-loader-spinner .spinner-ring {
-      width: 44px; height: 44px;
-      border: 3px solid rgba(99,102,241,0.2);
-      border-top-color: #6366f1;
+
+    /* ── Loader spinner ── */
+    .loader {
+      width: 50px;
+      aspect-ratio: 1;
+      display: grid;
       border-radius: 50%;
-      animation: spin 0.7s linear infinite;
+      background:
+        linear-gradient(0deg ,rgb(0 0 0/50%) 30%,#0000 0 70%,rgb(0 0 0/100%) 0) 50%/8% 100%,
+        linear-gradient(90deg,rgb(0 0 0/25%) 30%,#0000 0 70%,rgb(0 0 0/75% ) 0) 50%/100% 8%;
+      background-repeat: no-repeat;
+      animation: l23 1s infinite steps(12);
     }
-    #page-loader-spinner span {
-      font-size: 12px; font-weight: 700;
-      color: #6366f1; letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .loader::before,
+    .loader::after {
+       content: "";
+       grid-area: 1/1;
+       border-radius: 50%;
+       background: inherit;
+       opacity: 0.915;
+       transform: rotate(30deg);
     }
-    @keyframes loaderShimmer {
-      0%   { background-position: 200% center; }
-      100% { background-position: -200% center; }
+    .loader::after {
+       opacity: 0.83;
+       transform: rotate(60deg);
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    @keyframes l23 {
+      100% { transform: rotate(1turn); }
     }
     @keyframes slideUpIn {
       from { opacity: 0; transform: translateX(-50%) translateY(80px); }
@@ -1054,37 +1044,14 @@
     })();
     // ── Page loading indicator ──
     (function() {
-      const bar     = document.getElementById('page-loader-bar');
       const spinner = document.getElementById('page-loader-spinner');
-      let timer, spinnerTimer;
 
       function startLoader() {
-        const loader = document.getElementById('page-loader');
-        if (loader) { loader.style.display = 'block'; loader.style.opacity = '1'; loader.classList.add('active'); }
-        if (bar) { bar.style.width = '0%'; bar.style.transition = 'none'; }
-        // Animate to 85% quickly, hold there until page loads
-        requestAnimationFrame(() => {
-          if (bar) { bar.style.transition = 'width 8s cubic-bezier(0.1,0.05,0.01,1)'; bar.style.width = '85%'; }
-        });
-        // Show spinner after 200ms for slow navigations
-        spinnerTimer = setTimeout(() => {
-          if (spinner) { spinner.style.display = 'flex'; }
-        }, 200);
+        if (spinner) { spinner.style.display = 'flex'; }
       }
 
       function stopLoader() {
-        clearTimeout(spinnerTimer);
-        const loader = document.getElementById('page-loader');
-        if (loader) loader.classList.remove('active');
-        if (bar) { bar.style.transition = 'width 0.2s ease'; bar.style.width = '100%'; }
         if (spinner) spinner.style.display = 'none';
-        setTimeout(() => {
-          if (bar) { bar.style.transition = 'opacity 0.3s ease'; bar.style.opacity = '0'; }
-          setTimeout(() => {
-            if (bar) { bar.style.width = '0%'; bar.style.opacity = '1'; bar.style.transition = ''; }
-            if (loader) { loader.style.display = 'none'; }
-          }, 300);
-        }, 200);
       }
 
       // Start on any link click (except anchors, external, download, target=_blank)
@@ -1803,7 +1770,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (btn.disabled) return;
       btn.disabled = true;
       var originalHtml = btn.innerHTML;
-      btn.innerHTML = '<svg class="animate-spin" style="display:inline-block;width:16px;height:16px;vertical-align:middle;margin-right:6px" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-opacity="0.3"/><path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>' + (btn.textContent || 'Processing...');
+      btn.innerHTML = '<span class="loader" style="width:16px;height:16px;display:inline-grid;vertical-align:middle;margin-right:6px;animation:l23 1s infinite steps(12)"></span>' + (btn.textContent || 'Processing...');
       setTimeout(function() {
         btn.disabled = false;
         btn.innerHTML = originalHtml;
@@ -2024,27 +1991,6 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 
 /* ══ PREMIUM LOADING ANIMATION ══════════════════════════════════════════════ */
-
-/* Top progress bar — thicker + vivid */
-#ss-page-progress {
-  position: fixed !important;
-  top: 0 !important; left: 0 !important; right: 0 !important;
-  height: 4px !important;
-  z-index: 99999 !important;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4, #10b981, #6366f1) !important;
-  background-size: 300% 100% !important;
-  animation: progressMove 1.2s linear infinite, progressGrow 0.6s cubic-bezier(0.16,1,0.3,1) forwards !important;
-  transform-origin: left !important;
-  box-shadow: 0 0 16px rgba(99,102,241,0.8), 0 0 4px rgba(6,182,212,0.6) !important;
-}
-@keyframes progressMove {
-  0%   { background-position: 0% 0%; }
-  100% { background-position: 300% 0%; }
-}
-@keyframes progressGrow {
-  from { transform: scaleX(0); opacity:0; }
-  to   { transform: scaleX(1); opacity:1; }
-}
 
 /* Page entrance animation */
 main.ss-page-transition {
