@@ -1464,19 +1464,6 @@
   
     /* ══ GLOBAL UI/UX IMPROVEMENTS ══════════════════════════════════════════ */
 
-    /* ── Page Load Progress Bar ── */
-    #ss-page-progress {
-      position:fixed; top:0; left:0; right:0; height:4px; z-index:99999;
-      background:linear-gradient(90deg,#10b981,#6366f1,#3b82f6,#10b981);
-      background-size:200% 100%;
-      animation:ss-progress-gradient 2s linear infinite, progressGrow 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
-      transform-origin:left;
-      box-shadow:0 0 10px rgba(99,102,241,0.6),0 0 20px rgba(99,102,241,0.3);
-    }
-    @keyframes progressGrow { from{transform:scaleX(0)} to{transform:scaleX(1)} }
-    @keyframes progressPulse { 0%,100%{background-position:0% 0%} 50%{background-position:100% 0%} }
-    @keyframes ss-progress-gradient { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
-
     /* ── Skeleton loaders ── */
     .ss-skeleton {
       background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-sub) 50%, var(--bg-card) 75%);
@@ -1727,20 +1714,6 @@ document.addEventListener('submit', async function(e) {
 {{! firebase-rt removed to reduce Firestore reads }}
 
 <script>
-// ── Page Load Progress Bar
-(function() {
-  var bar = document.createElement('div');
-  bar.id = 'ss-page-progress';
-  document.documentElement.appendChild(bar);
-  window.addEventListener('load', function() {
-    setTimeout(function() {
-      bar.style.opacity = '0';
-      bar.style.transition = 'opacity 0.4s ease';
-      setTimeout(function() { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400);
-    }, 300);
-  });
-})();
-
 // ── Auto-dismiss alerts after 5 seconds
 document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.alert-success, .alert-error').forEach(function(el) {
