@@ -1,14 +1,13 @@
 ﻿{{> head }}
-<body class="auth-page" style="overflow-x:hidden">
 <style>
   /* ── Page ── */
   body.auth-page {
     min-height: 100vh; min-height: 100svh;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; align-items: flex-start; justify-content: center;
     padding: 24px 16px;
     position: relative; isolation: isolate;
     overflow-y: auto; overflow-x: hidden;
-    background: #0f1117;
+    background: var(--bg-page);
   }
 
   /* ── Mesh gradient background ── */
@@ -370,6 +369,7 @@
   <span style="font-size:12px;font-weight:700;color:white;letter-spacing:0.25em;text-transform:uppercase;font-family:monospace">LOADING...</span>
 </div>
 
+<body class="auth-page" style="overflow-x:hidden">
 <div class="auth-shell fm-fade-up">
 
   <div class="auth-logomark">

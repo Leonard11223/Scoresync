@@ -1042,7 +1042,60 @@
         if (sidebar) sidebar.classList.remove('collapsed');
       }
     })();
-    // ── Page loading indicator handled by #ss-global-spinner below </head> ──
+    // ── Page loading indicator ──
+    (function() {
+      const bar     = document.getElementById('page-loader-bar');
+      const spinner = document.getElementById('page-loader-spinner');
+      let timer, spinnerTimer;
+
+      function startLoader() {
+        const loader = document.getElementById('page-loader');
+        if (loader) { loader.style.display = 'none'; } // hide top bar
+        spinnerTimer = setTimeout(() => {
+          if (spinner) { spinner.style.display = 'flex'; }
+        }, 10);
+      }
+
+      function stopLoader() {
+        clearTimeout(spinnerTimer);
+        const loader = document.getElementById('page-loader');
+        if (loader) loader.classList.remove('active');
+        if (bar) { bar.style.transition = 'width 0.2s ease'; bar.style.width = '100%'; }
+        if (spinner) spinner.style.display = 'none';
+        setTimeout(() => {
+          if (bar) { bar.style.transition = 'opacity 0.3s ease'; bar.style.opacity = '0'; }
+          setTimeout(() => {
+            if (bar) { bar.style.width = '0%'; bar.style.opacity = '1'; bar.style.transition = ''; }
+            if (loader) { loader.style.display = 'none'; }
+          }, 300);
+        }, 200);
+      }
+
+      // Start on any link click (except anchors, external, download, target=_blank)
+      document.addEventListener('click', function(e) {
+        const a = e.target.closest('a');
+        if (!a) return;
+        if (a.getAttribute('target') === '_blank') return;
+        if (a.hasAttribute('download')) return;
+        const href = a.getAttribute('href') || '';
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+        if (href.startsWith('http') && !href.startsWith(location.origin)) return;
+        if (href === '/logout' || href.includes('logout')) return;
+        startLoader();
+      }, true);
+
+      // Start on form submit
+      document.addEventListener('submit', function() {
+        startLoader();
+      }, true);
+
+      // Stop when page fully loads
+      window.addEventListener('load', stopLoader);
+      // Also stop on pageshow (bfcache restore)
+      window.addEventListener('pageshow', stopLoader);
+      // If DOMContentLoaded already fired, stop now
+      if (document.readyState !== 'loading') stopLoader();
+    })();
 
     // Keep Vercel serverless function warm — ping every 15s to avoid cold starts
     (function keepWarm() {
@@ -1629,9 +1682,8 @@
       }
 
       okBtn.addEventListener('click', function() {
-        // Show the full-screen loader immediately when the user confirms,
-        // so there's no blank wait while the follow-up form/navigation runs.
-        window._ssShowSpinner && window._ssShowSpinner();
+        var s = document.getElementById('page-loader-spinner');
+        if (s) s.style.display = 'flex';
         close(true);
       });
       cancelBtn.addEventListener('click', function() { close(false); });
@@ -1711,61 +1763,8 @@ document.addEventListener('submit', async function(e) {
   }
 })();
   </script>
-<script>
-// ── Global full-screen spinner ─────────────────────────────────────────────
-// Appends to <html> (not body) so the between-head-and-body script tag
-// does not trigger an implicit body, which would break auth page centering.
-(function() {
-  var _navigating = false;
-
-  function injectSpinner() {
-    if (document.getElementById('ss-global-spinner')) return;
-    var style = document.createElement('style');
-    style.textContent = '#ss-global-spinner{display:none;position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,0.85);flex-direction:column;align-items:center;justify-content:center;gap:20px}.ss-spin-ring{width:50px;aspect-ratio:1;display:grid;border-radius:50%;background:linear-gradient(0deg,rgb(255 255 255/50%) 30%,#0000 0 70%,rgb(255 255 255/100%) 0) 50%/8% 100%,linear-gradient(90deg,rgb(255 255 255/25%) 30%,#0000 0 70%,rgb(255 255 255/75%) 0) 50%/100% 8%;background-repeat:no-repeat;animation:ssSpinAnim 1s infinite steps(12)}.ss-spin-ring::before,.ss-spin-ring::after{content:"";grid-area:1/1;border-radius:50%;background:inherit}.ss-spin-ring::before{opacity:.915;transform:rotate(30deg)}.ss-spin-ring::after{opacity:.83;transform:rotate(60deg)}@keyframes ssSpinAnim{100%{transform:rotate(1turn)}}';
-    document.head.appendChild(style);
-    var el = document.createElement('div');
-    el.id = 'ss-global-spinner';
-    el.setAttribute('aria-label', 'Loading');
-    el.setAttribute('role', 'status');
-    el.innerHTML = '<div class="ss-spin-ring"></div><span style="font-size:12px;font-weight:700;color:white;letter-spacing:0.25em;text-transform:uppercase;font-family:monospace">LOADING...</span>';
-    // Append to <html>, NOT document.body — avoids implicit-body side effects
-    // when this script runs between </head> and the view's own <body> tag.
-    document.documentElement.appendChild(el);
-  }
-
-  window._ssShowSpinner = function() {
-    _navigating = true;
-    injectSpinner();
-    var sp = document.getElementById('ss-global-spinner');
-    if (sp) sp.style.display = 'flex';
-  };
-
-  // Show on any internal link click
-  document.addEventListener('click', function(e) {
-    var a = e.target.closest('a');
-    if (!a) return;
-    if (a.getAttribute('target') === '_blank') return;
-    if (a.hasAttribute('download')) return;
-    var href = a.getAttribute('href') || '';
-    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
-    if (href.startsWith('http') && !href.startsWith(location.origin)) return;
-    window._ssShowSpinner();
-  }, true);
-
-  // Show on any form submit
-  document.addEventListener('submit', function() {
-    window._ssShowSpinner();
-  }, true);
-
-  // Reset on bfcache restore (back/forward button)
-  window.addEventListener('pageshow', function() {
-    _navigating = false;
-    var sp = document.getElementById('ss-global-spinner');
-    if (sp) sp.style.display = 'none';
-  });
-})();
-</script>
 </head>
+
 
 
 <style>
