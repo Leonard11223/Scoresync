@@ -2,7 +2,7 @@
   "name": "ScoreSync — Competition Management",
   "short_name": "ScoreSync",
   "description": "Official competition scoring and tabulation system",
-  "start_url": "/dashboard",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

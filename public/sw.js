@@ -1,7 +1,7 @@
-// ScoreSync Service Worker — v15
+// ScoreSync Service Worker — v16
 // PWA support: caches static assets for fast loads
 
-const CACHE_STATIC = 'scoresync-static-v15';
+const CACHE_STATIC = 'scoresync-static-v16';
 const CACHE_FONTS  = 'scoresync-fonts-v8';
 
 const STATIC_ASSETS = [
@@ -105,7 +105,7 @@ self.addEventListener('push', e => {
     body: data.body || '',
     icon: data.icon || '/icon.png',
     badge: data.badge || '/icon.png',
-    data: { url: data.url || '/dashboard' },
+    data: { url: data.url || '/' },
     vibrate: [200, 100, 200],
     tag: 'scoresync-notif',
     renotify: true,
