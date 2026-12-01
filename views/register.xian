@@ -365,20 +365,7 @@
 
 <!-- Centered loading overlay -->
 <div id="auth-spin-overlay" style="display:none;position:fixed;inset:0;z-index:99999;background:#000;flex-direction:column;align-items:center;justify-content:center;gap:20px">
-  <svg width="64" height="64" viewBox="0 0 64 64" style="animation:classicSpinAnim 1s steps(12,end) infinite">
-    <g opacity="0.12" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(0)"/></g>
-    <g opacity="0.22" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(30)"/></g>
-    <g opacity="0.32" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(60)"/></g>
-    <g opacity="0.42" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(90)"/></g>
-    <g opacity="0.52" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(120)"/></g>
-    <g opacity="0.62" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(150)"/></g>
-    <g opacity="0.72" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(180)"/></g>
-    <g opacity="0.80" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(210)"/></g>
-    <g opacity="0.87" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(240)"/></g>
-    <g opacity="0.92" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(270)"/></g>
-    <g opacity="0.96" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(300)"/></g>
-    <g opacity="1.00" transform="translate(32,32)"><rect x="-3" y="-16" width="6" height="12" rx="3" fill="white" transform="rotate(330)"/></g>
-  </svg>
+  <div class="ss-loader"></div>
   <span style="font-size:12px;font-weight:700;color:white;letter-spacing:0.25em;text-transform:uppercase;font-family:monospace">LOADING...</span>
 </div>
 

@@ -107,7 +107,6 @@
     {{/if}}
 
     {{#if isTabulator}}
-    <div class="sidebar-section"><span style="display:inline-block;width:5px;height:5px;border-radius:9999px;background:linear-gradient(135deg,#34d399,#2563eb);vertical-align:middle;margin-right:6px;margin-bottom:1px"></span>Scoring</div>
     {{/if}}
 
     {{#if isEncoder}}

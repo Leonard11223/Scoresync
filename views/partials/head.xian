@@ -936,56 +936,34 @@
     }
 
     /* ── Global Page Loading Indicator ── */
-    /* ── CLASSIC BLACK LOADING SPINNER ── */
-    #page-loader { display: none; } /* hide the top bar — using full overlay instead */
+        /* ── CSS SPINNER (applies globally) ── */
+    #page-loader { display: none; }
     #page-loader-bar { display: none; }
-
     #page-loader-spinner {
-      position: fixed !important;
-      inset: 0 !important;
-      z-index: 99998 !important;
-      background: #000 !important;
-      display: none;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 20px !important;
+      position: fixed !important; inset: 0 !important; z-index: 99998 !important;
+      background: #000 !important; display: none;
+      flex-direction: column !important; align-items: center !important;
+      justify-content: center !important; gap: 20px !important;
     }
-    #page-loader-spinner .spinner-ring {
-      display: none; /* hide old ring */
-    }
-    #page-loader-spinner .classic-spinner {
-      width: 64px; height: 64px;
-      animation: classicSpinAnim 1s steps(12, end) infinite;
-    }
+    #page-loader-spinner .spinner-ring, #page-loader-spinner .classic-spinner { display: none; }
     #page-loader-spinner span {
-      font-size: 12px !important;
-      font-weight: 700 !important;
-      color: white !important;
-      letter-spacing: 0.25em !important;
-      text-transform: uppercase !important;
-      font-family: monospace !important;
+      font-size: 12px !important; font-weight: 700 !important; color: white !important;
+      letter-spacing: 0.25em !important; text-transform: uppercase !important; font-family: monospace !important;
     }
-    @keyframes classicSpinAnim { to { transform: rotate(360deg); } }
-    #page-loader-spinner {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 9998;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
+    .ss-loader {
+      width: 50px; aspect-ratio: 1; display: grid; border-radius: 50%;
+      background:
+        linear-gradient(0deg ,rgb(255 255 255/50%) 30%,#0000 0 70%,rgb(255 255 255/100%) 0) 50%/8% 100%,
+        linear-gradient(90deg,rgb(255 255 255/25%) 30%,#0000 0 70%,rgb(255 255 255/75%) 0) 50%/100% 8%;
+      background-repeat: no-repeat;
+      animation: ssLoaderSpin 1s infinite steps(12);
     }
-    #page-loader-spinner .spinner-ring {
-      display: none; /* replaced by classic-spinner */
+    .ss-loader::before, .ss-loader::after {
+      content: ""; grid-area: 1/1; border-radius: 50%; background: inherit;
+      opacity: 0.915; transform: rotate(30deg);
     }
-    #page-loader-spinner span {
-      font-size: 12px; font-weight: 700;
-      color: white; letter-spacing: 0.25em;
-      text-transform: uppercase; font-family: monospace;
-    }
+    .ss-loader::after { opacity: 0.83; transform: rotate(60deg); }
+    @keyframes ssLoaderSpin { 100% { transform: rotate(1turn); } }
     @keyframes loaderShimmer {
       0%   { background-position: 200% center; }
       100% { background-position: -200% center; }
