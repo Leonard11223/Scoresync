@@ -316,4 +316,14 @@ fixSidebarForViewport();
 document.addEventListener('DOMContentLoaded', fixSidebarForViewport);
 // Re-check on resize (e.g. rotating phone)
 window.addEventListener('resize', function() { fixSidebarForViewport(); });
+
+// ── Show spinner on all sidebar link clicks ──
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.sidebar-link').forEach(function(a) {
+    a.addEventListener('click', function() {
+      var s = document.getElementById('page-loader-spinner');
+      if (s) s.style.display = 'flex';
+    });
+  });
+});
 </script>
