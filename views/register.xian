@@ -369,7 +369,7 @@
   <span style="font-size:12px;font-weight:700;color:white;letter-spacing:0.25em;text-transform:uppercase;font-family:monospace">LOADING...</span>
 </div>
 
-<body class="auth-page" style="overflow-x:hidden">
+<body class="auth-page" style="overflow-x:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px">
 <div class="auth-shell fm-fade-up">
 
   <div class="auth-logomark">
