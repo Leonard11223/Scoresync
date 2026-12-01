@@ -443,16 +443,12 @@
 
   /* -- Logo float (CTA section) -- */
   .cta-logo-wrap {
-    animation: ctaLogoFloat 6s ease-in-out infinite, ctaLogoPulse 5s ease-in-out infinite;
+    animation: ctaLogoFloat 6s ease-in-out infinite;
   }
   @keyframes ctaLogoFloat {
     0%,100% { transform: translateY(0); }
     50%     { transform: translateY(-8px); }
   }
-  @keyframes ctaLogoPulse {
-    0%   { box-shadow: 0 20px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08), 0 0 20px rgba(124,58,237,0.2); }
-    50%  { box-shadow: 0 20px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(99,102,241,0.35), 0 0 32px rgba(99,102,241,0.35); }
-    100% { box-shadow: 0 20px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08), 0 0 20px rgba(124,58,237,0.2); }
   }
 
   /* -- Feature card shimmer on hover -- */
