@@ -497,9 +497,21 @@ document.addEventListener('click', function(e) {
   document.getElementById('event-type-chevron').style.transform = '';
 });
 
-// Keep dropdown anchored to button while page scrolls or resizes
-window.addEventListener('scroll', positionTypeDropdown, true);
-window.addEventListener('resize', positionTypeDropdown);
+// Close dropdown on scroll (avoids jitter from repositioning on every scroll tick)
+window.addEventListener('scroll', function() {
+  const dd = document.getElementById('event-type-dropdown');
+  if (dd && !dd.classList.contains('hidden')) {
+    dd.classList.add('hidden');
+    document.getElementById('event-type-chevron').style.transform = '';
+  }
+}, true);
+window.addEventListener('resize', function() {
+  const dd = document.getElementById('event-type-dropdown');
+  if (dd && !dd.classList.contains('hidden')) {
+    dd.classList.add('hidden');
+    document.getElementById('event-type-chevron').style.transform = '';
+  }
+});
 
 /* -- Auto-set status from date + time + endTime -- */
 function autoSetStatus() {
