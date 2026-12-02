@@ -209,7 +209,11 @@ export const registerUser = async (req, res) => {
 // ─── Forgot password ──────────────────────────────────────────────────────────
 
 export const forgotPassword = async (req, res) => {
-  const { email } = req.body;
+  const email = sanitizeEmail(req.body.email);
+  if (!email) {
+    req.flash("error_msg", "Invalid email address.");
+    return res.redirect("/forgot-password");
+  }
   try {
     await sendPasswordResetEmail(auth, email);
     req.flash("success_msg", "Password reset email sent. Check your inbox.");

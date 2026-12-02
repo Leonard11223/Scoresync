@@ -9,7 +9,7 @@ router.get('/api/firebase-config', (req, res) => {
   if (!process.env.FIREBASE_API_KEY) {
     return res.status(500).json({ error: 'Firebase not configured' });
   }
-  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.setHeader('Cache-Control', 'public, max-age=86400'); // 24h — these values never change at runtime
   res.json({
     apiKey:     process.env.FIREBASE_API_KEY,
     authDomain: process.env.FIREBASE_AUTH_DOMAIN,

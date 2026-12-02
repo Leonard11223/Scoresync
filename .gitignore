@@ -6,6 +6,8 @@ npm-debug.log*
 Thumbs.db
 serviceAccountKey.json
 serviceAccountKey.json.json
+# Catch any other accidental variations of the service account key
+serviceAccountKey*.json
 
 # AI tool folders
 .agents/

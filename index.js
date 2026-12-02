@@ -32,8 +32,11 @@ const staticOpts = {
     }
   }
 };
-app.use(express.static(path.join(__dirname, "public"), staticOpts));
-app.use(express.static(path.join(process.cwd(), "public"), staticOpts));
+// Resolve the public dir once — prefer __dirname, fall back to cwd() for Vercel
+const publicDir = fs.existsSync(path.join(__dirname, "public"))
+  ? path.join(__dirname, "public")
+  : path.join(process.cwd(), "public");
+app.use(express.static(publicDir, staticOpts));
 
 // ─── Health / keep-warm ping — registered BEFORE all middleware for zero overhead ──
 app.get("/_health", (req, res) => {
@@ -42,10 +45,16 @@ app.get("/_health", (req, res) => {
 });
 
 // ─── Session (cookie-based — survives Vercel cold starts, no server store) ───
+if (!process.env.SESSION_SECRET) {
+  if (process.env.NODE_ENV === 'production' || process.env.VERCEL) {
+    throw new Error('SESSION_SECRET environment variable is required in production.');
+  } else {
+    console.warn('⚠️  SESSION_SECRET is not set. Using an insecure default for development only.');
+  }
+}
 app.use(cookieSession({
   name:     "ss_sid",
-  keys:     [process.env.SESSION_SECRET || "change-this-in-production",
-             "scoresync-fallback-key-9x7z"],
+  keys:     [process.env.SESSION_SECRET || "dev-only-insecure-secret-do-not-use-in-prod"],
   maxAge:   1000 * 60 * 60 * 8, // 8 hours
   secure:   false,   // Vercel handles HTTPS at edge — cookie must work over proxy
   sameSite: "lax",
@@ -156,11 +165,11 @@ function registerPartials(dir) {
     console.error("registerPartials error:", dir, err.message);
   }
 }
-// Try both __dirname and process.cwd() for Vercel compatibility
-const partialsPath = path.join(__dirname, "views", "partials");
-const altPartialsPath = path.join(process.cwd(), "views", "partials");
+// Resolve partials dir alongside the already-resolved public dir
+const appRoot      = path.dirname(publicDir);
+const partialsPath = path.join(appRoot, "views", "partials");
 console.log("Registering partials from:", partialsPath, "exists:", fs.existsSync(partialsPath));
-registerPartials(fs.existsSync(partialsPath) ? partialsPath : altPartialsPath);
+registerPartials(partialsPath);
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
 // Set sensible cache headers on all HTML responses

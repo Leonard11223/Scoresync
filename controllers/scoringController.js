@@ -25,7 +25,9 @@ async function checkTabulatorAssigned(ev, req, res) {
           if (subAssigned.includes(req.session.userId)) return true;
         }
       }
-    } catch (_) {}
+    } catch (err) {
+      console.warn('[checkTabulatorAssigned] Sub-event lookup failed:', err.message);
+    }
   }
 
   // Also check: if this event has a parentEventId, check if tabulator is assigned
@@ -72,7 +74,9 @@ async function loadCriteria(eventId) {
           });
         });
       }
-    } catch (_) {}
+    } catch (err) {
+      console.warn('[loadCriteria] Could not load multi-category criteria:', err.message);
+    }
   }
   return criteria;
 }
@@ -100,7 +104,9 @@ export const scoringPage = async (req, res) => {
         activeCategory = categories.find(c => c.id === activeCategoryId) || categories[0];
         activeCategoryId = activeCategory.id;
       }
-    } catch (_) {}
+    } catch (err) {
+      console.warn('[scoringPage] Could not load categories:', err.message);
+    }
     const isMultiCategory = categories.length > 0;
 
     // Load criteria from category or flat event criteria
@@ -260,10 +266,37 @@ export const submitScores = async (req, res) => {
     const auditEdits = [];
     let newSubmitCount = 0;
 
+    // Load criteria to validate score ranges
+    let criteriaForValidation = [];
+    try {
+      const crSnap = await getDocs(collection(db, "events", eventId, "criteria"));
+      if (!crSnap.empty) {
+        criteriaForValidation = crSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } else {
+        // Multi-category: load from all categories
+        const catSnap = await getDocs(collection(db, "events", eventId, "categories"));
+        for (const catDoc of catSnap.docs) {
+          const cs = await getDocs(collection(db, "events", eventId, "categories", catDoc.id, "criteria"));
+          cs.docs.forEach(d => criteriaForValidation.push({ id: d.id, ...d.data() }));
+        }
+      }
+    } catch (err) {
+      console.warn("[submitScores] Could not load criteria for validation:", err.message);
+    }
+    const criteriaMaxMap = {};
+    criteriaForValidation.forEach(cr => { criteriaMaxMap[cr.id] = Number(cr.maxScore) || 100; });
+
     for (const [contestantId, criteriaMap] of Object.entries(scores || {})) {
       for (const [criteriaId, rawScore] of Object.entries(criteriaMap || {})) {
         const score = parseFloat(rawScore);
         if (isNaN(score)) continue;
+
+        // Server-side range check: reject scores outside [0, maxScore]
+        const maxScore = criteriaMaxMap[criteriaId] ?? 100;
+        if (score < 0 || score > maxScore) {
+          req.flash("error_msg", `Score ${score} is out of the allowed range (0–${maxScore}).`);
+          return res.redirect(categoryId ? `/events/${eventId}/scoring/${categoryId}` : `/events/${eventId}/scoring`);
+        }
         const docId = `${judgeId}_${contestantId}_${criteriaId}`;
         const isEdit = docId in existingScoreMap;
         const prevScore = isEdit ? existingScoreMap[docId] : null;
@@ -342,7 +375,9 @@ export const submitScores = async (req, res) => {
         });
         if (allDone) req.flash('show_complete_modal', '1');
       }
-    } catch (_) {}
+    } catch (err) {
+      console.warn('[submitScores] Could not check category completion:', err.message);
+    }
 
     req.flash("success_msg", "Scores submitted successfully.");
     res.redirect(categoryId ? `/events/${eventId}/scoring/${categoryId}` : `/events/${eventId}/scoring`);
@@ -600,6 +635,7 @@ export const resultsPage = async (req, res) => {
     });
 
     // Build per-judge-per-contestant weighted scores for comparison table
+    // Uses computeFinalScore so numbers match the main ranking exactly
     const judgeIds = [...new Set(allScores.map(s => s.judgeId))].filter(Boolean);
     const judgeComparisonData = {
       judgeLabels: judgeIds.map((_, i) => 'Judge ' + (i + 1)),
@@ -607,16 +643,8 @@ export const resultsPage = async (req, res) => {
         const judgeScores = judgeIds.map(judgeId => {
           const judgeScoreDocs = allScores.filter(s => s.judgeId === judgeId && s.contestantId === contestant.id);
           if (!judgeScoreDocs.length) return null;
-          let total = 0;
-          let hasScore = false;
-          criteria.forEach(c => {
-            const scoreDoc = judgeScoreDocs.find(s => s.criteriaId === c.id);
-            const raw = Number((scoreDoc || {}).score || 0);
-            const weight = Number(c.weight || 100) / 100;
-            total += raw * weight;
-            if (raw > 0) hasScore = true;
-          });
-          return hasScore ? Math.round(total * 100) / 100 : null;
+          const { finalScoreDisplay } = computeFinalScore(contestant, criteria, judgeScoreDocs);
+          return parseFloat(finalScoreDisplay);
         });
         const validScores = judgeScores.filter(s => s !== null);
         const avg = validScores.length > 0 ? validScores.reduce((a, b) => a + b, 0) / validScores.length : 0;
