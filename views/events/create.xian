@@ -47,29 +47,47 @@
             </div>
             <div class="grid grid-cols-2 gap-4">
               <div><label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Event Type</label>
-                <select name="type" id="event-type-select" onchange="handleEventType(this)" class="form-input-bare bg-white">
-                  <optgroup label="🏆 Scoring Events (with judges &amp; criteria)">
-                    <option value="pageant">👑 Pageant (Beauty / Royalty)</option>
-                    <option value="cultural">💃 Street Dancing &amp; Cultural</option>
-                    <option value="float">🎪 Float Parade Competition</option>
-                    <option value="marching">🥁 Drum &amp; Lyre / Marching Band</option>
-                    <option value="choral">🎵 Choral &amp; Vocal Contest</option>
-                    <option value="dance">🕺 Dance Crew / Modern Dance</option>
-                    <option value="sports">🏅 Sports &amp; Palaro</option>
-                    <option value="academic">📚 Academic &amp; Quiz Bee</option>
-                    <option value="culinary">🍳 Culinary &amp; Cooking Contest</option>
-                    <option value="talent">🎭 Talent Show</option>
-                    <option value="other">🏆 Other LGU Competition</option>
-                  </optgroup>
-                  <optgroup label="🎫 Non-Scoring Events (ticketing only)">
-                    <option value="concert">🎤 Concert / Live Performance</option>
-                    <option value="exhibit">🖼️ Exhibit / Display</option>
-                    <option value="booth">🏪 Agro-Industrial &amp; Booth Display</option>
-                    <option value="seminar">📋 Seminar / Workshop</option>
-                    <option value="festival">🎉 Festival / Celebration</option>
-                    <option value="fundraiser">💰 Fundraiser / Charity Event</option>
-                  </optgroup>
-                </select>
+                <div class="relative" id="event-type-wrapper">
+                  <button type="button" id="event-type-btn" onclick="toggleTypeDropdown()"
+                    class="form-input-bare bg-white w-full text-left flex items-center justify-between gap-2 cursor-pointer select-none">
+                    <span id="event-type-label" class="flex items-center gap-2">👑 Pageant (Beauty / Royalty)</span>
+                    <svg id="event-type-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.5" class="shrink-0 transition-transform duration-200"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <input type="hidden" name="type" id="event-type-select" value="pageant">
+                  <div id="event-type-dropdown"
+                    class="absolute z-50 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden hidden"
+                    style="max-height:320px;overflow-y:auto;">
+                    <!-- Scoring group -->
+                    <div class="px-3 pt-3 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
+                      <span>🏆</span> Scoring Events <span class="font-normal normal-case tracking-normal text-slate-400">(with judges &amp; criteria)</span>
+                    </div>
+                    <div class="pb-1">
+                      <button type="button" onclick="selectEventType('pageant','👑 Pageant (Beauty / Royalty)')"       class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">👑 <span>Pageant (Beauty / Royalty)</span></button>
+                      <button type="button" onclick="selectEventType('cultural','💃 Street Dancing &amp; Cultural')"   class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">💃 <span>Street Dancing &amp; Cultural</span></button>
+                      <button type="button" onclick="selectEventType('float','🎪 Float Parade Competition')"           class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🎪 <span>Float Parade Competition</span></button>
+                      <button type="button" onclick="selectEventType('marching','🥁 Drum &amp; Lyre / Marching Band')" class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🥁 <span>Drum &amp; Lyre / Marching Band</span></button>
+                      <button type="button" onclick="selectEventType('choral','🎵 Choral &amp; Vocal Contest')"        class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🎵 <span>Choral &amp; Vocal Contest</span></button>
+                      <button type="button" onclick="selectEventType('dance','🕺 Dance Crew / Modern Dance')"          class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🕺 <span>Dance Crew / Modern Dance</span></button>
+                      <button type="button" onclick="selectEventType('sports','🏅 Sports &amp; Palaro')"               class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🏅 <span>Sports &amp; Palaro</span></button>
+                      <button type="button" onclick="selectEventType('academic','📚 Academic &amp; Quiz Bee')"         class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">📚 <span>Academic &amp; Quiz Bee</span></button>
+                      <button type="button" onclick="selectEventType('culinary','🍳 Culinary &amp; Cooking Contest')"  class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🍳 <span>Culinary &amp; Cooking Contest</span></button>
+                      <button type="button" onclick="selectEventType('talent','🎭 Talent Show')"                       class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🎭 <span>Talent Show</span></button>
+                      <button type="button" onclick="selectEventType('other','🏆 Other LGU Competition')"              class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🏆 <span>Other LGU Competition</span></button>
+                    </div>
+                    <!-- Non-scoring group -->
+                    <div class="px-3 pt-2 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 border-t border-slate-100">
+                      <span>🎫</span> Non-Scoring Events <span class="font-normal normal-case tracking-normal text-slate-400">(ticketing only)</span>
+                    </div>
+                    <div class="pb-2">
+                      <button type="button" onclick="selectEventType('concert','🎤 Concert / Live Performance')"       class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🎤 <span>Concert / Live Performance</span></button>
+                      <button type="button" onclick="selectEventType('exhibit','🖼️ Exhibit / Display')"                class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🖼️ <span>Exhibit / Display</span></button>
+                      <button type="button" onclick="selectEventType('booth','🏪 Agro-Industrial &amp; Booth Display')" class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🏪 <span>Agro-Industrial &amp; Booth Display</span></button>
+                      <button type="button" onclick="selectEventType('seminar','📋 Seminar / Workshop')"               class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">📋 <span>Seminar / Workshop</span></button>
+                      <button type="button" onclick="selectEventType('festival','🎉 Festival / Celebration')"          class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">🎉 <span>Festival / Celebration</span></button>
+                      <button type="button" onclick="selectEventType('fundraiser','💰 Fundraiser / Charity Event')"    class="type-opt w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2 transition-colors">💰 <span>Fundraiser / Charity Event</span></button>
+                    </div>
+                  </div>
+                </div>
               </div>
               <div><label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Status</label>
                 <select name="status" id="event-status" class="form-input-bare bg-white">
@@ -424,6 +442,40 @@
 </main>
 </div>
 <script>
+/* -- Custom Event Type Dropdown -- */
+function toggleTypeDropdown() {
+  const dd   = document.getElementById('event-type-dropdown');
+  const chev = document.getElementById('event-type-chevron');
+  const isOpen = !dd.classList.contains('hidden');
+  if (isOpen) {
+    dd.classList.add('hidden');
+    chev.style.transform = '';
+  } else {
+    dd.classList.remove('hidden');
+    chev.style.transform = 'rotate(180deg)';
+  }
+}
+function selectEventType(value, label) {
+  document.getElementById('event-type-select').value = value;
+  document.getElementById('event-type-label').textContent = label;
+  document.querySelectorAll('.type-opt').forEach(btn => {
+    btn.classList.remove('bg-blue-50','text-blue-700','font-semibold');
+  });
+  if (event && event.currentTarget) {
+    event.currentTarget.classList.add('bg-blue-50','text-blue-700','font-semibold');
+  }
+  document.getElementById('event-type-dropdown').classList.add('hidden');
+  document.getElementById('event-type-chevron').style.transform = '';
+  handleEventType({ value });
+}
+document.addEventListener('click', function(e) {
+  const wrapper = document.getElementById('event-type-wrapper');
+  if (wrapper && !wrapper.contains(e.target)) {
+    document.getElementById('event-type-dropdown').classList.add('hidden');
+    document.getElementById('event-type-chevron').style.transform = '';
+  }
+});
+
 /* -- Auto-set status from date + time + endTime -- */
 function autoSetStatus() {
   const statusSel = document.getElementById('event-status');
