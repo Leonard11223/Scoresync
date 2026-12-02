@@ -497,13 +497,13 @@ document.addEventListener('click', function(e) {
   document.getElementById('event-type-chevron').style.transform = '';
 });
 
-// Close dropdown on scroll (avoids jitter from repositioning on every scroll tick)
-window.addEventListener('scroll', function() {
+// Close dropdown when the PAGE scrolls, but not when scrolling inside the dropdown itself
+window.addEventListener('scroll', function(e) {
   const dd = document.getElementById('event-type-dropdown');
-  if (dd && !dd.classList.contains('hidden')) {
-    dd.classList.add('hidden');
-    document.getElementById('event-type-chevron').style.transform = '';
-  }
+  if (!dd || dd.classList.contains('hidden')) return;
+  if (dd.contains(e.target)) return; // user is scrolling inside the dropdown — keep it open
+  dd.classList.add('hidden');
+  document.getElementById('event-type-chevron').style.transform = '';
 }, true);
 window.addEventListener('resize', function() {
   const dd = document.getElementById('event-type-dropdown');
