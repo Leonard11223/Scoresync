@@ -501,7 +501,8 @@ document.addEventListener('click', function(e) {
 window.addEventListener('scroll', function(e) {
   const dd = document.getElementById('event-type-dropdown');
   if (!dd || dd.classList.contains('hidden')) return;
-  if (dd.contains(e.target)) return; // user is scrolling inside the dropdown — keep it open
+  // e.target is the element being scrolled — if it's the dropdown div, ignore
+  if (e.target === dd) return;
   dd.classList.add('hidden');
   document.getElementById('event-type-chevron').style.transform = '';
 }, true);
