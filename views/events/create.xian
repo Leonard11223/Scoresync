@@ -442,9 +442,18 @@
 </div>
 <script>
 /* -- Custom Event Type Dropdown -- */
+function positionTypeDropdown() {
+  const dd  = document.getElementById('event-type-dropdown');
+  const btn = document.getElementById('event-type-btn');
+  if (!dd || !btn) return;
+  const rect = btn.getBoundingClientRect();
+  dd.style.top   = (rect.bottom + 4) + 'px';
+  dd.style.left  = rect.left + 'px';
+  dd.style.width = rect.width + 'px';
+}
+
 function toggleTypeDropdown() {
   const dd   = document.getElementById('event-type-dropdown');
-  const btn  = document.getElementById('event-type-btn');
   const chev = document.getElementById('event-type-chevron');
   const isOpen = !dd.classList.contains('hidden');
 
@@ -459,12 +468,7 @@ function toggleTypeDropdown() {
     document.body.appendChild(dd);
   }
 
-  // Position below the button
-  const rect = btn.getBoundingClientRect();
-  dd.style.top   = (rect.bottom + window.scrollY + 4) + 'px';
-  dd.style.left  = rect.left + 'px';
-  dd.style.width = rect.width + 'px';
-
+  positionTypeDropdown();
   dd.classList.remove('hidden');
   chev.style.transform = 'rotate(180deg)';
 }
@@ -492,6 +496,10 @@ document.addEventListener('click', function(e) {
   dd.classList.add('hidden');
   document.getElementById('event-type-chevron').style.transform = '';
 });
+
+// Keep dropdown anchored to button while page scrolls or resizes
+window.addEventListener('scroll', positionTypeDropdown, true);
+window.addEventListener('resize', positionTypeDropdown);
 
 /* -- Auto-set status from date + time + endTime -- */
 function autoSetStatus() {
