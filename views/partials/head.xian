@@ -769,47 +769,43 @@
 
     /* â”€â”€ Global Page Loading Indicator â”€â”€ */
     #page-loader-spinner {
-      position: fixed;
-      inset: 0;
-      z-index: 9998;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: rgba(7,11,24,0.75);
-      backdrop-filter: blur(6px);
+    #page-loader-spinner {
+      position: fixed; inset: 0; z-index: 9998; display: none;
+      flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+      background: rgba(7,11,24,0.82);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
-
-    /* â”€â”€ Loader spinner â”€â”€ */
+    /* -- Premium dual-ring spinner -- */
     .loader {
-      width: 50px;
-      aspect-ratio: 1;
-      display: grid;
-      border-radius: 50%;
-      background:
-        linear-gradient(0deg ,rgb(255 255 255/50%) 30%,#0000 0 70%,rgb(255 255 255/100%) 0) 50%/8% 100%,
-        linear-gradient(90deg,rgb(255 255 255/25%) 30%,#0000 0 70%,rgb(255 255 255/75% ) 0) 50%/100% 8%;
-      background-repeat: no-repeat;
-      animation: l23 1s infinite steps(12);
+      width: 54px; height: 54px;
+      position: relative; display: inline-block;
     }
-    .loader::before,
-    .loader::after {
-       content: "";
-       grid-area: 1/1;
-       border-radius: 50%;
-       background: inherit;
-       opacity: 0.915;
-       transform: rotate(30deg);
+    .loader::before, .loader::after {
+      content: ""; position: absolute; inset: 0;
+      border-radius: 50%; border: 3px solid transparent;
+    }
+    .loader::before {
+      border-top-color: #a5b4fc; border-right-color: #a5b4fc;
+      animation: ss-spin-o 0.85s cubic-bezier(0.5,0,0.5,1) infinite;
     }
     .loader::after {
-       opacity: 0.83;
-       transform: rotate(60deg);
+      inset: 9px;
+      border-bottom-color: #6366f1; border-left-color: #6366f1;
+      animation: ss-spin-i 0.65s cubic-bezier(0.5,0,0.5,1) infinite reverse;
     }
-    @keyframes l23 {
-      100% { transform: rotate(1turn); }
+    @keyframes ss-spin-o { to { transform: rotate(360deg); } }
+    @keyframes ss-spin-i { to { transform: rotate(360deg); } }
+    .loader-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(165,180,252,0.7);
+      animation: ss-pulse 1.4s ease-in-out infinite;
     }
+    @keyframes ss-pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
     @keyframes slideUpIn {
       from { opacity: 0; transform: translateX(-50%) translateY(80px); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+  </style>
       to   { opacity: 1; transform: translateX(-50%) translateY(0); }
     }
   </style>

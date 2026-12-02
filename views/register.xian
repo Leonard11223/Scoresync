@@ -334,6 +334,7 @@
 <!-- Centered loading overlay -->
 <div id="auth-spin-overlay" class="auth-loader-overlay" style="display:none">
   <div class="loader"></div>
+  <span class="loader-label">Loading</span>
 </div>
 
 <body class="auth-page" style="overflow-x:hidden">
