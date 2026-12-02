@@ -782,7 +782,7 @@
 
     /* â”€â”€ Loader spinner â”€â”€ */
     .loader {
-      width: 50px;
+      width: 36px;
       aspect-ratio: 1;
       display: grid;
       border-radius: 50%;
