@@ -113,10 +113,9 @@
     .section-title { font-size: 13px; font-weight: 800; color: #1e293b; }
     .section-sub   { font-size: 11px; color: #94a3b8; margin-top: 1px; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 11px; }
-    div[style*="overflow-x:auto"] { margin: 0 !important; padding: 0 !important; overflow-x: auto !important; }
-    /* All section-heads sit flush — tables stretch edge to edge */
-    .paper table { width: 100% !important; }
+    table { border-collapse: collapse; font-size: 11px; }
+    div[style*="overflow-x:auto"] { margin: 0 !important; padding: 0 !important; overflow-x: auto !important; width: 100%; }
+    .paper table { min-width: 100%; }
     .paper .section-head { margin: 0; border-radius: 0; }
     thead th {
       padding: 6px 8px;
@@ -394,7 +393,7 @@
       </div>
     </div>
     <div style="overflow-x:auto">
-      <table style="table-layout:auto;width:100%">
+      <table style="table-layout:auto;min-width:100%">
         
         <thead><tr>
           <th class="center">Rank</th><th class="center">No.</th><th class="left-align">Name</th><th class="left-align">Barangay</th>
@@ -450,7 +449,7 @@
     </div>
     {{#if contestantScores.length}}
     <div style="overflow-x:auto">
-      <table style="table-layout:auto;width:100%">
+      <table style="table-layout:auto;min-width:100%">
         
         <thead><tr>
           <th class="center">No.</th>
@@ -571,7 +570,7 @@
       </div>
     </div>
     <div style="overflow-x:auto">
-      <table style="table-layout:auto;width:100%">
+      <table style="table-layout:auto;min-width:100%">
         
         <thead><tr>
           <th class="center">Rank</th><th class="center">No.</th><th class="left-align">Name</th><th class="left-align">Barangay</th>
@@ -611,7 +610,7 @@
     </div>
     {{#if contestantScores.length}}
     <div style="overflow-x:auto">
-      <table style="table-layout:auto;width:100%">
+      <table style="table-layout:auto;min-width:100%">
         
         <thead><tr>
           <th class="center">No.</th><th class="left-align">Contestant</th>
