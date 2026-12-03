@@ -1,4 +1,4 @@
-import { db } from "../models/firebaseConfig.js";
+﻿import { db } from "../models/firebaseConfig.js";
 import {
   collection, getDocs, getDoc, doc,
   setDoc, updateDoc, addDoc, serverTimestamp, orderBy, query, where,
@@ -891,12 +891,18 @@ export const reportPage = async (req, res) => {
       }
     });
 
+    // Filter criteria to only those with at least one actual score
+    const criteriaWithScores = criteria.filter(cr =>
+      allScores.some(s => s.criteriaId === cr.id)
+    );
+    const filteredCriteria = criteriaWithScores.length > 0 ? criteriaWithScores : criteria;
+
     // Detect multi-category + build grouped criteria
-    const isMultiCatReport = criteria.some(cr => cr.categoryId);
+    const isMultiCatReport = filteredCriteria.some(cr => cr.categoryId);
     const groupedCriteria = [];
     if (isMultiCatReport) {
       const catMap = {};
-      criteria.forEach(cr => {
+      filteredCriteria.forEach(cr => {
         if (!cr.categoryId) return;
         if (!catMap[cr.categoryId]) catMap[cr.categoryId] = { id: cr.categoryId, name: cr.categoryName, criteria: [] };
         catMap[cr.categoryId].criteria.push(cr);
@@ -906,7 +912,7 @@ export const reportPage = async (req, res) => {
 
     // Build ranked results using computeFinalScore
     const ranked = contestants.map(c => {
-      const { breakdown, finalScore, finalScoreDisplay } = computeFinalScore(c, criteria, allScores);
+      const { breakdown, finalScore, finalScoreDisplay } = computeFinalScore(c, filteredCriteria, allScores);
       // Also build per-category scores for the ranked table
       const categoryScores = groupedCriteria.map(cat => {
         let t = 0;
@@ -921,7 +927,7 @@ export const reportPage = async (req, res) => {
     });
     ranked.sort((a, b) => b.finalScore - a.finalScore);
 
-    applyTieBreaking(ranked, criteria);
+    applyTieBreaking(ranked, filteredCriteria);
     const topScore = ranked.length ? parseFloat(ranked[0].finalScore) : 0;
     ranked.forEach((c, i) => {
       c.rank       = i + 1;
@@ -939,11 +945,11 @@ export const reportPage = async (req, res) => {
       const contestantScores = ranked.map(c => ({
         name:   c.name,
         number: c.number,
-        scores: criteria.map(cr => {
+        scores: filteredCriteria.map(cr => {
           const s = judgeScores.find(sc => sc.contestantId === c.id && sc.criteriaId === cr.id);
           return { criteriaName: cr.name, value: s ? s.score : null };
         }),
-        total: computeFinalScore(c, criteria, judgeScores).finalScoreDisplay,
+        total: computeFinalScore(c, filteredCriteria, judgeScores).finalScoreDisplay,
       }));
       return {
         judgeId:          jId,
@@ -959,7 +965,7 @@ export const reportPage = async (req, res) => {
       };
     });
 
-    // ── Per-category report data (for multi-category events) ─────────────────
+    const isMultiCategory = filteredCriteria.some(cr => cr.categoryId);
     const isMultiCategory = criteria.some(cr => cr.categoryId);
     let categoriesReport = [];
     if (isMultiCategory) {
@@ -1075,7 +1081,7 @@ export const reportPage = async (req, res) => {
       title:        `Report � ${ev.name}`,
       event:        ev,
       ranked,
-      criteria,
+      criteria: filteredCriteria,
       judgeBreakdown,
       judgeCount:   judgeEntries.length,
       generatedAt:  new Date().toLocaleString("en-PH", { timeZone: "Asia/Manila" }),
