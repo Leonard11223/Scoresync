@@ -114,20 +114,18 @@
     .section-sub   { font-size: 11px; color: #94a3b8; margin-top: 1px; }
 
     table { width: 100%; border-collapse: collapse; font-size: 11px; }
-    div[style*="overflow-x:auto"] { margin: 0 !important; padding: 0 !important; }
+    div[style*="overflow-x:auto"] { margin: 0 !important; padding: 0 !important; overflow-x: auto !important; }
     /* All section-heads sit flush — tables stretch edge to edge */
     .paper table { width: 100% !important; }
     .paper .section-head { margin: 0; border-radius: 0; }
     thead th {
-      padding: 8px 10px;
+      padding: 6px 8px;
       background: #f8fafc;
       color: #475569; font-size: 8px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: .05em;
+      text-transform: uppercase; letter-spacing: .04em;
       text-align: center;
       border-bottom: 2px solid #e2e8f0;
-      white-space: normal;
-      word-break: break-word;
-      line-height: 1.4;
+      white-space: nowrap;
       vertical-align: bottom;
     }
     thead th.right { text-align: right; }
