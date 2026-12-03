@@ -1539,7 +1539,6 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
   </script>
-</head>
 
 <style>
 /* â•â• LIGHT MODE â€” Global Overrides â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
@@ -1637,7 +1636,6 @@ main.ss-page-transition {
 }
 /* â•â• END IMPROVEMENTS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 </style>
-
 <script>
 // â”€â”€ Global form submit spinner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 document.addEventListener('DOMContentLoaded', function() {
@@ -1649,7 +1647,6 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   });
-
   // Nav link click — no shimmer, just let browser navigate naturally
   document.querySelectorAll('a.sidebar-link, a[href^="/events"], a[href^="/users"], a[href^="/dashboard"]').forEach(function(a) {
     a.addEventListener('click', function() {
@@ -1658,4 +1655,4 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 </script>
-
+</head>
