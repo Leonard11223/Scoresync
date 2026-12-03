@@ -118,7 +118,23 @@
     .paper table { width: 100% !important; }
     .paper .section-head { margin: 0; border-radius: 0; }
 
-    /* Judge sheet headers - truncated with fixed width */
+    /* Ranked results and category tables - word wrap headers */
+    .ranked-table thead th {
+      padding: 8px 10px;
+      background: #f8fafc;
+      color: #475569; font-size: 8px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .04em;
+      text-align: center;
+      border-bottom: 2px solid #e2e8f0;
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.4;
+      vertical-align: bottom;
+      max-width: 80px;
+    }
+    .ranked-table thead th:first-child,
+    .ranked-table thead th:nth-child(2),
+    .ranked-table thead th:nth-child(3) { text-align: left; max-width: none; }
     .judge-sheet thead th {
       padding: 6px 8px;
       background: #f8fafc;
@@ -424,7 +440,7 @@
       </div>
     </div>
     <div style="overflow-x:auto">
-      <table style="table-layout:auto;min-width:100%">
+      <table class="ranked-table" style="table-layout:auto;min-width:100%">
         
         <thead><tr>
           <th class="center">Rank</th><th class="center">No.</th><th class="left-align">Name</th><th class="left-align">Barangay</th>
@@ -480,7 +496,7 @@
     </div>
     {{#if contestantScores.length}}
     <div style="overflow-x:auto">
-      <table style="table-layout:auto;min-width:100%">
+      <table class="ranked-table" style="table-layout:auto;min-width:100%">
         
         <thead><tr>
           <th class="center">No.</th>
@@ -601,7 +617,7 @@
       </div>
     </div>
     <div style="overflow-x:auto">
-      <table style="table-layout:auto;min-width:100%">
+      <table class="ranked-table" style="table-layout:auto;min-width:100%">
         
         <thead><tr>
           <th class="center">Rank</th><th class="center">No.</th><th class="left-align">Name</th><th class="left-align">Barangay</th>
@@ -641,7 +657,7 @@
     </div>
     {{#if contestantScores.length}}
     <div style="overflow-x:auto">
-      <table style="table-layout:auto;min-width:100%">
+      <table class="ranked-table" style="table-layout:auto;min-width:100%">
         
         <thead><tr>
           <th class="center">No.</th><th class="left-align">Contestant</th>
@@ -786,6 +802,8 @@ document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('table').forEach(function(table) {
     var headers = Array.from(table.querySelectorAll('thead th'));
     if (!headers.length) return;
+    // Skip ranked-table — those use word-wrap, not abbreviation
+    if (table.classList.contains('ranked-table')) return;
     var lastText = headers[headers.length-1].textContent.trim().toLowerCase();
     var skipLast = (lastText === 'gap' || lastText === 'gap to first') ? 2 : 1;
     var skipFirst = 2;
