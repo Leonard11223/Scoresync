@@ -113,8 +113,8 @@
     .section-title { font-size: 13px; font-weight: 800; color: #1e293b; }
     .section-sub   { font-size: 11px; color: #94a3b8; margin-top: 1px; }
 
-    /* ── Table base ── */
     table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    div[style*="overflow-x:auto"] { margin: 0 !important; padding: 0 !important; }
     thead th {
       padding: 8px 10px;
       background: #f8fafc;
@@ -388,7 +388,7 @@
       </div>
     </div>
     <div style="overflow-x:auto">
-      <table style="table-layout:fixed;min-width:600px">
+      <table style="table-layout:auto;width:100%">
         <colgroup>
           <col style="width:44px"/><col style="width:34px"/><col style="width:120px"/><col style="width:70px"/>
           {{#if isMultiCatReport}}
@@ -452,7 +452,7 @@
     </div>
     {{#if contestantScores.length}}
     <div style="overflow-x:auto">
-      <table style="table-layout:fixed;min-width:500px">
+      <table style="table-layout:auto;width:100%">
         <colgroup>
           <col style="width:36px"/>
           <col style="width:150px"/>
@@ -578,7 +578,7 @@
       </div>
     </div>
     <div style="overflow-x:auto">
-      <table style="table-layout:fixed;min-width:500px">
+      <table style="table-layout:auto;width:100%">
         <colgroup>
           <col style="width:44px"/><col style="width:34px"/><col style="width:140px"/><col style="width:70px"/>
           {{#each criteria}}<col style="width:60px"/>{{/each}}
@@ -622,7 +622,7 @@
     </div>
     {{#if contestantScores.length}}
     <div style="overflow-x:auto">
-      <table style="table-layout:fixed;min-width:400px">
+      <table style="table-layout:auto;width:100%">
         <colgroup>
           <col style="width:36px"/><col style="width:150px"/>
           {{#each ../../criteria}}<col style="width:64px"/>{{/each}}
