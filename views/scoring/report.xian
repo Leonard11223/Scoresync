@@ -100,6 +100,7 @@
     /* ── Section header ── */
     .section-head {
       padding: 14px 20px;
+    }
       border-bottom: 1px solid #e2e8f0;
       background: #f8fafc;
       display: flex; align-items: center; gap: 8px;
@@ -241,7 +242,7 @@
     }
 
     /* ── Screen: tighten spacing between pages ── */
-    .page-wrap { max-width: 850px; margin: 80px auto 20px; padding: 0 16px; }
+    .page-wrap { max-width: 850px; margin: 80px auto 20px; padding: 0; }
     .paper { margin-bottom: 12px; }
     .judge-sheet { margin-bottom: 12px; }
   </style>
