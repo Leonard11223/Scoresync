@@ -1191,7 +1191,8 @@
     (function() {
       if (!window.IntersectionObserver) return;
       var style = document.createElement('style');
-      style.textContent = '.ss-reveal{opacity:0;transform:translateY(22px);transition:opacity 0.55s cubic-bezier(0.16,1,0.3,1),transform 0.55s cubic-bezier(0.16,1,0.3,1);will-change:opacity,transform}.ss-reveal.ss-visible{opacity:1!important;transform:translateY(0)!important}@media(prefers-reduced-motion:reduce){.ss-reveal{opacity:1!important;transform:none!important;transition:none!important}}';
+      // Removed opacity:0 start - was causing content flash on page load
+      style.textContent = '.ss-reveal{transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);will-change:transform}.ss-reveal.ss-visible{transform:translateY(0)!important}@media(prefers-reduced-motion:reduce){.ss-reveal{transition:none!important}}';
       document.head.appendChild(style);
       var obs = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
@@ -1423,10 +1424,10 @@
 
     /* â”€â”€ Smooth Page Transitions â”€â”€ */
     .ss-page-transition {
-      animation:pageIn 0.3s cubic-bezier(0.16,1,0.3,1) both;
+      /* removed pageIn animation — was causing blink on every navigation */
     }
     @keyframes pageIn {
-      from{opacity:0;transform:translateY(12px)}
+      from{opacity:1;transform:translateY(0)}
       to{opacity:1;transform:translateY(0)}
     }
 
