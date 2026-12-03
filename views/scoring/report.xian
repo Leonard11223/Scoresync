@@ -118,40 +118,27 @@
     .paper table { width: 100% !important; }
     .paper .section-head { margin: 0; border-radius: 0; }
 
-    /* Rotated criteria headers - judge sheets only */
+    /* Judge sheet headers - truncated with fixed width */
     .judge-sheet thead th {
-      padding: 0;
+      padding: 6px 8px;
       background: #f8fafc;
       color: #475569; font-size: 8px; font-weight: 700;
       text-transform: uppercase; letter-spacing: .04em;
-      text-align: left;
+      text-align: center;
       border-bottom: 2px solid #e2e8f0;
       white-space: nowrap;
-      vertical-align: bottom;
-      height: 80px;
-    }
-    .judge-sheet thead th .th-inner {
-      display: block;
-      transform: rotate(-45deg);
-      transform-origin: left bottom;
-      width: 24px;
-      margin-left: 10px;
-      margin-bottom: 4px;
-      overflow: visible;
-      white-space: nowrap;
-    }
-    /* Non-rotated columns: NO, NAME, TOTAL */
-    .judge-sheet thead th.no-rotate {
-      height: auto;
-      padding: 6px 8px;
-      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 70px;
       vertical-align: bottom;
     }
-    .judge-sheet thead th.no-rotate .th-inner {
-      transform: none;
-      width: auto;
-      margin: 0;
-      display: inline;
+    .judge-sheet thead th:first-child,
+    .judge-sheet thead th:nth-child(2) {
+      text-align: left;
+      max-width: 130px;
+    }
+    .judge-sheet thead th:last-child {
+      max-width: 80px;
     }
     /* All other tables - normal headers */
     thead th {
@@ -162,6 +149,9 @@
       text-align: center;
       border-bottom: 2px solid #e2e8f0;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 80px;
       vertical-align: bottom;
     }
     thead th.right { text-align: right; }
@@ -781,47 +771,51 @@
 {{#if error_msg}}<div style="position:fixed;bottom:20px;right:20px;background:#7f1d1d;color:#fca5a5;border:1px solid rgba(239,68,68,0.3);border-radius:12px;padding:12px 18px;font-size:12px;font-weight:700;z-index:200;font-family:Inter,sans-serif">{{error_msg}}</div>{{/if}}
 
 <script>
-// Hide table columns where every data cell is empty (shows — only)
 document.addEventListener('DOMContentLoaded', function() {
-// 1. Wrap th text in .th-inner and rotate criteria headers
-  // Only apply to judge score sheet tables, NOT ranked results
-  document.querySelectorAll('.judge-sheet table, .cat-judge-sheet table').forEach(function(table) {
-    var headers = table.querySelectorAll('thead th');
+
+  // Auto-abbreviate long criteria headers (skip: and, of, the, a, an, in, at, to, for, &)
+  var SKIP = { 'and':1,'of':1,'the':1,'a':1,'an':1,'in':1,'at':1,'to':1,'for':1,'&':1 };
+  function abbr(text) {
+    if (text.length <= 7) return text.toUpperCase();
+    var parts = text.split(/[\s\/\-]+/);
+    var letters = parts.filter(function(w){ return w.length > 0 && !SKIP[w.toLowerCase()]; })
+                       .map(function(w){ return w[0].toUpperCase(); });
+    return letters.join('.') + '.';
+  }
+
+  document.querySelectorAll('table').forEach(function(table) {
+    var headers = Array.from(table.querySelectorAll('thead th'));
+    if (!headers.length) return;
+    var lastText = headers[headers.length-1].textContent.trim().toLowerCase();
+    var skipLast = (lastText === 'gap' || lastText === 'gap to first') ? 2 : 1;
+    var skipFirst = 2;
+    if (headers.length > 2 && headers[2].textContent.trim().toLowerCase() === 'barangay') skipFirst = 3;
+
     headers.forEach(function(th, idx) {
-      var text = th.textContent.trim();
-      // No-rotate columns: first 2 (No, Name) and last 1 (Total)
-      var isNoRotate = idx < 2 || idx >= headers.length - 1;
-      if (isNoRotate) {
-        th.classList.add('no-rotate');
-        th.innerHTML = '<span class="th-inner">' + text + '</span>';
-      } else {
-        th.innerHTML = '<span class="th-inner">' + text + '</span>';
-      }
+      var full = th.textContent.trim();
+      if (!th.title) th.setAttribute('title', full);
+      if (idx < skipFirst || idx >= headers.length - skipLast) return;
+      if (full.length <= 7) return;
+      th.textContent = abbr(full);
     });
   });
+
+  // Hide columns where ALL cells are empty
   document.querySelectorAll('table').forEach(function(table) {
     var rows = table.querySelectorAll('tbody tr');
     var headers = table.querySelectorAll('thead th');
     if (!rows.length || !headers.length) return;
-
-    // For each column index, check if ALL body cells are empty (score-empty)
     for (var colIdx = 0; colIdx < headers.length; colIdx++) {
       var allEmpty = true;
       rows.forEach(function(row) {
         var cell = row.querySelectorAll('td')[colIdx];
         if (!cell) return;
-        // Not empty if it has a score-val span or non-dash text
         var scoreVal = cell.querySelector('.score-val');
         var text = cell.textContent.trim();
-        if (scoreVal || (text && text !== '—' && text !== '-' && text !== '')) {
-          allEmpty = false;
-        }
+        if (scoreVal || (text && text !== '—' && text !== '-' && text !== '')) allEmpty = false;
       });
-
       if (allEmpty) {
-        // Hide header
         if (headers[colIdx]) headers[colIdx].style.display = 'none';
-        // Hide all cells in this column
         rows.forEach(function(row) {
           var cell = row.querySelectorAll('td')[colIdx];
           if (cell) cell.style.display = 'none';
@@ -829,6 +823,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
   });
+
 });
 </script>
 

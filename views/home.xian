@@ -674,16 +674,16 @@
   <!-- Stats -->
   <div class="stats-row sr" style="max-width:1200px;margin-left:auto;margin-right:auto;margin-top:clamp(48px,7vw,80px)">
     <div class="stat-cell">
-      <div class="stat-num">500+</div>
-      <div class="stat-label">Events Managed</div>
+      <div class="stat-num">{{statEvents}}{{#if statEvents}}+{{/if}}</div>
+      <div class="stat-label">Events Created</div>
     </div>
     <div class="stat-cell">
-      <div class="stat-num" style="background:linear-gradient(135deg,#34d399,#059669);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Live</div>
-      <div class="stat-label">Real-time Results</div>
+      <div class="stat-num" style="background:linear-gradient(135deg,#34d399,#059669);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">{{statUsers}}+</div>
+      <div class="stat-label">Registered Users</div>
     </div>
     <div class="stat-cell">
-      <div class="stat-num" style="background:linear-gradient(135deg,#c084fc,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">99%</div>
-      <div class="stat-label">Score Accuracy</div>
+      <div class="stat-num" style="background:linear-gradient(135deg,#c084fc,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">{{#if statLive}}{{statLive}} Live{{else}}Ready{{/if}}</div>
+      <div class="stat-label">{{#if statLive}}Events Ongoing{{else}}To Score{{/if}}</div>
     </div>
   </div>
 </section>
