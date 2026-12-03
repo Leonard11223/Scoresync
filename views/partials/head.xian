@@ -638,10 +638,10 @@
 
     /* â”€â”€ Animations â€” snappy, no perceivable delay â”€â”€ */
     @keyframes meshMove { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
-    @keyframes fadeUp   { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-    @keyframes slideIn  { from{opacity:0;transform:translateX(-8px)} to{opacity:1;transform:translateX(0)} }
-    @keyframes slideInRight { from { opacity:0; transform:translateX(10px); } to { opacity:1; transform:translateX(0); } }
-    @keyframes scaleIn  { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
+    @keyframes fadeUp { from{transform:translateY(8px)} to{transform:translateY(0)} } to{opacity:1;transform:translateY(0)} }
+    @keyframes slideIn { from{transform:translateX(-6px)} to{transform:translateX(0)} } to{opacity:1;transform:translateX(0)} }
+    @keyframes slideInRight { from{transform:translateX(6px)} to{transform:translateX(0)} } to { opacity:1; transform:translateX(0); } }
+    @keyframes scaleIn { from{transform:scale(0.98)} to{transform:scale(1)} } to { opacity:1; transform:scale(1); } }
     .animate-fadeup   { animation: fadeUp 180ms ease both; }
     .animate-fadeup-1 { animation: fadeUp 180ms 40ms ease both; }
     .animate-fadeup-2 { animation: fadeUp 180ms 80ms ease both; }
@@ -1048,15 +1048,14 @@
   <!-- Framer-Motion-style animations â€” smooth edition -->
   <style>
     /* â”€â”€â”€ Base keyframes â€” smooth, natural motion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-    @keyframes fm-fadeUp {
-      from { opacity:0; transform:translateY(32px) scale(0.98); }
+    @keyframes fm-fadeUp { from{transform:translateY(16px) scale(0.99)} to{transform:translateY(0) scale(1)} }
       to   { opacity:1; transform:translateY(0)    scale(1);    }
     }
     @keyframes fm-fadeDown {
       from { opacity:0; transform:translateY(-32px) scale(0.98); }
       to   { opacity:1; transform:translateY(0)     scale(1);   }
     }
-    @keyframes fm-fadeIn   { from{opacity:0} to{opacity:1} }
+    @keyframes fm-fadeIn { from{transform:scale(0.99)} to{transform:scale(1)} } to{opacity:1} }
     @keyframes fm-scaleIn  {
       from { opacity:0; transform:scale(0.88) translateY(12px); }
       to   { opacity:1; transform:scale(1)    translateY(0);    }
@@ -1090,27 +1089,17 @@
 
     /* â”€â”€â”€ Scroll-reveal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
     .fm-reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition:
-        opacity  0.7s cubic-bezier(0.16,1,0.3,1),
-        transform 0.7s cubic-bezier(0.16,1,0.3,1);
-      will-change: opacity, transform;
+      transform: translateY(12px);
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
     }
     .fm-reveal.fm-visible {
-      opacity: 1;
       transform: translateY(0);
     }
     .fm-reveal-scale {
-      opacity: 0;
-      transform: scale(0.92) translateY(16px);
-      transition:
-        opacity  0.65s cubic-bezier(0.16,1,0.3,1),
-        transform 0.65s cubic-bezier(0.16,1,0.3,1);
-      will-change: opacity, transform;
+      transform: scale(0.97) translateY(8px);
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
     }
     .fm-reveal-scale.fm-visible {
-      opacity: 1;
       transform: scale(1) translateY(0);
     }
 
