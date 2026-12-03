@@ -113,9 +113,9 @@
     .section-title { font-size: 13px; font-weight: 800; color: #1e293b; }
     .section-sub   { font-size: 11px; color: #94a3b8; margin-top: 1px; }
 
-    table { border-collapse: collapse; font-size: 11px; }
-    div[style*="overflow-x:auto"] { margin: 0 !important; padding: 0 !important; overflow-x: auto !important; width: 100%; }
-    .paper table { min-width: 100%; }
+    table { border-collapse: collapse; font-size: 11px; width: 100%; }
+    div[style*="overflow-x:auto"] { margin: 0 !important; padding: 0 !important; }
+    .paper table { width: 100% !important; }
     .paper .section-head { margin: 0; border-radius: 0; }
     thead th {
       padding: 6px 8px;
@@ -124,14 +124,17 @@
       text-transform: uppercase; letter-spacing: .04em;
       text-align: center;
       border-bottom: 2px solid #e2e8f0;
-      white-space: nowrap;
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.4;
       vertical-align: bottom;
+      max-width: 90px;
     }
     thead th.right { text-align: right; }
     thead th.center { text-align: center; }
     thead th:first-child,
     thead th:nth-child(2),
-    thead th:nth-child(3) { text-align: left; }
+    thead th:nth-child(3) { text-align: left; max-width: none; }
     thead th.right { text-align: right; }
     thead th.center { text-align: center; }
     tbody tr { border-bottom: 1px solid #f1f5f9; transition: background .1s; }
@@ -226,7 +229,7 @@
       .sign-btn { display: none !important; }
       /* Compact paddings */
       .report-header { padding: 14px 18px 10px !important; }
-      thead th { padding: 5px 7px !important; font-size: 8px !important; }
+      thead th { padding: 5px 7px !important; font-size: 7.5px !important; white-space: normal !important; word-break: break-word !important; line-height: 1.4 !important; vertical-align: bottom !important; text-align: center !important; max-width: 80px !important; }
       tbody td { padding: 5px 7px !important; font-size: 10px !important; }
       .section-head { padding: 7px 12px !important; }
       .judge-header { padding: 7px 12px !important; }
