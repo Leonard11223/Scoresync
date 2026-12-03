@@ -1797,10 +1797,10 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Nav link shimmer on click
+  // Nav link click — no shimmer, just let browser navigate naturally
   document.querySelectorAll('a.sidebar-link, a[href^="/events"], a[href^="/users"], a[href^="/dashboard"]').forEach(function(a) {
     a.addEventListener('click', function() {
-      this.classList.add('ss-nav-loading');
+      // removed ss-nav-loading shimmer — was causing double blink on navigation
     });
   });
 });
