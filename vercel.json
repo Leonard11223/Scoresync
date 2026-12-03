@@ -46,9 +46,9 @@
       },
       "dest": "/index.js"
     },
-    { "src": "/icon\\.png", "headers": { "Cache-Control": "public, max-age=86400" }, "dest": "/public/icon.png" },
-    { "src": "/sw\\.js", "headers": { "Cache-Control": "no-cache" }, "dest": "/public/sw.js" },
-    { "src": "/manifest\\.json", "headers": { "Cache-Control": "public, max-age=86400" }, "dest": "/public/manifest.json" },
+    { "src": "/icon\\.png", "headers": { "Cache-Control": "public, max-age=86400" }, "dest": "/index.js" },
+    { "src": "/sw\\.js", "headers": { "Cache-Control": "no-cache, no-store, must-revalidate" }, "dest": "/index.js" },
+    { "src": "/manifest\\.json", "headers": { "Cache-Control": "public, max-age=3600" }, "dest": "/index.js" },
     {
       "src": "/(.*)",
       "dest": "/index.js"
