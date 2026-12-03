@@ -119,22 +119,27 @@
     .paper table { width: 100% !important; }
     .paper .section-head { margin: 0; border-radius: 0; }
     thead th {
-      padding: 6px 8px;
+      padding: 8px 10px;
       background: #f8fafc;
-      color: #64748b; font-size: 8px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: .04em;
-      text-align: left;
+      color: #64748b; font-size: 8.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .05em;
+      text-align: center;
       border-bottom: 1px solid #e2e8f0;
       white-space: normal;
       word-break: break-word;
+      line-height: 1.3;
+      vertical-align: bottom;
       max-width: none;
     }
+    thead th.left-align { text-align: left; }
+    thead th.right { text-align: right; }
+    thead th.center { text-align: center; }
     thead th.right { text-align: right; }
     thead th.center { text-align: center; }
     tbody tr { border-bottom: 1px solid #f1f5f9; transition: background .1s; }
     tbody tr:last-child { border-bottom: none; }
     tbody tr:hover { background: #f8fafc; }
-    tbody td { padding: 8px 10px; color: #334155; vertical-align: middle; font-size: 11px; }
+    tbody td { padding: 8px 10px; color: #334155; vertical-align: middle; font-size: 11px; text-align: center; }
     tbody td.right { text-align: right; }
     tbody td.center { text-align: center; }
     /* Make criteria columns compact */
@@ -393,7 +398,7 @@
       <table style="table-layout:auto;width:100%">
         
         <thead><tr>
-          <th class="center">Rank</th><th class="center">No.</th><th>Name</th><th>Barangay</th>
+          <th class="center">Rank</th><th class="center">No.</th><th class="left-align">Name</th><th class="left-align">Barangay</th>
           {{#if isMultiCatReport}}
           {{#each groupedCriteria}}<th class="right" title="{{name}}">{{name}}</th>{{/each}}
           {{else}}
@@ -450,7 +455,7 @@
         
         <thead><tr>
           <th class="center">No.</th>
-          <th>Contestant Name</th>
+          <th class="left-align">Contestant Name</th>
           {{#each ../criteria}}<th class="right"  title="{{name}}">{{name}}</th>{{/each}}
           <th class="right">Weighted Total</th>
         </tr></thead>
@@ -458,7 +463,7 @@
           {{#each contestantScores}}
           <tr>
             <td class="center" style="font-weight:700;color:var(--text-muted);font-size:11px">{{number}}</td>
-            <td style="font-weight:600;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{name}}</td>
+            <td style="font-weight:600;color:#1e293b;text-align:left">{{name}}</td>
             {{#each scores}}
             <td class="right">
               {{#if value}}<span class="score-val">{{value}}</span>{{else}}<span class="score-empty">—</span>{{/if}}
@@ -570,7 +575,7 @@
       <table style="table-layout:auto;width:100%">
         
         <thead><tr>
-          <th class="center">Rank</th><th class="center">No.</th><th>Name</th><th>Barangay</th>
+          <th class="center">Rank</th><th class="center">No.</th><th class="left-align">Name</th><th class="left-align">Barangay</th>
           {{#each criteria}}<th class="right" title="{{name}}" >{{name}}</th>{{/each}}
           <th class="right">Score</th><th class="right">Gap</th>
         </tr></thead>
@@ -610,7 +615,7 @@
       <table style="table-layout:auto;width:100%">
         
         <thead><tr>
-          <th class="center">No.</th><th>Contestant</th>
+          <th class="center">No.</th><th class="left-align">Contestant</th>
           {{#each ../../criteria}}<th class="right" title="{{name}}" >{{name}}</th>{{/each}}
           <th class="right">Total</th>
         </tr></thead>
@@ -618,7 +623,7 @@
           {{#each contestantScores}}
           <tr>
             <td class="center" style="font-weight:700;color:#94a3b8;font-size:11px">{{number}}</td>
-            <td style="font-weight:600;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{name}}</td>
+            <td style="font-weight:600;color:#1e293b;text-align:left">{{name}}</td>
             {{#each scores}}<td class="right">{{#if value}}<span class="score-val">{{value}}</span>{{else}}<span class="score-empty">—</span>{{/if}}</td>{{/each}}
             <td class="right final-score">{{total}}%</td>
           </tr>
