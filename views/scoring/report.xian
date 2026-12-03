@@ -115,6 +115,9 @@
 
     table { width: 100%; border-collapse: collapse; font-size: 11px; }
     div[style*="overflow-x:auto"] { margin: 0 !important; padding: 0 !important; }
+    /* All section-heads sit flush — tables stretch edge to edge */
+    .paper table { width: 100% !important; }
+    .paper .section-head { margin: 0; border-radius: 0; }
     thead th {
       padding: 8px 10px;
       background: #f8fafc;
@@ -389,15 +392,7 @@
     </div>
     <div style="overflow-x:auto">
       <table style="table-layout:auto;width:100%">
-        <colgroup>
-          <col style="width:44px"/><col style="width:34px"/><col style="width:120px"/><col style="width:70px"/>
-          {{#if isMultiCatReport}}
-          {{#each groupedCriteria}}<col style="width:72px"/>{{/each}}
-          {{else}}
-          {{#each criteria}}<col style="width:58px"/>{{/each}}
-          {{/if}}
-          <col style="width:72px"/><col style="width:48px"/>
-        </colgroup>
+        
         <thead><tr>
           <th class="center">Rank</th><th class="center">No.</th><th>Name</th><th>Barangay</th>
           {{#if isMultiCatReport}}
@@ -453,12 +448,7 @@
     {{#if contestantScores.length}}
     <div style="overflow-x:auto">
       <table style="table-layout:auto;width:100%">
-        <colgroup>
-          <col style="width:36px"/>
-          <col style="width:150px"/>
-          {{#each ../criteria}}<col style="width:64px"/>{{/each}}
-          <col style="width:84px"/>
-        </colgroup>
+        
         <thead><tr>
           <th class="center">No.</th>
           <th>Contestant Name</th>
@@ -579,11 +569,7 @@
     </div>
     <div style="overflow-x:auto">
       <table style="table-layout:auto;width:100%">
-        <colgroup>
-          <col style="width:44px"/><col style="width:34px"/><col style="width:140px"/><col style="width:70px"/>
-          {{#each criteria}}<col style="width:60px"/>{{/each}}
-          <col style="width:72px"/><col style="width:48px"/>
-        </colgroup>
+        
         <thead><tr>
           <th class="center">Rank</th><th class="center">No.</th><th>Name</th><th>Barangay</th>
           {{#each criteria}}<th class="right" title="{{name}}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{name}}</th>{{/each}}
@@ -623,11 +609,7 @@
     {{#if contestantScores.length}}
     <div style="overflow-x:auto">
       <table style="table-layout:auto;width:100%">
-        <colgroup>
-          <col style="width:36px"/><col style="width:150px"/>
-          {{#each ../../criteria}}<col style="width:64px"/>{{/each}}
-          <col style="width:76px"/>
-        </colgroup>
+        
         <thead><tr>
           <th class="center">No.</th><th>Contestant</th>
           {{#each ../../criteria}}<th class="right" title="{{name}}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{name}}</th>{{/each}}
