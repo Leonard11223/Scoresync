@@ -1521,12 +1521,7 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
   </script>
 </head>
-
 <script>
-// â”€â”€ Page Load Progress Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-
-
-// â”€â”€ Auto-dismiss alerts + page transitions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 document.addEventListener('DOMContentLoaded', function() {
   // Auto-dismiss alerts after 5 seconds
   document.querySelectorAll('.alert-success, .alert-error').forEach(function(el) {
