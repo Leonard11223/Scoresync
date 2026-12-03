@@ -26,7 +26,7 @@
   <script>document.documentElement.setAttribute('data-theme','dark');</script>
   <style>
     /* â”€â”€ Fix 300ms tap delay on all mobile browsers â”€â”€ */
-    html { touch-action: manipulation; margin: 0; padding: 0; background: var(--bg-page); scroll-behavior: smooth; }
+    html { touch-action: manipulation; margin: 0; padding: 0; background: var(--bg-page); scroll-behavior: smooth; overflow-y: scroll; }
     body { scroll-behavior: smooth; }
     body { margin: 0 !important; padding: 0 !important; background: var(--bg-page) !important; gap: 0 !important; line-height: 1.6 !important; }
     nav, header { margin-top: 0 !important; padding-top: 0 !important; }
