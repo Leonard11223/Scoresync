@@ -833,69 +833,7 @@
 
     /* â”€â”€ Desktop sidebar collapse (icon-only mode) â”€â”€ */
     function toggleSidebarCollapse() {
-      if (window.innerWidth < 768) return; // never collapse on mobile
-      const sidebar = document.getElementById('main-sidebar');
-      if (!sidebar) return;
-      const isCollapsed = sidebar.classList.contains('collapsed');
-      if (isCollapsed) {
-        sidebar.classList.remove('collapsed');
-        localStorage.setItem('sidebarCollapsed', '0');
-      } else {
-        sidebar.classList.add('collapsed');
-        localStorage.setItem('sidebarCollapsed', '1');
-      }
-    }
-
-    /* Restore collapse state on load â€” desktop only */
-    (function() {
-      if (window.innerWidth >= 768 && localStorage.getItem('sidebarCollapsed') === '1') {
-        const sidebar = document.getElementById('main-sidebar');
-        if (sidebar) sidebar.classList.add('collapsed');
-      }
-      // Always remove collapsed on mobile regardless of localStorage
-      if (window.innerWidth < 768) {
-        const sidebar = document.getElementById('main-sidebar');
-        if (sidebar) sidebar.classList.remove('collapsed');
-      }
-    })();
-    // â”€â”€ Page loading indicator â”€â”€
-    (function() {
-      const spinner = document.getElementById('page-loader-spinner');
-
-      function startLoader() {
-        if (spinner) { spinner.style.display = 'flex'; }
-      }
-
-      function stopLoader() {
-        if (spinner) spinner.style.display = 'none';
-      }
-
-      // Start on any link click (except anchors, external, download, target=_blank)
-      document.addEventListener('click', function(e) {
-        const a = e.target.closest('a');
-        if (!a) return;
-        if (a.getAttribute('target') === '_blank') return;
-        if (a.hasAttribute('download')) return;
-        const href = a.getAttribute('href') || '';
-        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
-        if (href.startsWith('http') && !href.startsWith(location.origin)) return;
-        startLoader();
-      }, true);
-
-      // Start on form submit
-      document.addEventListener('submit', function() {
-        startLoader();
-      }, true);
-
-      // Stop when page fully loads
-      window.addEventListener('load', stopLoader);
-      // Also stop on pageshow (bfcache restore)
-      window.addEventListener('pageshow', stopLoader);
-      // If DOMContentLoaded already fired, stop now
-      if (document.readyState !== 'loading') stopLoader();
-    })();
-
-    // Keep Vercel serverless function warm â€” ping every 15s to avoid cold starts
+      if (window.innerWidth < 768) return;     // Keep Vercel serverless function warm â€” ping every 15s to avoid cold starts
     (function keepWarm() {
       fetch('/_health', { method: 'GET', cache: 'no-store' }).catch(() => {});
       setTimeout(keepWarm, 60000);
@@ -1311,17 +1249,7 @@
     }
 
     /* â”€â”€ Route transition shimmer overlay â”€â”€ */
-    #ss-nav-overlay {
-      position: fixed; inset: 0; z-index: 9998;
-      background: var(--bg-overlay);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s ease;
-    }
-    #ss-nav-overlay.active {
-      opacity: 1;
-      pointer-events: none;
-    }
+    /* ss-nav-overlay removed */
 
     /* â”€â”€ Premium Status Badges â”€â”€ */
     .badge-premium-green {
@@ -1546,20 +1474,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 5000);
   });
 
-  // Add page transition class to main on every load
-  function applyPageTransition() {
-    var main = document.querySelector('main');
-    if (!main) return;
-    main.classList.remove('ss-page-transition');
-    // force reflow so animation restarts
-    void main.offsetWidth;
-    main.classList.add('ss-page-transition');
-  }
-  applyPageTransition();
-
-  // Also re-apply on bfcache restore (back/forward)
-  window.addEventListener('pageshow', function(e) {
-    if (e.persisted) applyPageTransition();
   });
 });
 </script>
@@ -1605,40 +1519,12 @@ document.addEventListener('DOMContentLoaded', function() {
     obs.observe(document.body || document.documentElement, { childList: true, subtree: true });
   }
 })();
-// Navigation transition shimmer
-(function() {
-  var overlay = document.createElement('div');
-  overlay.id = 'ss-nav-overlay';
-  document.addEventListener('DOMContentLoaded', function() {
-    document.body.appendChild(overlay);
-    document.querySelectorAll('a[href]').forEach(function(a) {
-      var href = a.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('javascript') || href.startsWith('mailto') || a.target === '_blank') return;
-      a.addEventListener('click', function(e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-        overlay.classList.add('active');
-        setTimeout(function() { overlay.classList.remove('active'); }, 600);
-      });
-    });
-  });
-})();
   </script>
 </head>
 
 <script>
 // â”€â”€ Page Load Progress Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-(function() {
-  var bar = document.createElement('div');
-  bar.id = 'ss-page-progress';
-  document.documentElement.appendChild(bar);
-  window.addEventListener('load', function() {
-    setTimeout(function() {
-      bar.style.opacity = '0';
-      bar.style.transition = 'opacity 0.4s ease';
-      setTimeout(function() { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400);
-    }, 300);
-  });
-})();
+
 
 // â”€â”€ Auto-dismiss alerts + page transitions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 document.addEventListener('DOMContentLoaded', function() {
@@ -1654,9 +1540,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 5000);
   });
 
-  // Smooth page transition on main content
-  var main = document.querySelector('main');
-  if (main) main.classList.add('ss-page-transition');
 
   // Add hover lift to event cards
   document.querySelectorAll('.contestant-card, .event-card, .kpi-card').forEach(function(el) {
@@ -1694,13 +1577,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
 /* â•â• PREMIUM LOADING ANIMATION â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
-/* Page entrance animation */
+/* Page entrance animation - removed opacity flash */
 main.ss-page-transition {
-  animation: pageSlideIn 0.4s cubic-bezier(0.16,1,0.3,1) both !important;
+  /* no animation - instant load */
 }
 @keyframes pageSlideIn {
-  from { opacity:0; transform:translateY(16px); }
-  to   { opacity:1; transform:translateY(0); }
+  from { transform:translateY(0); }
+  to   { transform:translateY(0); }
 }
 
 /* Premium skeleton loader */
