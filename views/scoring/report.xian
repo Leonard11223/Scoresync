@@ -119,16 +119,15 @@
     .paper table { width: 100% !important; }
     .paper .section-head { margin: 0; border-radius: 0; }
     thead th {
-      padding: 8px 10px;
+      padding: 6px 8px;
       background: #f8fafc;
-      color: #64748b; font-size: 9px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: .06em;
+      color: #64748b; font-size: 8px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .04em;
       text-align: left;
       border-bottom: 1px solid #e2e8f0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 80px;
+      white-space: normal;
+      word-break: break-word;
+      max-width: none;
     }
     thead th.right { text-align: right; }
     thead th.center { text-align: center; }
@@ -233,7 +232,7 @@
       div[style*="overflow-x:auto"] { overflow: visible !important; }
       table { width: 100% !important; table-layout: auto !important; font-size: 10px !important; }
       /* Criteria columns compact in print */
-      thead th[title] { max-width: 55px !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+      thead th[title] { font-size: 7px !important; white-space: normal !important; word-break: break-word !important; }
       /* Report header smaller */
       .report-event-name { font-size: 18px !important; }
       .header-meta-item { font-size: 10px !important; }
@@ -396,9 +395,9 @@
         <thead><tr>
           <th class="center">Rank</th><th class="center">No.</th><th>Name</th><th>Barangay</th>
           {{#if isMultiCatReport}}
-          {{#each groupedCriteria}}<th class="right" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9px" title="{{name}}">{{name}}</th>{{/each}}
+          {{#each groupedCriteria}}<th class="right" title="{{name}}">{{name}}</th>{{/each}}
           {{else}}
-          {{#each criteria}}<th class="right" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="{{name}}">{{name}}</th>{{/each}}
+          {{#each criteria}}<th class="right"  title="{{name}}">{{name}}</th>{{/each}}
           {{/if}}
           <th class="right">Final Score</th><th class="right">Gap</th>
         </tr></thead>
@@ -452,7 +451,7 @@
         <thead><tr>
           <th class="center">No.</th>
           <th>Contestant Name</th>
-          {{#each ../criteria}}<th class="right" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="{{name}}">{{name}}</th>{{/each}}
+          {{#each ../criteria}}<th class="right"  title="{{name}}">{{name}}</th>{{/each}}
           <th class="right">Weighted Total</th>
         </tr></thead>
         <tbody>
@@ -572,7 +571,7 @@
         
         <thead><tr>
           <th class="center">Rank</th><th class="center">No.</th><th>Name</th><th>Barangay</th>
-          {{#each criteria}}<th class="right" title="{{name}}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{name}}</th>{{/each}}
+          {{#each criteria}}<th class="right" title="{{name}}" >{{name}}</th>{{/each}}
           <th class="right">Score</th><th class="right">Gap</th>
         </tr></thead>
         <tbody>
@@ -612,7 +611,7 @@
         
         <thead><tr>
           <th class="center">No.</th><th>Contestant</th>
-          {{#each ../../criteria}}<th class="right" title="{{name}}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{name}}</th>{{/each}}
+          {{#each ../../criteria}}<th class="right" title="{{name}}" >{{name}}</th>{{/each}}
           <th class="right">Total</th>
         </tr></thead>
         <tbody>
