@@ -1,4 +1,4 @@
-﻿{{> head }}
+{{> head }}
 <style>
   /* -- Reset & base -- */
   *, *::before, *::after { box-sizing: border-box; }
@@ -493,7 +493,6 @@
 </style>
 
 <body class="flex flex-col min-h-screen" style="background:#0f1117;color:#e2e8f0">
-<div id="home-particles"></div>
 
 <!-- -- Navbar -- -->
 <header class="nav-bar">
