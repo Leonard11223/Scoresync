@@ -1519,9 +1519,6 @@ document.addEventListener('DOMContentLoaded', function() {
     obs.observe(document.body || document.documentElement, { childList: true, subtree: true });
   }
 })();
-  </script>
-</head>
-<script>
 document.addEventListener('DOMContentLoaded', function() {
   // Auto-dismiss alerts after 5 seconds
   document.querySelectorAll('.alert-success, .alert-error').forEach(function(el) {
@@ -1541,7 +1538,8 @@ document.addEventListener('DOMContentLoaded', function() {
     el.classList.add('card-hover-lift');
   });
 });
-</script>
+  </script>
+</head>
 
 <style>
 /* â•â• LIGHT MODE â€” Global Overrides â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
