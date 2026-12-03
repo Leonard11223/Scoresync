@@ -966,7 +966,7 @@ export const reportPage = async (req, res) => {
     });
 
     const isMultiCategory = filteredCriteria.some(cr => cr.categoryId);
-    const isMultiCategory = criteria.some(cr => cr.categoryId);
+    // isMultiCategory already declared above
     let categoriesReport = [];
     if (isMultiCategory) {
       // Group criteria by category
