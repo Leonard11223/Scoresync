@@ -1,7 +1,7 @@
 // ScoreSync Service Worker — v17
 // PWA support: caches static assets for fast loads
 
-const CACHE_STATIC = 'scoresync-static-v17';
+const CACHE_STATIC = 'scoresync-static-v18';
 const CACHE_FONTS  = 'scoresync-fonts-v8';
 
 const STATIC_ASSETS = [
