@@ -833,7 +833,14 @@
 
     /* â”€â”€ Desktop sidebar collapse (icon-only mode) â”€â”€ */
     function toggleSidebarCollapse() {
-      if (window.innerWidth < 768) return;     // Keep Vercel serverless function warm â€” ping every 15s to avoid cold starts
+      if (window.innerWidth < 768) return;
+      var s = document.getElementById('main-sidebar');
+      var icon = document.getElementById('sidebar-collapse-icon');
+      if (!s) return;
+      var collapsed = s.classList.toggle('collapsed');
+      if (icon) icon.setAttribute('d', collapsed ? 'M9 18l6-6-6-6' : 'M15 18l-6-6 6-6');
+      try { localStorage.setItem('ss_sidebar_collapsed', collapsed ? '1' : '0'); } catch(e) {}
+    }
     (function keepWarm() {
       fetch('/_health', { method: 'GET', cache: 'no-store' }).catch(() => {});
       setTimeout(keepWarm, 60000);
