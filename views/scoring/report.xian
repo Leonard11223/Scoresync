@@ -117,24 +117,44 @@
     div[style*="overflow-x:auto"] { margin: 0 !important; padding: 0 !important; }
     .paper table { width: 100% !important; }
     .paper .section-head { margin: 0; border-radius: 0; }
+
+    /* Rotated criteria headers */
     thead th {
-      padding: 6px 8px;
+      padding: 0;
       background: #f8fafc;
       color: #475569; font-size: 8px; font-weight: 700;
       text-transform: uppercase; letter-spacing: .04em;
-      text-align: center;
+      text-align: left;
       border-bottom: 2px solid #e2e8f0;
-      white-space: normal;
-      word-break: break-word;
-      line-height: 1.4;
+      white-space: nowrap;
       vertical-align: bottom;
-      max-width: 90px;
+      height: 80px;
+    }
+    thead th .th-inner {
+      display: block;
+      transform: rotate(-45deg);
+      transform-origin: left bottom;
+      width: 24px;
+      margin-left: 10px;
+      margin-bottom: 4px;
+      overflow: visible;
+      white-space: nowrap;
+    }
+    /* Non-rotated columns: NO, NAME, SCORE, GAP */
+    thead th.no-rotate {
+      height: auto;
+      padding: 6px 8px;
+      white-space: nowrap;
+      vertical-align: bottom;
+    }
+    thead th.no-rotate .th-inner {
+      transform: none;
+      width: auto;
+      margin: 0;
+      display: inline;
     }
     thead th.right { text-align: right; }
     thead th.center { text-align: center; }
-    thead th:first-child,
-    thead th:nth-child(2),
-    thead th:nth-child(3) { text-align: left; max-width: none; }
     thead th.right { text-align: right; }
     thead th.center { text-align: center; }
     tbody tr { border-bottom: 1px solid #f1f5f9; transition: background .1s; }
@@ -229,7 +249,10 @@
       .sign-btn { display: none !important; }
       /* Compact paddings */
       .report-header { padding: 14px 18px 10px !important; }
-      thead th { padding: 5px 7px !important; font-size: 7.5px !important; white-space: normal !important; word-break: break-word !important; line-height: 1.4 !important; vertical-align: bottom !important; text-align: center !important; max-width: 80px !important; }
+      thead th { padding: 0 !important; height: 70px !important; font-size: 7px !important; }
+      thead th .th-inner { transform: rotate(-45deg) !important; transform-origin: left bottom !important; width: 20px !important; margin-left: 8px !important; margin-bottom: 3px !important; font-size: 7px !important; }
+      thead th.no-rotate { height: auto !important; padding: 5px 7px !important; }
+      thead th.no-rotate .th-inner { transform: none !important; width: auto !important; margin: 0 !important; display: inline !important; }
       tbody td { padding: 5px 7px !important; font-size: 10px !important; }
       .section-head { padding: 7px 12px !important; }
       .judge-header { padding: 7px 12px !important; }
@@ -745,6 +768,21 @@
 <script>
 // Hide table columns where every data cell is empty (shows — only)
 document.addEventListener('DOMContentLoaded', function() {
+  // 1. Wrap th text in .th-inner and rotate criteria headers
+  document.querySelectorAll('table').forEach(function(table) {
+    var headers = table.querySelectorAll('thead th');
+    headers.forEach(function(th, idx) {
+      var text = th.textContent.trim();
+      // No-rotate columns: first 3 (No, Name/Contestant, Barangay) and last 2 (Score/Total, Gap)
+      var isNoRotate = idx < 3 || idx >= headers.length - 2;
+      if (isNoRotate) {
+        th.classList.add('no-rotate');
+        th.innerHTML = '<span class="th-inner">' + text + '</span>';
+      } else {
+        th.innerHTML = '<span class="th-inner">' + text + '</span>';
+      }
+    });
+  });
   document.querySelectorAll('table').forEach(function(table) {
     var rows = table.querySelectorAll('tbody tr');
     var headers = table.querySelectorAll('thead th');
