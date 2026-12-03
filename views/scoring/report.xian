@@ -118,8 +118,8 @@
     .paper table { width: 100% !important; }
     .paper .section-head { margin: 0; border-radius: 0; }
 
-    /* Rotated criteria headers */
-    thead th {
+    /* Rotated criteria headers - judge sheets only */
+    .judge-sheet thead th {
       padding: 0;
       background: #f8fafc;
       color: #475569; font-size: 8px; font-weight: 700;
@@ -130,7 +130,7 @@
       vertical-align: bottom;
       height: 80px;
     }
-    thead th .th-inner {
+    .judge-sheet thead th .th-inner {
       display: block;
       transform: rotate(-45deg);
       transform-origin: left bottom;
@@ -140,21 +140,35 @@
       overflow: visible;
       white-space: nowrap;
     }
-    /* Non-rotated columns: NO, NAME, SCORE, GAP */
-    thead th.no-rotate {
+    /* Non-rotated columns: NO, NAME, TOTAL */
+    .judge-sheet thead th.no-rotate {
       height: auto;
       padding: 6px 8px;
       white-space: nowrap;
       vertical-align: bottom;
     }
-    thead th.no-rotate .th-inner {
+    .judge-sheet thead th.no-rotate .th-inner {
       transform: none;
       width: auto;
       margin: 0;
       display: inline;
     }
+    /* All other tables - normal headers */
+    thead th {
+      padding: 6px 8px;
+      background: #f8fafc;
+      color: #475569; font-size: 8px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .04em;
+      text-align: center;
+      border-bottom: 2px solid #e2e8f0;
+      white-space: nowrap;
+      vertical-align: bottom;
+    }
     thead th.right { text-align: right; }
     thead th.center { text-align: center; }
+    thead th:first-child,
+    thead th:nth-child(2),
+    thead th:nth-child(3) { text-align: left; }
     thead th.right { text-align: right; }
     thead th.center { text-align: center; }
     tbody tr { border-bottom: 1px solid #f1f5f9; transition: background .1s; }
@@ -249,10 +263,11 @@
       .sign-btn { display: none !important; }
       /* Compact paddings */
       .report-header { padding: 14px 18px 10px !important; }
-      thead th { padding: 0 !important; height: 70px !important; font-size: 7px !important; }
-      thead th .th-inner { transform: rotate(-45deg) !important; transform-origin: left bottom !important; width: 20px !important; margin-left: 8px !important; margin-bottom: 3px !important; font-size: 7px !important; }
-      thead th.no-rotate { height: auto !important; padding: 5px 7px !important; }
-      thead th.no-rotate .th-inner { transform: none !important; width: auto !important; margin: 0 !important; display: inline !important; }
+      .judge-sheet thead th { padding: 0 !important; height: 70px !important; font-size: 7px !important; }
+      .judge-sheet thead th .th-inner { transform: rotate(-45deg) !important; transform-origin: left bottom !important; width: 20px !important; margin-left: 8px !important; margin-bottom: 3px !important; font-size: 7px !important; }
+      .judge-sheet thead th.no-rotate { height: auto !important; padding: 5px 7px !important; }
+      .judge-sheet thead th.no-rotate .th-inner { transform: none !important; width: auto !important; margin: 0 !important; display: inline !important; }
+      thead th { padding: 5px 7px !important; font-size: 7.5px !important; white-space: nowrap !important; }
       tbody td { padding: 5px 7px !important; font-size: 10px !important; }
       .section-head { padding: 7px 12px !important; }
       .judge-header { padding: 7px 12px !important; }
@@ -768,13 +783,14 @@
 <script>
 // Hide table columns where every data cell is empty (shows — only)
 document.addEventListener('DOMContentLoaded', function() {
-  // 1. Wrap th text in .th-inner and rotate criteria headers
-  document.querySelectorAll('table').forEach(function(table) {
+// 1. Wrap th text in .th-inner and rotate criteria headers
+  // Only apply to judge score sheet tables, NOT ranked results
+  document.querySelectorAll('.judge-sheet table, .cat-judge-sheet table').forEach(function(table) {
     var headers = table.querySelectorAll('thead th');
     headers.forEach(function(th, idx) {
       var text = th.textContent.trim();
-      // No-rotate columns: first 3 (No, Name/Contestant, Barangay) and last 2 (Score/Total, Gap)
-      var isNoRotate = idx < 3 || idx >= headers.length - 2;
+      // No-rotate columns: first 2 (No, Name) and last 1 (Total)
+      var isNoRotate = idx < 2 || idx >= headers.length - 1;
       if (isNoRotate) {
         th.classList.add('no-rotate');
         th.innerHTML = '<span class="th-inner">' + text + '</span>';
