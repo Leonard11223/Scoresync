@@ -981,11 +981,8 @@
     // PWA Install Prompt
     (function() {
       var dismissed = localStorage.getItem('pwa-install-dismissed');
-      // Extend cooldown to 3 days but always show if forced
       if (dismissed && Date.now() - parseInt(dismissed) < 3 * 24 * 60 * 60 * 1000) return;
-      // Skip on login/register pages
       if (window.location.pathname === '/login' || window.location.pathname === '/register') return;
-      // Skip if already running as installed PWA
       if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) return;
 
       var deferredPrompt = null;
@@ -1006,16 +1003,12 @@
         document.body.appendChild(banner);
 
         document.getElementById('pwa-install-btn').addEventListener('click', function() {
-          if (deferredPrompt) {
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then(function(result) {
-              hideBanner();
-              deferredPrompt = null;
-            });
-          } else {
-            // Fallback: show browser install instructions
-            alert('To install: tap the browser menu (⋮ or Share) and select "Add to Home Screen".');
-          }
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function() {
+            hideBanner();
+            deferredPrompt = null;
+          });
         });
 
         document.getElementById('pwa-dismiss-btn').addEventListener('click', function() {
@@ -1041,18 +1034,12 @@
         setTimeout(function() { if (banner && banner.parentNode) banner.parentNode.removeChild(banner); banner = null; }, 400);
       }
 
+      // Only show when browser fires the native install prompt
       window.addEventListener('beforeinstallprompt', function(e) {
         e.preventDefault();
         deferredPrompt = e;
         showBanner();
       });
-
-      // Fallback: show banner after 4s even without beforeinstallprompt (for browsers that don't fire it)
-      setTimeout(function() {
-        if (!banner && !window.matchMedia('(display-mode: standalone)').matches) {
-          showBanner();
-        }
-      }, 4000);
 
       window.addEventListener('appinstalled', function() { hideBanner(); });
     })();
