@@ -754,5 +754,41 @@
 {{#if success_msg}}<div style="position:fixed;bottom:20px;right:20px;background:#065f46;color:#6ee7b7;border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:12px 18px;font-size:12px;font-weight:700;z-index:200;font-family:Inter,sans-serif">{{success_msg}}</div>{{/if}}
 {{#if error_msg}}<div style="position:fixed;bottom:20px;right:20px;background:#7f1d1d;color:#fca5a5;border:1px solid rgba(239,68,68,0.3);border-radius:12px;padding:12px 18px;font-size:12px;font-weight:700;z-index:200;font-family:Inter,sans-serif">{{error_msg}}</div>{{/if}}
 
+<script>
+// Hide table columns where every data cell is empty (shows — only)
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('table').forEach(function(table) {
+    var rows = table.querySelectorAll('tbody tr');
+    var headers = table.querySelectorAll('thead th');
+    if (!rows.length || !headers.length) return;
+
+    // For each column index, check if ALL body cells are empty (score-empty)
+    for (var colIdx = 0; colIdx < headers.length; colIdx++) {
+      var allEmpty = true;
+      rows.forEach(function(row) {
+        var cell = row.querySelectorAll('td')[colIdx];
+        if (!cell) return;
+        // Not empty if it has a score-val span or non-dash text
+        var scoreVal = cell.querySelector('.score-val');
+        var text = cell.textContent.trim();
+        if (scoreVal || (text && text !== '—' && text !== '-' && text !== '')) {
+          allEmpty = false;
+        }
+      });
+
+      if (allEmpty) {
+        // Hide header
+        if (headers[colIdx]) headers[colIdx].style.display = 'none';
+        // Hide all cells in this column
+        rows.forEach(function(row) {
+          var cell = row.querySelectorAll('td')[colIdx];
+          if (cell) cell.style.display = 'none';
+        });
+      }
+    }
+  });
+});
+</script>
+
 </body>
 </html>
