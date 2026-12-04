@@ -479,51 +479,6 @@
     </div>
   </div>
 
-  <!-- ── Per-judge score sheets ── -->
-  {{#each judgeBreakdown}}
-  <div class="paper judge-sheet">
-    <div class="judge-header">
-      <div style="display:flex;align-items:center;gap:10px">
-        <div class="judge-avatar">{{initial}}</div>
-        <div>
-          <div class="judge-name">{{alias}} — Individual Score Sheet</div>
-          <div class="judge-sub">{{judgeName}} &bull; {{scoredCount}} of {{totalContestants}} contestants scored ({{completionPct}}%)</div>
-        </div>
-      </div>
-      {{#if signed}}
-      <span class="signed-badge">✓ Digitally Signed</span>
-      {{/if}}
-    </div>
-    {{#if contestantScores.length}}
-    <div style="overflow-x:auto">
-      <table class="ranked-table" style="table-layout:auto;min-width:100%">
-        
-        <thead><tr>
-          <th class="center">No.</th>
-          <th class="left-align">Contestant Name</th>
-          {{#each ../criteria}}<th class="right"  title="{{name}}">{{name}}</th>{{/each}}
-          <th class="right">Weighted Total</th>
-        </tr></thead>
-        <tbody>
-          {{#each contestantScores}}
-          <tr>
-            <td class="center" style="font-weight:700;color:var(--text-muted);font-size:11px">{{number}}</td>
-            <td style="font-weight:600;color:#1e293b;text-align:left">{{name}}</td>
-            {{#each scores}}
-            <td class="right">
-              {{#if value}}<span class="score-val">{{value}}</span>{{else}}<span class="score-empty">—</span>{{/if}}
-            </td>
-            {{/each}}
-            <td class="right final-score">{{total}}%</td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-    </div>
-    {{/if}}
-    <div class="report-footer">{{alias}} &bull; {{../event.name}} &bull; {{../generatedAt}}</div>
-  </div>
-  {{/each}}
 
   <!-- ── Signature block ── -->
   {{#if judgeBreakdown.length}}
@@ -642,44 +597,6 @@
     <div class="report-footer">{{name}} · {{../event.name}} · {{../generatedAt}}</div>
   </div>
 
-  <!-- Per-judge score sheets for this category -->
-  {{#each judgeBreakdown}}
-  <div class="paper judge-sheet">
-    <div class="judge-header">
-      <div style="display:flex;align-items:center;gap:10px">
-        <div class="judge-avatar">{{add1 @index}}</div>
-        <div>
-          <div class="judge-name">{{alias}} — {{../name}}</div>
-          <div class="judge-sub">{{judgeName}} · {{scoredCount}}/{{totalContestants}} scored ({{completionPct}}%)</div>
-        </div>
-      </div>
-      {{#if signed}}<span class="signed-badge">✓ Signed</span>{{/if}}
-    </div>
-    {{#if contestantScores.length}}
-    <div style="overflow-x:auto">
-      <table class="ranked-table" style="table-layout:auto;min-width:100%">
-        
-        <thead><tr>
-          <th class="center">No.</th><th class="left-align">Contestant</th>
-          {{#each ../../criteria}}<th class="right" title="{{name}}" >{{name}}</th>{{/each}}
-          <th class="right">Total</th>
-        </tr></thead>
-        <tbody>
-          {{#each contestantScores}}
-          <tr>
-            <td class="center" style="font-weight:700;color:#94a3b8;font-size:11px">{{number}}</td>
-            <td style="font-weight:600;color:#1e293b;text-align:left">{{name}}</td>
-            {{#each scores}}<td class="right">{{#if value}}<span class="score-val">{{value}}</span>{{else}}<span class="score-empty">—</span>{{/if}}</td>{{/each}}
-            <td class="right final-score">{{total}}%</td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-    </div>
-    {{/if}}
-    <div class="report-footer">{{alias}} · {{../name}} · {{../../event.name}} · {{../../generatedAt}}</div>
-  </div>
-  {{/each}}
   {{/each}}
   {{/if}}
   {{#if tabulators.length}}
