@@ -1439,7 +1439,7 @@ window._onTimerEventEnd = function() {
             </div>
           </div>
           <form method="POST" action="/events/{{../event.id}}/judges/{{id}}/remove" class="inline">
-    <input type="hidden" name="_csrf" value="{{csrfToken}}">
+    <input type="hidden" name="_csrf" value="{{../csrfToken}}">
             <button type="submit" class="text-[9px] font-bold px-2 py-0.5 rounded-md transition" style="background:rgba(239,68,68,0.12);color:#fca5a5;border:1px solid rgba(239,68,68,0.2);min-height:unset">Remove</button>
           </form>
         </div>
@@ -1744,6 +1744,14 @@ function closeOrganizerMenuModal() {
   modal.style.display = '';
 }
 function openAddJudgeModal() {
+  // Refresh CSRF token before opening modal
+  fetch('/api/csrf-token').then(function(r){ return r.json(); }).then(function(data){
+    if (data.csrfToken) {
+      document.querySelectorAll('#add-judge-modal input[name="_csrf"]').forEach(function(el){
+        el.value = data.csrfToken;
+      });
+    }
+  }).catch(function(){});
   // Close all dropdowns first
   if (window._portal) {
     window._portal.querySelectorAll('[data-dropdown]').forEach(function(d) { d.style.display = 'none'; });
