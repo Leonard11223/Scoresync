@@ -18,7 +18,7 @@
   @page { margin: 1.5cm; }
 
   /* Show main content full width */
-  main { padding: 0 !important; width: 100% !important; }
+  main { padding: 0 !important; width: 100% !important; max-width: 100% !important; }
   .flex { display: block !important; }
 
   /* Show print-only header */
@@ -28,7 +28,7 @@
 <body class="min-h-screen flex flex-col ss-page-bg">
 <div class="flex flex-1 overflow-hidden">
 {{> sidebar }}
-<main class="flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 space-y-5">
+<main class="flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 space-y-4">
 
   <!-- Print-only header (hidden on screen) -->
   <div class="print-only-header" style="display:none">
