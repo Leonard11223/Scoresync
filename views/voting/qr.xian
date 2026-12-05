@@ -1,4 +1,4 @@
-﻿{{> head }}
+{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg" style="margin:0!important;padding:0!important;padding-top:0!important">
   <header class="h-14 border-b flex items-center justify-between px-4 sm:px-6" style="background:#0d1424;border-bottom-color:rgba(255,255,255,0.06)">
     <a href="/" class="flex items-center gap-2">

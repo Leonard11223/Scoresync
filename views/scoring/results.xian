@@ -1,4 +1,4 @@
-﻿{{> head }}
+{{> head }}
 <style>
 @media print {
   /* Hide nav, sidebar, toolbar, buttons */

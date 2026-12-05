@@ -1,4 +1,4 @@
-﻿{{> head }}
+{{> head }}
 <style>
   /* -- Reset & base -- */
   *, *::before, *::after { box-sizing: border-box; }

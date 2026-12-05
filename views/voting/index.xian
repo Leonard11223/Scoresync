@@ -1,4 +1,4 @@
-﻿{{> head }}
+{{> head }}
 <body class="min-h-screen" style="margin:0!important;padding:0!important;padding-top:0!important">
 <header class="border-b" style="background:rgba(8,13,25,0.86);border-color:rgba(255,255,255,0.08)">
   <div class="max-w-6xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between">
