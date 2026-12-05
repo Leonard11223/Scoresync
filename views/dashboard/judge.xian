@@ -567,7 +567,9 @@
     return true;
   };
 
-  // -- Unobtrusive "Live" indicator (bottom-right, dark theme) --
+  // -- Unobtrusive "Live" indicator
+  const dot = document.querySelector('.live-dot') || { style: {} };
+  const label = document.querySelector('.live-label') || { textContent: '' }; (bottom-right, dark theme) --
 
   // 1s ticker: countdown + idle/active state
   setInterval(() => {

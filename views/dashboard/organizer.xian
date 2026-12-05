@@ -467,8 +467,8 @@
   };
 
   // -- Unobtrusive "Live" indicator (bottom-right, dark theme) --
-
-  // 1s ticker: countdown + idle/active state
+  const dot = document.querySelector('.live-dot') || { style: {} };
+  const label = document.querySelector('.live-label') || { textContent: '' };
   setInterval(() => {
     if (refreshing) return;
     const remain = Math.max(0, Math.ceil((nextRefreshAt - Date.now()) / 1000));
