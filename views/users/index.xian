@@ -66,7 +66,7 @@
       <div><p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Admins</p><p class="text-2xl font-black text-blue-700">{{adminCount}}</p></div>
     </div>
     <div class="card-flat px-5 py-4 flex items-center gap-4">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#4c1d95,#047857)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#064e3b,#047857)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
       <div><p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Judges</p><p class="text-2xl font-black text-purple-700">{{judgeCount}}</p></div>
     </div>
     <div class="card-flat px-5 py-4 flex items-center gap-4">
@@ -160,7 +160,7 @@
             <td>
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-black flex-shrink-0 shadow-sm"
-                  style="background:{{#if (eq role 'admin')}}linear-gradient(135deg,#064e3b,#059669){{else}}{{#if (eq role 'judge')}}linear-gradient(135deg,#4c1d95,#047857){{else}}linear-gradient(135deg,#064e3b,#059669){{/if}}{{/if}}">
+                  style="background:{{#if (eq role 'admin')}}linear-gradient(135deg,#064e3b,#059669){{else}}{{#if (eq role 'judge')}}linear-gradient(135deg,#064e3b,#047857){{else}}linear-gradient(135deg,#064e3b,#059669){{/if}}{{/if}}">
                   {{#if name}}{{name.[0]}}{{else}}U{{/if}}
                 </div>
                 <div>

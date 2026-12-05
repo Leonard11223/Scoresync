@@ -58,7 +58,7 @@
       --text-faint:     #556070;
       --text-bright:    #f8fafc;
       --scrollbar-track:#13161f;
-      --scrollbar-thumb:#2a4a72;
+      --scrollbar-thumb:#064e3b;
       --table-head-bg:  #13161f;
     }
     *, *::before, *::after { font-family: 'Inter', sans-serif; box-sizing: border-box; }
@@ -209,7 +209,7 @@
     .grad-blue   { background: linear-gradient(135deg, #065f46 0%, #10b981 100%); }
     .grad-gold   { background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%); }
     .grad-green  { background: linear-gradient(135deg, #064e3b 0%, #10b981 100%); }
-    .grad-purple { background: linear-gradient(135deg, #4c1d95 0%, #34d399 100%); }
+    .grad-purple { background: linear-gradient(135deg, #064e3b 0%, #34d399 100%); }
     .grad-rose   { background: linear-gradient(135deg, #881337 0%, #f43f5e 100%); }
     .grad-teal   { background: linear-gradient(135deg, #134e4a 0%, #14b8a6 100%); }
     .grad-mesh   {

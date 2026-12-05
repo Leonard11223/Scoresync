@@ -61,7 +61,7 @@
       style="border-left:3px solid transparent;padding:10px 12px;border-radius:10px;margin-bottom:2px;transition:all 0.2s ease;display:flex;align-items:center;gap:10px"
       onmouseover="this.style.borderLeftColor='#059669';this.style.background='rgba(5,150,105,0.08)';this.style.boxShadow='inset 3px 0 12px rgba(5,150,105,0.06)'"
       onmouseout="this.style.borderLeftColor='transparent';this.style.background='';this.style.boxShadow=''">
-      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#312e81,#059669);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#064e3b,#059669);display:flex;align-items:center;justify-content:center;flex-shrink:0">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
       </div>
       <span>Manage Events</span>
@@ -112,7 +112,7 @@
       style="border-left:3px solid transparent;padding:10px 12px;border-radius:10px;margin-bottom:2px;transition:all 0.2s ease;display:flex;align-items:center;gap:10px"
       onmouseover="this.style.borderLeftColor='#059669';this.style.background='rgba(5,150,105,0.08)';this.style.boxShadow='inset 3px 0 12px rgba(5,150,105,0.06)'"
       onmouseout="this.style.borderLeftColor='transparent';this.style.background='';this.style.boxShadow=''">
-      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#312e81,#059669);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#064e3b,#059669);display:flex;align-items:center;justify-content:center;flex-shrink:0">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
       </div>
       <span>All Events</span>
@@ -156,7 +156,7 @@
         style="border-left:3px solid transparent;padding:10px 12px;border-radius:10px;margin-bottom:2px;transition:all 0.2s ease;display:flex;align-items:center;gap:10px"
         onmouseover="this.style.borderLeftColor='#059669';this.style.background='rgba(5,150,105,0.08)';this.style.boxShadow='inset 3px 0 12px rgba(5,150,105,0.06)'"
         onmouseout="this.style.borderLeftColor='transparent';this.style.background='';this.style.boxShadow=''">
-        <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#312e81,#059669);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#064e3b,#059669);display:flex;align-items:center;justify-content:center;flex-shrink:0">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
         </div>
         <span>All Events</span>

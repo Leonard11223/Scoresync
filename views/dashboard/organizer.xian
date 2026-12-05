@@ -65,7 +65,7 @@
       <div class="flex-shrink-0">
         <a href="/events/create"
           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-bold text-sm text-white transition-all active:scale-95"
-          style="background:linear-gradient(135deg,#059669,#047857,#6d28d9);box-shadow:0 4px 24px rgba(5,150,105,0.45),inset 0 1px 0 rgba(255,255,255,0.18);letter-spacing:0.01em">
+          style="background:linear-gradient(135deg,#059669,#047857,#059669);box-shadow:0 4px 24px rgba(5,150,105,0.45),inset 0 1px 0 rgba(255,255,255,0.18);letter-spacing:0.01em">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           New Event
         </a>
@@ -345,7 +345,7 @@
         class="qa-indigo flex flex-col items-center gap-3 p-5 rounded-2xl transition-all duration-200 group"
         style="background:var(--bg-card);border:1px solid rgba(5,150,105,0.1)">
         <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 text-white transition-transform group-hover:scale-105"
-          style="background:linear-gradient(135deg,#064e3b,#3730a3);box-shadow:0 4px 16px rgba(55,48,163,0.3)">
+          style="background:linear-gradient(135deg,#064e3b,#047857);box-shadow:0 4px 16px rgba(55,48,163,0.3)">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg>
         </div>
         <div class="text-center">
@@ -373,7 +373,7 @@
         class="qa-violet flex flex-col items-center gap-3 p-5 rounded-2xl transition-all duration-200 group"
         style="background:var(--bg-card);border:1px solid rgba(139,92,246,0.1)">
         <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 text-white transition-transform group-hover:scale-105"
-          style="background:linear-gradient(135deg,#4c1d95,#6d28d9);box-shadow:0 4px 16px rgba(109,40,217,0.3)">
+          style="background:linear-gradient(135deg,#064e3b,#059669);box-shadow:0 4px 16px rgba(109,40,217,0.3)">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </div>
         <div class="text-center">

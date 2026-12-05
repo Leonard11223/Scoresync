@@ -125,7 +125,7 @@
         {{#each criteria}}
         <div class="px-5 py-3 flex items-center gap-4">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0"
-            style="background:linear-gradient(135deg,#4c1d95,#047857)">{{weight}}<span style="font-size:9px">%</span></div>
+            style="background:linear-gradient(135deg,#064e3b,#047857)">{{weight}}<span style="font-size:9px">%</span></div>
           <div class="flex-1 min-w-0">
             <div class="font-semibold text-sm" style="color:var(--text-primary)">{{name}}</div>
             {{#if description}}<div class="text-xs" style="color:var(--text-muted)">{{description}}</div>{{/if}}

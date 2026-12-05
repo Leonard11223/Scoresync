@@ -125,7 +125,7 @@
                 <label class="theme-pick cursor-pointer">
                   <input type="radio" name="theme" value="purple" class="sr-only">
                   <span class="theme-swatch flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs font-bold transition"
-                    style="background:linear-gradient(135deg,#4c1d95,#047857);color:#fff;border-color:transparent">
+                    style="background:linear-gradient(135deg,#064e3b,#047857);color:#fff;border-color:transparent">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg> Purple
                   </span>
                 </label>

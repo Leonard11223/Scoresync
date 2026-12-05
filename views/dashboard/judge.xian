@@ -43,7 +43,7 @@
 
   <!-- -- Hero Header -- -->
   <div class="relative rounded-2xl overflow-hidden fm-fade-up"
-    style="background:linear-gradient(135deg,#1e1b4b 0%,#2e1065 40%,#064e3b 100%);border:1px solid rgba(139,92,246,0.25)">
+    style="background:linear-gradient(135deg,#1e1b4b 0%,#022c22 40%,#064e3b 100%);border:1px solid rgba(139,92,246,0.25)">
     <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full blur-3xl pointer-events-none" style="background:rgba(139,92,246,0.15)"></div>
     <div class="absolute -left-8 -bottom-8 w-48 h-48 rounded-full blur-3xl pointer-events-none" style="background:rgba(5,150,105,0.12)"></div>
     <div class="relative px-6 sm:px-8 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
