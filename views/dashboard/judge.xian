@@ -522,7 +522,7 @@
 /* -- 15s smart auto-refresh: reloads the dashboard only when the user is idle,
    so admin/organizer changes appear for judges & other roles automatically. -- */
 (() => {
-  const REFRESH_MS = 15000;
+  const REFRESH_MS = 60000;
   let lastActivity = Date.now();          // last user-interaction timestamp
   let nextRefreshAt = Date.now() + REFRESH_MS;
   let refreshing = false;

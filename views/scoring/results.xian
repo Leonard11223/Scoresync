@@ -37,7 +37,7 @@
   </div>
   <script>document.getElementById('print-date') && (document.getElementById('print-date').textContent = new Date().toLocaleString());</script>
 
-  <span id="rt-results-meta" data-event-id="{{event.id}}" style="display:none"></span>
+  <span id="rt-results-meta" data-event-id="{{event.id}}" data-event-status="{{event.status}}" style="display:none"></span>
 
   <!-- -- Sticky Top Bar -- -->
   <div class="results-toolbar sticky top-0 z-20 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 no-print" style="background:var(--bg-navbar);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-subtle);box-shadow:0 4px 32px rgba(0,0,0,0.5)">
@@ -662,8 +662,13 @@
           } catch(e) {}
         }
         document.addEventListener('DOMContentLoaded', function() {
+          var meta = document.getElementById('rt-results-meta');
+          var status = meta ? meta.getAttribute('data-event-status') : '';
           loadJudgeProgress();
-          setInterval(loadJudgeProgress, 10000);
+          // Only poll for ongoing events - saves quota for completed events
+          if (status !== 'completed' && status !== 'cancelled') {
+            setInterval(loadJudgeProgress, 30000); // 30s instead of 10s
+          }
         });
       })();
     </script>
@@ -1277,6 +1282,15 @@ function resultsLockConfirm() {
   var label = document.getElementById('auto-reload-label');
   var icon  = document.getElementById('auto-reload-icon');
   if(!btn) return; // not tabulator role
+
+  // Disable auto-reload for completed/cancelled events - no new scores coming in
+  var meta = document.getElementById('rt-results-meta');
+  var eventStatus = meta ? meta.getAttribute('data-event-status') : '';
+  if(eventStatus === 'completed' || eventStatus === 'cancelled') {
+    if(btn) { btn.style.opacity = '0.4'; btn.disabled = true; btn.title = 'Auto-reload disabled — event is ' + eventStatus; }
+    if(label) label.textContent = 'Auto: Off';
+    return; // stop here, no polling for completed events
+  }
 
   var INTERVALS = [10, 15, 30, 60]; // seconds options
   var intervalIdx = 1; // default 15s
