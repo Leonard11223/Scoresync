@@ -117,6 +117,18 @@
       transform: scale(0.97) !important;
       opacity: 0.9 !important;
     }
+
+    /* ── Smoothness and Responsiveness ── */
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    html { scroll-behavior: smooth; }
+    .sidebar nav, main, [class*="overflow-y-auto"] { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    .card:hover, .card-flat:hover, .kpi-card:hover { transform: translateY(-2px); will-change: transform; }
+    button:active, .btn-sm:active, a.btn-sm:active { transform: scale(0.96) !important; }
+    .sidebar-link { transition: background 100ms ease, color 100ms ease, border-left-color 100ms ease !important; }
+    :focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
+    @media (max-width: 768px) { * { -webkit-tap-highlight-color: rgba(16,185,129,0.1); } }
+    h1,h2,h3 { text-rendering: optimizeLegibility; }
+
     /* Smooth image rendering */
     img { image-rendering: -webkit-optimize-contrast; max-width: 100%; height: auto; }
 
