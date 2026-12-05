@@ -107,7 +107,7 @@
           Export CSV
         </a>
         <a href="/events/{{event.id}}/announce" class="btn-sm btn-sm-gold text-xs no-print">&#127881; Announce</a>
-        <form method="POST" action="/events/{{event.id}}/lock" id="results-lock-form" class="no-print">
+        <form method="POST" action="/events/{{event.id}}/lock" id="results-lock-form" class="no-print" style="display:contents" style="display:contents">
           <input type="hidden" name="_csrf" value="{{csrfToken}}">
           <button type="button" onclick="resultsLockConfirm()"
             class="btn-sm text-xs {{#if event.scoringLocked}}btn-sm-green{{else}}btn-sm-red{{/if}}">
@@ -933,7 +933,13 @@
 @media screen and (max-width: 640px) {
   .results-toolbar { padding-top: 10px; padding-bottom: 10px; }
   .results-toolbar-main { align-items: flex-start; flex-direction: column; gap: 10px; }
-  /* Button alignment fix */
+  /* Toolbar button uniform height */
+.results-toolbar-actions .btn-sm,
+.results-toolbar-actions > a,
+.results-toolbar-actions > button { height: 34px !important; min-height: 34px !important; display: inline-flex !important; align-items: center !important; box-sizing: border-box !important; }
+.results-toolbar-actions > form { display: contents !important; }
+
+/* Button alignment fix */
 .results-toolbar-actions { align-items: center !important; }
 .results-toolbar-actions > form { display: contents !important; }
 .results-toolbar-actions .btn-sm { height: 34px !important; min-height: 34px !important; display: inline-flex !important; align-items: center !important; }
