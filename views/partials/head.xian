@@ -307,11 +307,12 @@
         z-index: 50;
       }
       .sidebar.open { transform: translateX(0); }
-      /* Full viewport main content on mobile - must scroll freely */
-      main { padding: 12px !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; height: auto !important; }
-      /* Ensure body scrolls on mobile */
-      body { overflow-y: auto !important; overflow-x: hidden !important; height: auto !important; }
+      /* Mobile - body and main must scroll freely when sidebar is hidden */
+      body { overflow-y: auto !important; overflow-x: hidden !important; height: auto !important; min-height: 100vh; }
+      main { padding: 12px !important; overflow-y: visible !important; height: auto !important; }
       .flex.flex-1.overflow-hidden { overflow: visible !important; height: auto !important; }
+      /* Only lock scroll when sidebar is open */
+      body.sidebar-open { overflow: hidden !important; position: fixed; width: 100%; }
     }
     @media (min-width: 768px) {
       body:has(.sidebar) {
@@ -859,10 +860,14 @@
         sidebar.classList.remove('open');
         if (overlay) overlay.classList.add('hidden');
         document.body.style.overflow = '';
+        document.body.classList.remove('sidebar-open');
+        document.body.style.position = '';
+        document.body.style.width = '';
       } else {
         sidebar.classList.add('open');
         if (overlay) overlay.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        document.body.classList.add('sidebar-open');
       }
     }
 
