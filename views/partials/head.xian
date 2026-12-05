@@ -1583,6 +1583,34 @@ function toggleTheme() {
   var t = localStorage.getItem('ss-theme') || 'dark';
   document.documentElement.setAttribute('data-theme', t);
 })();
+// Apply light/dark mode via JS for inline style overrides
+function applyThemeOverrides(theme) {
+  var isLight = theme === 'light';
+  document.body.style.background = isLight ? '#f1f5f9' : '';
+  document.body.style.color = isLight ? '#0f172a' : '';
+  var nav = document.querySelector('nav');
+  if (nav) nav.style.background = isLight ? '#ffffff' : '';
+  var sidebar = document.getElementById('main-sidebar');
+  if (sidebar) sidebar.style.background = isLight ? '#f8fafc' : '';
+  document.querySelectorAll('.card,.card-flat,.section-card,.kpi-card').forEach(function(el) {
+    el.style.background = isLight ? '#ffffff' : '';
+    el.style.color = isLight ? '#0f172a' : '';
+  });
+  document.querySelectorAll('[style*="background:var(--bg"],[style*="background: var(--bg"').forEach(function(el) {
+    if (isLight) {
+      el.style.background = '#ffffff';
+      el.style.color = '#0f172a';
+    } else {
+      el.style.background = '';
+      el.style.color = '';
+    }
+  });
+}
+var _origTT = toggleTheme;
+toggleTheme = function() { _origTT(); applyThemeOverrides(document.documentElement.getAttribute('data-theme')); };
+document.addEventListener('DOMContentLoaded', function() {
+  applyThemeOverrides(localStorage.getItem('ss-theme') || 'dark');
+});
 </script>
 
 <style>
