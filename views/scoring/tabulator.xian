@@ -10,7 +10,7 @@
 
   <!-- -- Header -- -->
   <div class="relative rounded-2xl overflow-hidden animate-fadeup"
-    style="background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);border:1px solid rgba(234,179,8,0.2)">
+    style="background:linear-gradient(135deg,#1a1a2e 0%,#065f46 50%,#022c22 100%);border:1px solid rgba(234,179,8,0.2)">
     <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full blur-3xl pointer-events-none" style="background:rgba(234,179,8,0.07)"></div>
     <div class="absolute -left-8 -bottom-8 w-40 h-40 rounded-full blur-3xl pointer-events-none" style="background:rgba(14,165,233,0.06)"></div>
     <div class="relative px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -36,7 +36,7 @@
         </span>
         {{else}}
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold"
-          style="background:rgba(16,185,129,0.12);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3)">
+          style="background:rgba(16,185,129,0.12);color:#34d399;border:1px solid rgba(16,185,129,0.3)">
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
           Editing Enabled
         </span>
@@ -78,7 +78,7 @@
         <!-- AI Anomaly Detection Button -->
         <button type="button" onclick="runAiAnomalyDetection()"
           class="btn-sm flex-shrink-0"
-          style="background:linear-gradient(135deg,#059669,#047857);color:white;border:none"
+          style="background:linear-gradient(135deg,#064e3b,#064e3b);color:white;border:none"
           id="ai-anomaly-btn">
           🤖 AI Anomaly Check
         </button>
@@ -103,17 +103,17 @@
       <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl"
         style="background:var(--bg-card-hover);border:1px solid {{#if done}}rgba(16,185,129,0.3){{else}}var(--border-subtle){{/if}}">
         <span class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black text-white flex-shrink-0"
-          style="background:linear-gradient(135deg,#059669,#047857)">{{num}}</span>
+          style="background:linear-gradient(135deg,#064e3b,#064e3b)">{{num}}</span>
         <div class="flex-1 min-w-0">
           <div class="text-xs font-bold truncate" style="color:var(--text-primary)">{{alias}}</div>
           <div class="text-[10px] truncate" style="color:var(--text-muted)">{{name}}</div>
         </div>
         <div class="text-right flex-shrink-0">
-          <div class="text-xs font-extrabold" style="color:{{#if done}}#6ee7b7{{else}}#fde047{{/if}}">{{completionPct}}%</div>
+          <div class="text-xs font-extrabold" style="color:{{#if done}}#34d399{{else}}#fde047{{/if}}">{{completionPct}}%</div>
           <div class="text-[10px]" style="color:var(--text-faint)">{{scoredCount}}/{{totalCount}}</div>
         </div>
         {{#if done}}
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.5" class="flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" class="flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
         {{else}}
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.5" class="flex-shrink-0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         {{/if}}
@@ -142,7 +142,7 @@
           {{#if photo}}
           <img src="{{photo}}" alt="{{name}}" class="w-full h-full object-cover"/>
           {{else}}
-          <div class="w-full h-full flex items-center justify-center text-sm font-black" style="color:#4b5563">
+          <div class="w-full h-full flex items-center justify-center text-sm font-black" style="color:#10b981">
             #{{number}}
           </div>
           {{/if}}
@@ -164,7 +164,7 @@
 
         <!-- Chevron -->
         <svg class="tab-chevron flex-shrink-0 transition-transform duration-200" id="chevron-{{id}}"
-          width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.5">
+          width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5">
           <polyline points="6 9 12 15 18 9"/>
         </svg>
       </button>
@@ -205,7 +205,7 @@
                 <!-- Judge label -->
                 <div class="flex items-center gap-2 w-28 flex-shrink-0">
                   <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0"
-                    style="background:linear-gradient(135deg,#059669,#047857)">
+                    style="background:linear-gradient(135deg,#064e3b,#064e3b)">
                     {{num}}
                   </span>
                   <span class="text-xs font-bold truncate" style="color:var(--text-secondary)">{{alias}}</span>
@@ -217,7 +217,7 @@
                   <div class="flex items-center gap-2">
                     <!-- Progress bar -->
                     <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.07)">
-                      <div class="h-full rounded-full" style="background:linear-gradient(90deg,#92400e,#d97706,#fbbf24);width:{{barPct}}%"></div>
+                      <div class="h-full rounded-full" style="background:linear-gradient(90deg,#a7f3d0,#d97706,#fbbf24);width:{{barPct}}%"></div>
                     </div>
                     <span class="text-sm font-extrabold flex-shrink-0" style="color:var(--text-bright)">
                       {{value}}
@@ -244,7 +244,7 @@
                     placeholder="0"
                     required
                     class="tab-score-input"
-                    style="width:72px;height:36px;border-radius:8px;border:1px solid rgba(234,179,8,0.3);background:#0a1220;color:#f1f5f9;font-size:13px;font-weight:800;text-align:center;outline:none;padding:0 6px"
+                    style="width:72px;height:36px;border-radius:8px;border:1px solid rgba(234,179,8,0.3);background:#022c22;color:#f1f5f9;font-size:13px;font-weight:800;text-align:center;outline:none;padding:0 6px"
                     onfocus="this.style.borderColor='#fde047'"
                     onblur="this.style.borderColor='rgba(234,179,8,0.3)'"
                   />
@@ -483,8 +483,8 @@ function showAiResultModal(data) {
         + '<span style="font-weight:800;color:#e2e8f0;font-size:12px">' + a.judge + ' ? ' + a.criteria + '</span>'
         + '<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(239,68,68,0.15);color:' + sevColor + '">' + (a.severity || 'medium').toUpperCase() + '</span>'
         + '</div>'
-        + '<div style="font-size:11px;color:#94a3b8">Score: <strong style="color:#f1f5f9">' + a.score + '</strong> vs avg: <strong style="color:#f1f5f9">' + (a.average?.toFixed?.(1) || a.average) + '</strong> (deviation: <strong style="color:' + sevColor + '">' + (a.deviation?.toFixed?.(1) || a.deviation) + '</strong>)</div>'
-        + '<div style="font-size:11px;color:#64748b;margin-top:4px">' + (a.note || '') + '</div>'
+        + '<div style="font-size:11px;color:#a7f3d0">Score: <strong style="color:#f1f5f9">' + a.score + '</strong> vs avg: <strong style="color:#f1f5f9">' + (a.average?.toFixed?.(1) || a.average) + '</strong> (deviation: <strong style="color:' + sevColor + '">' + (a.deviation?.toFixed?.(1) || a.deviation) + '</strong>)</div>'
+        + '<div style="font-size:11px;color:#34d399;margin-top:4px">' + (a.note || '') + '</div>'
         + '</div>';
     });
     anomalyHtml += '</div>';
@@ -493,17 +493,17 @@ function showAiResultModal(data) {
   var modal = document.createElement('div');
   modal.id = 'ai-modal';
   modal.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px';
-  modal.innerHTML = '<div style="max-width:520px;width:100%;background:linear-gradient(145deg,#0d1424,#111827);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,0.6)">'
+  modal.innerHTML = '<div style="max-width:520px;width:100%;background:linear-gradient(145deg,#022c22,#111827);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,0.6)">'
     + '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">'
-    + '<div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#059669,#047857);display:flex;align-items:center;justify-content:center;font-size:18px">🤖</div>'
+    + '<div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#064e3b,#064e3b);display:flex;align-items:center;justify-content:center;font-size:18px">🤖</div>'
     + '<div><div style="font-weight:900;font-size:15px;color:#f1f5f9">AI Score Anomaly Analysis</div>'
-    + '<div style="font-size:11px;color:#64748b">Powered by Gemini AI • {{event.name}}</div></div></div>'
+    + '<div style="font-size:11px;color:#34d399">Powered by Gemini AI • {{event.name}}</div></div></div>'
     + '<div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:14px;margin-bottom:12px;border:1px solid;border-color:' + (data.hasAnomaly ? 'rgba(239,68,68,0.3)' : 'rgba(16,185,129,0.3)') + '">'
     + '<div style="font-size:14px;font-weight:800;color:' + color + ';margin-bottom:6px">' + icon + ' ' + (data.hasAnomaly ? 'Anomalies Detected' : 'No Anomalies Detected') + '</div>'
-    + '<div style="font-size:12px;color:#94a3b8">' + (data.summary || '') + '</div></div>'
+    + '<div style="font-size:12px;color:#a7f3d0">' + (data.summary || '') + '</div></div>'
     + anomalyHtml
-    + (data.recommendation ? '<div style="margin-top:12px;padding:12px;background:rgba(5,150,105,0.08);border:1px solid rgba(5,150,105,0.2);border-radius:10px;font-size:11px;color:#a5b4fc"><strong>💡 Recommendation:</strong> ' + data.recommendation + '</div>' : '')
-    + '<button onclick="document.getElementById(\'ai-modal\').remove()" style="margin-top:16px;width:100%;padding:10px;border-radius:10px;background:rgba(255,255,255,0.07);color:#94a3b8;font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,0.1);cursor:pointer">Close</button>'
+    + (data.recommendation ? '<div style="margin-top:12px;padding:12px;background:rgba(5,150,105,0.08);border:1px solid rgba(5,150,105,0.2);border-radius:10px;font-size:11px;color:#a7f3d0"><strong>💡 Recommendation:</strong> ' + data.recommendation + '</div>' : '')
+    + '<button onclick="document.getElementById(\'ai-modal\').remove()" style="margin-top:16px;width:100%;padding:10px;border-radius:10px;background:rgba(255,255,255,0.07);color:#a7f3d0;font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,0.1);cursor:pointer">Close</button>'
     + '</div>';
   document.body.appendChild(modal);
   modal.addEventListener('click', function(e) { if (e.target === modal) modal.remove(); });

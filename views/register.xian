@@ -201,15 +201,15 @@
     margin-bottom: 6px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.25);
   }
-  .role-card-judge    .role-icon { background: linear-gradient(135deg, #059669, #047857); }
+  .role-card-judge    .role-icon { background: linear-gradient(135deg, #064e3b, #064e3b); }
   .role-card-tabulator .role-icon { background: linear-gradient(135deg, #c2410c, #f59e0b); }
-  .role-card-organizer .role-icon { background: linear-gradient(135deg, #065f46, #10b981); }
+  .role-card-organizer .role-icon { background: linear-gradient(135deg, #022c22, #10b981); }
   .role-title { font-size: 11px; font-weight: 700; color: #f1f5f9; margin-bottom: 3px; }
   .role-desc  { font-size: 10px; color: rgba(100,116,139,0.8); }
   .role-full-access {
     font-size: 9px; font-weight: 800; padding: 3px 8px;
     border-radius: 999px; background: rgba(16,185,129,0.15);
-    color: #34d399; border: 1px solid rgba(16,185,129,0.3); margin-left: auto;
+    color: #10b981; border: 1px solid rgba(16,185,129,0.3); margin-left: auto;
     letter-spacing: 0.05em;
   }
 
@@ -218,7 +218,7 @@
     width: 100%; height: 48px;
     border-radius: 14px; font-size: 14px; font-weight: 700;
     color: #fff; border: none; cursor: pointer;
-    background: linear-gradient(135deg, #047857 0%, #10b981 55%, #10b981 100%);
+    background: linear-gradient(135deg, #064e3b 0%, #10b981 55%, #10b981 100%);
     box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
     transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
     display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -245,7 +245,7 @@
   .auth-footer { margin-top: 14px; text-align: center; }
   .auth-footer p { color: rgba(100,116,139,0.8); font-size: 12px; margin-bottom: 12px; }
   .auth-footer a { color: rgba(167,139,250,0.95) !important; font-weight: 600; text-decoration: none; transition: color 0.2s ease; }
-  .auth-footer a:hover { color: #c4b5fd !important; }
+  .auth-footer a:hover { color: #a7f3d0 !important; }
   .auth-home-link {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     height: 32px; padding: 0 20px;
@@ -358,7 +358,7 @@
   </div>
   {{/if}}
   {{#if success_msg}}
-  <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:12px;padding:12px 16px;margin-bottom:16px;color:#86efac;font-size:13px;display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box">
+  <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:12px;padding:12px 16px;margin-bottom:16px;color:#6ee7b7;font-size:13px;display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg>
     <span>{{success_msg}}</span>
   </div>
@@ -482,7 +482,7 @@ function checkPasswordMatch(){
   if(!p2.value){ msg.style.display='none'; p2.style.borderColor=''; return; }
   if(p1.value===p2.value){
     msg.style.display='block';
-    msg.style.color='#34d399';
+    msg.style.color='#10b981';
     msg.textContent='✓ Passwords match';
     p2.style.borderColor='rgba(52,211,153,0.6)';
   } else {

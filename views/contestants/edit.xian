@@ -25,7 +25,7 @@
         </div>
         <div class="px-5 py-5 space-y-4">
           <div class="relative mx-auto" style="width:200px">
-            <div id="photo-frame" class="relative rounded-2xl overflow-hidden border-4 shadow-xl" style="width:200px;height:260px;background:linear-gradient(160deg,#0f1e3d,#1a2f5a);border-color:rgba(255,255,255,0.12)">
+            <div id="photo-frame" class="relative rounded-2xl overflow-hidden border-4 shadow-xl" style="width:200px;height:260px;background:linear-gradient(160deg,#022c22,#065f46);border-color:rgba(255,255,255,0.12)">
               {{#if contestant.photo}}
               <img id="photo-preview" src="{{contestant.photo}}" alt="{{contestant.name}}" class="w-full h-full object-cover" style="object-position:center top"/>
               <div id="photo-placeholder" class="absolute inset-0 flex flex-col items-center justify-center gap-2" style="display:none">
@@ -34,7 +34,7 @@
               <div id="photo-placeholder" class="absolute inset-0 flex flex-col items-center justify-center gap-2">
               {{/if}}
                 <div class="w-16 h-16 rounded-full flex items-center justify-center shadow-inner" style="background:rgba(5,150,105,0.12)">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 </div>
                 <span class="text-xs text-indigo-300 font-semibold">No photo</span>
               </div>
@@ -46,7 +46,7 @@
             </div>
             <button type="button" onclick="document.getElementById('photo-file').click()"
               class="absolute bottom-3 left-1/2 flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-white shadow-lg border-2 border-white"
-              style="background:linear-gradient(135deg,#047857,#a78bfa);transform:translateX(-50%);transition:opacity 0.15s ease;"
+              style="background:linear-gradient(135deg,#064e3b,#a7f3d0);transform:translateX(-50%);transition:opacity 0.15s ease;"
               data-no-scale
               onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>

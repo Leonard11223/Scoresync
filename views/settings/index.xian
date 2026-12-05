@@ -15,7 +15,7 @@
     <div class="relative flex items-center justify-between gap-4">
       <div class="space-y-1.5">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold"
-          style="background:rgba(5,150,105,0.15);color:#a5b4fc;border:1px solid rgba(5,150,105,0.25)">
+          style="background:rgba(5,150,105,0.15);color:#a7f3d0;border:1px solid rgba(5,150,105,0.25)">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           Account &amp; Preferences
         </div>
@@ -34,7 +34,7 @@
       <div class="rounded-2xl overflow-hidden animate-fadeup-1" style="background:var(--bg-card);border:1px solid var(--border)">
         <div class="px-6 py-4 flex items-center gap-3" style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02)">
           <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.3)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </div>
           <div>
             <h2 class="text-sm font-extrabold" style="color:var(--text-primary)">User Profile Settings</h2>
@@ -52,7 +52,7 @@
               <div class="relative flex-shrink-0">
                 <!-- Avatar circle -->
                 <div id="avatar-frame" data-initial="{{userInitial}}" class="w-20 h-20 rounded-full overflow-hidden flex items-center justify-center shadow-xl"
-                  style="background:linear-gradient(135deg,#064e3b,#059669);border:3px solid rgba(5,150,105,0.4)">
+                  style="background:linear-gradient(135deg,#022c22,#064e3b);border:3px solid rgba(5,150,105,0.4)">
                   {{#if userAvatar}}
                   <img id="avatar-preview" src="{{userAvatar}}" alt="Profile" class="w-full h-full object-cover"/>
                   {{else}}
@@ -83,18 +83,18 @@
             </div>
 
             <div>
-              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-1.5" style="color:#4b5563">Full Display Name</label>
+              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-1.5" style="color:#10b981">Full Display Name</label>
               <input type="text" name="name" value="{{userName}}" required class="form-input-bare w-full"/>
             </div>
             <div>
-              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-1.5" style="color:#4b5563">Email Address</label>
+              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-1.5" style="color:#10b981">Email Address</label>
               <input type="email" value="{{userEmail}}" disabled class="form-input-bare w-full" style="opacity:0.5;cursor:not-allowed"/>
               <p class="text-[11px] mt-1" style="color:var(--text-faint)">Email is managed by system authentication.</p>
             </div>
             <div>
-              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-1.5" style="color:#4b5563">Assigned Role</label>
+              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-1.5" style="color:#10b981">Assigned Role</label>
               <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold capitalize"
-                style="{{#if isAdmin}}background:rgba(16,185,129,0.15);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3){{else}}{{#if isJudge}}background:rgba(139,92,246,0.15);color:#c4b5fd;border:1px solid rgba(139,92,246,0.3){{else}}{{#if isOrganizer}}background:rgba(245,158,11,0.15);color:#fcd34d;border:1px solid rgba(245,158,11,0.3){{else}}background:rgba(16,185,129,0.15);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3){{/if}}{{/if}}{{/if}}">
+                style="{{#if isAdmin}}background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3){{else}}{{#if isJudge}}background:rgba(139,92,246,0.15);color:#a7f3d0;border:1px solid rgba(139,92,246,0.3){{else}}{{#if isOrganizer}}background:rgba(245,158,11,0.15);color:#fcd34d;border:1px solid rgba(245,158,11,0.3){{else}}background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3){{/if}}{{/if}}{{/if}}">
                 <span class="w-2 h-2 rounded-full bg-current"></span>
                 {{userRole}}
               </div>
@@ -169,7 +169,7 @@ function removeProfilePhoto() {
       <div class="rounded-2xl overflow-hidden animate-fadeup-1" style="background:var(--bg-card);border:1px solid var(--border)">
         <div class="px-6 py-4 flex items-center gap-3" style="border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02)">
           <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.3)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           </div>
           <div>
             <h2 class="text-sm font-extrabold" style="color:var(--text-primary)">Scoring System Behavior</h2>
@@ -179,7 +179,7 @@ function removeProfilePhoto() {
         <div class="px-6 py-4 space-y-3 text-xs">
 
           <div class="flex items-start gap-3 p-3 rounded-xl" style="background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle)">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.5" class="flex-shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" class="flex-shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
             <div>
               <span class="font-bold" style="color:var(--text-primary)">Weighted Average Scoring</span>
               <p class="text-[11px] mt-0.5" style="color:var(--text-muted)">Each criterion has a weight (%). Final score = sum of (score / maxScore &mdash; weight) across all criteria. Total weights must equal 100%.</p>
@@ -187,7 +187,7 @@ function removeProfilePhoto() {
           </div>
 
           <div class="flex items-start gap-3 p-3 rounded-xl" style="background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle)">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.5" class="flex-shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" class="flex-shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
             <div>
               <span class="font-bold" style="color:var(--text-primary)">2 Decimal Precision</span>
               <p class="text-[11px] mt-0.5" style="color:var(--text-muted)">All final scores and rankings are displayed to 2 decimal places (e.g. 98.75%).</p>
@@ -195,7 +195,7 @@ function removeProfilePhoto() {
           </div>
 
           <div class="flex items-start gap-3 p-3 rounded-xl" style="background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle)">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.5" class="flex-shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" class="flex-shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
             <div>
               <span class="font-bold" style="color:var(--text-primary)">Multi-Judge Average</span>
               <p class="text-[11px] mt-0.5" style="color:var(--text-muted)">When multiple judges score, the system averages all judge scores per criteria before applying weights. Each judge's identity is anonymous to participants.</p>
@@ -203,7 +203,7 @@ function removeProfilePhoto() {
           </div>
 
           <div class="flex items-start gap-3 p-3 rounded-xl" style="background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle)">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.5" class="flex-shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" class="flex-shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
             <div>
               <span class="font-bold" style="color:var(--text-primary)">Live Leaderboard</span>
               <p class="text-[11px] mt-0.5" style="color:var(--text-muted)">Results update in real-time as judges submit scores. Rankings are recalculated automatically on every results page load.</p>
@@ -211,10 +211,10 @@ function removeProfilePhoto() {
           </div>
 
           <div class="flex items-start gap-3 p-3 rounded-xl" style="background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle)">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.5" class="flex-shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" class="flex-shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
             <div>
               <span class="font-bold" style="color:var(--text-primary)">Scoring Window</span>
-              <p class="text-[11px] mt-0.5" style="color:var(--text-muted)">Judges can only submit scores while the event status is <span class="font-bold" style="color:#6ee7b7">Ongoing</span>. Scoring is locked for Upcoming and Completed events.</p>
+              <p class="text-[11px] mt-0.5" style="color:var(--text-muted)">Judges can only submit scores while the event status is <span class="font-bold" style="color:#34d399">Ongoing</span>. Scoring is locked for Upcoming and Completed events.</p>
             </div>
           </div>
 
@@ -226,7 +226,7 @@ function removeProfilePhoto() {
       <div class="rounded-2xl overflow-hidden animate-fadeup-2" style="background:rgba(255,255,255,0.02);border:1px solid var(--border)">
         <div class="px-6 py-4 flex items-center gap-3" style="border-bottom:1px solid var(--border-subtle)">
           <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:rgba(5,150,105,0.15);border:1px solid rgba(5,150,105,0.25)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <h2 class="text-sm font-extrabold" style="color:var(--text-primary)">Community Feature Requests</h2>
         </div>
@@ -267,7 +267,7 @@ function removeProfilePhoto() {
           </div>
           <div class="flex items-center justify-between py-1.5">
             <span style="color:var(--text-faint)">Sync Status</span>
-            <span class="inline-flex items-center gap-1.5 font-bold" style="color:#34d399">
+            <span class="inline-flex items-center gap-1.5 font-bold" style="color:#10b981">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" style="box-shadow:0 0 5px #10b981"></span>
               Connected
             </span>

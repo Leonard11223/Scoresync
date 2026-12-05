@@ -10,8 +10,8 @@
 
   {{#if event.parentEventId}}
   <div class="rounded-xl px-4 py-3 flex items-center gap-3 animate-fadeup" style="background:rgba(5,150,105,0.08);border:1px solid rgba(5,150,105,0.2)">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-    <span style="font-size:0.82rem;color:#a5b4fc">Part of event series: <a href="/events/{{event.parentEventId}}" style="font-weight:700;color:#818cf8">{{event.parentEventName}}</a></span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span style="font-size:0.82rem;color:#a7f3d0">Part of event series: <a href="/events/{{event.parentEventId}}" style="font-weight:700;color:#6ee7b7">{{event.parentEventName}}</a></span>
   </div>
   {{/if}}
 
@@ -261,9 +261,9 @@
           {{#each contestants}}
           <div class="rounded-xl p-3 text-center" style="background:var(--bg-card-sub);border:1px solid var(--border)">
             {{#if photo}}
-            <div class="w-12 h-12 rounded-full mx-auto mb-2 overflow-hidden ss-lazy-photo" data-eid="{{../id}}" data-cid="{{id}}" style="background:linear-gradient(135deg,#1e293b,#334155)"></div>
+            <div class="w-12 h-12 rounded-full mx-auto mb-2 overflow-hidden ss-lazy-photo" data-eid="{{../id}}" data-cid="{{id}}" style="background:linear-gradient(135deg,#065f46,#10b981)"></div>
             {{else}}
-            <div class="w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-white font-black" style="background:linear-gradient(135deg,#064e3b,#059669)">{{number}}</div>
+            <div class="w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-white font-black" style="background:linear-gradient(135deg,#022c22,#064e3b)">{{number}}</div>
             {{/if}}
             <div class="text-xs font-bold" style="color:var(--text-primary)">{{name}}</div>
             <div class="text-[10px]" style="color:var(--text-faint)">#{{number}}</div>
@@ -295,7 +295,7 @@
           style="border:1px solid var(--border){{#if eliminated}};opacity:0.6;filter:grayscale(60%){{/if}}">
           <!-- Photo or premium placeholder — loaded lazily after page render -->
           {{#if photo}}
-          <div class="absolute inset-0 w-full h-full ss-lazy-photo" data-eid="{{../event.id}}" data-cid="{{id}}" style="background:linear-gradient(135deg,#1e293b,#334155)"></div>
+          <div class="absolute inset-0 w-full h-full ss-lazy-photo" data-eid="{{../event.id}}" data-cid="{{id}}" style="background:linear-gradient(135deg,#065f46,#10b981)"></div>
           {{else}}
           <div class="contestant-initials-placeholder">
             <div class="contestant-number-badge">{{number}}</div>
@@ -419,10 +419,10 @@
     <div class="section-card">
       <div class="section-header">
         <h2>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           Scoring Criteria
-          {{#if categories.length}}<span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(5,150,105,0.15);color:#a5b4fc;border:1px solid rgba(5,150,105,0.25)">{{categories.length}} categories</span>
-          {{else}}{{#if criteria.length}}<span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(139,92,246,0.15);color:#c4b5fd;border:1px solid rgba(139,92,246,0.25)">{{criteria.length}} criteria</span>{{/if}}{{/if}}
+          {{#if categories.length}}<span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(5,150,105,0.15);color:#a7f3d0;border:1px solid rgba(5,150,105,0.25)">{{categories.length}} categories</span>
+          {{else}}{{#if criteria.length}}<span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(139,92,246,0.15);color:#a7f3d0;border:1px solid rgba(139,92,246,0.25)">{{criteria.length}} criteria</span>{{/if}}{{/if}}
         </h2>
         {{#if isAdmin}}<a href="/events/{{event.id}}/categories" class="btn-sm btn-sm-blue text-xs px-3 py-1.5">Multi-Category</a>
         <a href="/events/{{event.id}}/criteria" class="btn-sm btn-sm-purple text-xs px-3 py-1.5">Criteria</a>{{/if}}
@@ -437,7 +437,7 @@
         <button type="button" onclick="showCategory('cat-{{id}}')"
           id="tab-{{id}}"
           class="cat-tab flex-shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold transition whitespace-nowrap"
-          style="background:rgba(5,150,105,0.1);color:#a5b4fc;border:1px solid rgba(5,150,105,0.2)">
+          style="background:rgba(5,150,105,0.1);color:#a7f3d0;border:1px solid rgba(5,150,105,0.2)">
           {{order}}. {{name}}
         </button>
         {{/each}}
@@ -450,7 +450,7 @@
           <div class="flex items-start justify-between gap-3 mb-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-white text-[10px] font-extrabold"
-                style="background:linear-gradient(135deg,#064e3b,#047857)">{{add1 @index}}</div>
+                style="background:linear-gradient(135deg,#022c22,#064e3b)">{{add1 @index}}</div>
               <div class="font-bold text-sm" style="color:var(--text-primary)">{{name}}</div>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0">
@@ -459,13 +459,13 @@
             </div>
           </div>
           <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.06)">
-            <div class="h-full rounded-full" style="width:{{weight}}%;background:linear-gradient(90deg,#047857,#a855f7)"></div>
+            <div class="h-full rounded-full" style="width:{{weight}}%;background:linear-gradient(90deg,#064e3b,#a7f3d0)"></div>
           </div>
         </div>
         {{/each}}
         <div class="flex items-center justify-between px-1 pt-1">
           <span class="text-[11px]" style="color:var(--text-faint)">Total weight</span>
-          <span class="text-xs font-extrabold" style="color:#c4b5fd">100%</span>
+          <span class="text-xs font-extrabold" style="color:#a7f3d0">100%</span>
         </div>
       </div>
       {{/each}}
@@ -474,20 +474,20 @@
           document.querySelectorAll('.cat-panel').forEach(p => p.classList.add('hidden'));
           document.querySelectorAll('.cat-tab').forEach(t => {
             t.style.background = 'rgba(5,150,105,0.1)';
-            t.style.color = '#a5b4fc';
+            t.style.color = '#a7f3d0';
             t.style.borderColor = 'rgba(5,150,105,0.2)';
           });
           var panel = document.getElementById(id);
           if (panel) panel.classList.remove('hidden');
           var tab = document.getElementById('tab-' + id.replace('cat-',''));
-          if (tab) { tab.style.background='rgba(5,150,105,0.3)'; tab.style.color='#c7d2fe'; tab.style.borderColor='rgba(5,150,105,0.6)'; }
+          if (tab) { tab.style.background='rgba(5,150,105,0.3)'; tab.style.color='#a7f3d0'; tab.style.borderColor='rgba(5,150,105,0.6)'; }
         }
         // Show first category by default
         (function(){
           var first = document.querySelector('.cat-panel');
           var firstTab = document.querySelector('.cat-tab');
           if (first) first.classList.remove('hidden');
-          if (firstTab) { firstTab.style.background='rgba(5,150,105,0.3)'; firstTab.style.color='#c7d2fe'; firstTab.style.borderColor='rgba(5,150,105,0.6)'; }
+          if (firstTab) { firstTab.style.background='rgba(5,150,105,0.3)'; firstTab.style.color='#a7f3d0'; firstTab.style.borderColor='rgba(5,150,105,0.6)'; }
         })();
       </script>
 
@@ -501,7 +501,7 @@
           <div class="flex items-start justify-between gap-3 mb-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-white text-[10px] font-extrabold"
-                style="background:linear-gradient(135deg,#064e3b,#047857)">{{add1 @index}}</div>
+                style="background:linear-gradient(135deg,#022c22,#064e3b)">{{add1 @index}}</div>
               <div class="min-w-0">
                 <div class="font-bold text-sm leading-tight" style="color:var(--text-primary)">{{name}}</div>
                 {{#if description}}<div class="text-[11px] mt-0.5 truncate" style="color:var(--text-muted)">{{description}}</div>{{/if}}
@@ -513,23 +513,23 @@
             </div>
           </div>
           <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.06)">
-            <div class="h-full rounded-full" style="width:{{weight}}%;background:linear-gradient(90deg,#047857,#a855f7);transition:width 80ms ease"></div>
+            <div class="h-full rounded-full" style="width:{{weight}}%;background:linear-gradient(90deg,#064e3b,#a7f3d0);transition:width 80ms ease"></div>
           </div>
         </div>
         {{/each}}
         <div class="flex items-center justify-between px-1 pt-1">
           <span class="text-[11px]" style="color:var(--text-faint)">Total weight</span>
-          <span class="text-xs font-extrabold" style="color:#c4b5fd">100%</span>
+          <span class="text-xs font-extrabold" style="color:#a7f3d0">100%</span>
         </div>
       </div>
       {{else}}
       <div class="py-10 text-center">
         <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.15)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </div>
         <p class="text-sm font-semibold mb-1" style="color:var(--text-primary)">No criteria defined</p>
-        {{#if isAdmin}}<a href="/events/{{event.id}}/criteria" class="text-xs font-bold" style="color:#a78bfa">Set up scoring criteria &rarr;</a>{{/if}}
-        {{#if isOrganizer}}<a href="/events/{{event.id}}/criteria" class="text-xs font-bold" style="color:#a78bfa">Set up scoring criteria &rarr;</a>{{/if}}
+        {{#if isAdmin}}<a href="/events/{{event.id}}/criteria" class="text-xs font-bold" style="color:#a7f3d0">Set up scoring criteria &rarr;</a>{{/if}}
+        {{#if isOrganizer}}<a href="/events/{{event.id}}/criteria" class="text-xs font-bold" style="color:#a7f3d0">Set up scoring criteria &rarr;</a>{{/if}}
       </div>
       {{/if}}
       {{/if}}
@@ -543,9 +543,9 @@
   <div class="section-card animate-fadeup-2">
     <div class="section-header">
       <h2>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="19" x2="11" y2="19"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="19" x2="11" y2="19"/></svg>
         Score Submission Audit Trail
-        <span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(16,185,129,0.12);color:#34d399;border:1px solid rgba(16,185,129,0.2)">{{auditLog.length}} entries</span>
+        <span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(16,185,129,0.12);color:#10b981;border:1px solid rgba(16,185,129,0.2)">{{auditLog.length}} entries</span>
       </h2>
     </div>
     <div class="overflow-x-auto">
@@ -563,7 +563,7 @@
           <tr>
             <td>
               <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style="background:linear-gradient(135deg,#064e3b,#047857)">
+                <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style="background:linear-gradient(135deg,#022c22,#064e3b)">
                   {{#if judgeName}}{{judgeName.[0]}}{{else}}J{{/if}}
                 </div>
                 <span class="text-sm font-semibold" style="color:var(--text-primary)">{{judgeName}}</span>
@@ -600,7 +600,7 @@
     <!-- Timer toggle button -->
     <button type="button" id="timer-toggle-btn" onclick="toggleStageTimer()"
       class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition mb-3"
-      style="background:rgba(5,150,105,0.1);color:#a5b4fc;border:1px solid rgba(5,150,105,0.25)">
+      style="background:rgba(5,150,105,0.1);color:#a7f3d0;border:1px solid rgba(5,150,105,0.25)">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       <span id="timer-toggle-label">Show Stage Timer</span>
       <svg id="timer-toggle-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transition:transform 0.2s"><polyline points="6 9 12 15 18 9"/></svg>
@@ -654,7 +654,7 @@
   <div class="section-card animate-fadeup-2" style="border-color:rgba(16,185,129,0.3)">
     <div class="section-header" style="background:rgba(16,185,129,0.08)">
       <h2>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#064e3b" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
         Payment QR Code
         {{#if event.paymentMethod}}<span class="ml-2 badge badge-green text-[10px]">{{event.paymentMethod}}</span>{{/if}}
       </h2>
@@ -672,18 +672,18 @@
       <div class="flex-1 space-y-3 text-center sm:text-left">
         <div>
           <p class="text-xs font-semibold uppercase tracking-wide" style="color:var(--text-muted)">How to Pay</p>
-          <p class="text-sm mt-1 leading-relaxed" style="color:var(--text-secondary)">Scan the QR code using your <span class="font-bold" style="color:#34d399">{{#if event.paymentMethod}}{{event.paymentMethod}}{{else}}payment app{{/if}}</span> to send your payment directly.</p>
+          <p class="text-sm mt-1 leading-relaxed" style="color:var(--text-secondary)">Scan the QR code using your <span class="font-bold" style="color:#10b981">{{#if event.paymentMethod}}{{event.paymentMethod}}{{else}}payment app{{/if}}</span> to send your payment directly.</p>
         </div>
         {{#if event.paymentAccountName}}
         <div class="flex items-center gap-2 text-sm">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#064e3b" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span style="color:var(--text-muted)">Account Name:</span>
           <span class="font-bold" style="color:var(--text-primary)">{{event.paymentAccountName}}</span>
         </div>
         {{/if}}
         {{#if event.paymentAccountNumber}}
         <div class="flex items-center gap-2 text-sm">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#064e3b" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
           <span style="color:var(--text-muted)">Account No.:</span>
           <span class="font-bold font-mono tracking-wide" style="color:var(--text-primary)">{{event.paymentAccountNumber}}</span>
         </div>
@@ -707,7 +707,7 @@
   <div class="section-card animate-fadeup-2">
     <div class="section-header">
       <h2>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="5" y="5" width="3" height="3" fill="#047857"/><rect x="16" y="5" width="3" height="3" fill="#047857"/><rect x="16" y="16" width="3" height="3" fill="#047857"/><rect x="5" y="16" width="3" height="3" fill="#047857"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#064e3b" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="5" y="5" width="3" height="3" fill="#064e3b"/><rect x="16" y="5" width="3" height="3" fill="#064e3b"/><rect x="16" y="16" width="3" height="3" fill="#064e3b"/><rect x="5" y="16" width="3" height="3" fill="#064e3b"/></svg>
         Event QR Code
       </h2>
       <button onclick="downloadQR()" class="btn-sm btn-sm-purple text-xs px-3 py-1.5">
@@ -753,7 +753,7 @@
 
       <!-- Total Income -->
       <div class="rounded-2xl px-5 py-5 relative overflow-hidden"
-        style="background:linear-gradient(135deg,#064e3b,#059669);border:1px solid rgba(16,185,129,0.3);box-shadow:0 6px 24px rgba(5,150,105,0.25)">
+        style="background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid rgba(16,185,129,0.3);box-shadow:0 6px 24px rgba(5,150,105,0.25)">
         <div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full" style="background:rgba(255,255,255,0.06)"></div>
         <div class="relative">
           <div class="text-[10px] font-extrabold uppercase tracking-widest mb-1" style="color:rgba(110,231,183,0.7)">Total Income</div>
@@ -764,7 +764,7 @@
 
       <!-- Total Expenses -->
       <div class="rounded-2xl px-5 py-5 relative overflow-hidden"
-        style="background:linear-gradient(135deg,#7f1d1d,#dc2626);border:1px solid rgba(239,68,68,0.3);box-shadow:0 6px 24px rgba(220,38,38,0.2)">
+        style="background:linear-gradient(135deg,#6ee7b7,#dc2626);border:1px solid rgba(239,68,68,0.3);box-shadow:0 6px 24px rgba(220,38,38,0.2)">
         <div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full" style="background:rgba(255,255,255,0.06)"></div>
         <div class="relative">
           <div class="text-[10px] font-extrabold uppercase tracking-widest mb-1" style="color:rgba(252,165,165,0.7)">Total Expenses</div>
@@ -775,13 +775,13 @@
 
       <!-- Net Balance -->
       <div class="rounded-2xl px-5 py-5 relative overflow-hidden"
-        style="{{#if finance.isProfit}}background:linear-gradient(135deg,#064e3b,#059669);border:1px solid rgba(5,150,105,0.35);box-shadow:0 6px 24px rgba(5,150,105,0.25){{else}}background:linear-gradient(135deg,#064e3b,#047857);border:1px solid rgba(139,92,246,0.35);box-shadow:0 6px 24px rgba(124,58,237,0.25){{/if}}">
+        style="{{#if finance.isProfit}}background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid rgba(5,150,105,0.35);box-shadow:0 6px 24px rgba(5,150,105,0.25){{else}}background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid rgba(139,92,246,0.35);box-shadow:0 6px 24px rgba(124,58,237,0.25){{/if}}">
         <div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full" style="background:rgba(255,255,255,0.06)"></div>
         <div class="relative">
           <div class="text-[10px] font-extrabold uppercase tracking-widest mb-1" style="color:rgba(165,180,252,0.7)">Net Balance</div>
           <div class="text-2xl font-black text-white flex items-center gap-2">
             {{#if finance.isProfit}}
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
             {{else}}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2.5"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
             {{/if}}
@@ -798,7 +798,7 @@
     <div class="rounded-2xl overflow-hidden mb-4" style="background:var(--bg-card);border:1px solid var(--border)">
       <div class="px-5 py-3.5" style="border-bottom:1px solid rgba(255,255,255,0.06)">
         <h2 class="text-sm font-extrabold flex items-center gap-2" style="color:var(--text-primary)">
-          <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:rgba(16,185,129,0.15)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg></span>
+          <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:rgba(16,185,129,0.15)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg></span>
           Income Breakdown by Category
         </h2>
       </div>
@@ -818,7 +818,7 @@
       var el = document.getElementById("income-donut-svg");
       var lg = document.getElementById("income-donut-legend");
       if(!el||!lg||!incomeEntries.length){ if(el) el.closest(".rounded-2xl").style.display="none"; return; }
-      var COLORS=["#34d399","#34d399","#f59e0b","#a78bfa","#f87171","#34d399"];
+      var COLORS=["#10b981","#10b981","#f59e0b","#a7f3d0","#f87171","#10b981"];
       var byCategory={};
       incomeEntries.forEach(function(e){ var c=e.category||"other"; byCategory[c]=(byCategory[c]||0)+Number(e.amount||0); });
       var cats=Object.keys(byCategory).filter(function(k){ return byCategory[k]>0; });
@@ -856,7 +856,7 @@
         <h2 class="text-sm font-extrabold flex items-center gap-2" style="color:var(--text-primary)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           Income &amp; Expense Log
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold" style="background:rgba(16,185,129,0.15);color:#6ee7b7;border:1px solid rgba(16,185,129,0.25)">{{finance.entries.length}} entries</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.25)">{{finance.entries.length}} entries</span>
         </h2>
         {{#if canManageFinance}}
         <button onclick="toggleFinanceForm()" class="btn-sm btn-sm-green text-xs">
@@ -875,12 +875,12 @@
 
             <!-- Type toggle -->
             <div>
-              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-2" style="color:#4b5563">Type</label>
+              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-2" style="color:#10b981">Type</label>
               <input type="hidden" name="type" id="fin-type-val" value="income"/>
               <div class="grid grid-cols-2 gap-1.5">
                 <button type="button" id="fin-income-btn" onclick="setFinType('income')"
                   class="py-2 rounded-xl text-xs font-extrabold transition"
-                  style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:2px solid rgba(16,185,129,0.4)">
+                  style="background:rgba(16,185,129,0.2);color:#34d399;border:2px solid rgba(16,185,129,0.4)">
                   ? Income
                 </button>
                 <button type="button" id="fin-expense-btn" onclick="setFinType('expense')"
@@ -893,9 +893,9 @@
 
             <!-- Category -->
             <div>
-              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-2" style="color:#4b5563">Category</label>
+              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-2" style="color:#10b981">Category</label>
               <select name="category" id="fin-category" class="form-input-bare w-full text-xs">
-                <optgroup label="Income" style="background:#1e293b">
+                <optgroup label="Income" style="background:#065f46">
                   <option value="registration">Registration Fee</option>
                   <option value="ticket">Ticket Sales</option>
                   <option value="sponsorship">Sponsorship</option>
@@ -903,7 +903,7 @@
                   <option value="merchandise">Merchandise</option>
                   <option value="grant">LGU Grant / Budget</option>
                 </optgroup>
-                <optgroup label="Expense" style="background:#1e293b">
+                <optgroup label="Expense" style="background:#065f46">
                   <option value="venue">Venue / Hall Rental</option>
                   <option value="sound">Sound System / AV</option>
                   <option value="prizes-exp">Prizes / Trophies</option>
@@ -919,13 +919,13 @@
 
             <!-- Amount -->
             <div>
-              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-2" style="color:#4b5563">Amount (&#8369;) <span style="color:#ef4444">*</span></label>
+              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-2" style="color:#10b981">Amount (&#8369;) <span style="color:#ef4444">*</span></label>
               <input type="number" name="amount" placeholder="0.00" min="0.01" step="0.01" required class="form-input-bare w-full"/>
             </div>
 
             <!-- Description -->
             <div>
-              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-2" style="color:#4b5563">Description</label>
+              <label class="block text-[10px] font-extrabold uppercase tracking-widest mb-2" style="color:#10b981">Description</label>
               <input type="text" name="description" placeholder="e.g. 10 teams &mdash; &#8369;500" class="form-input-bare w-full"/>
             </div>
 
@@ -959,7 +959,7 @@
             <tr>
               <td>
                 {{#if (eq type 'income')}}
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold" style="background:rgba(16,185,129,0.15);color:#6ee7b7;border:1px solid rgba(16,185,129,0.25)">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.25)">
                   <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                   Income
                 </span>
@@ -971,8 +971,8 @@
                 {{/if}}
               </td>
               <td><span class="badge badge-gray capitalize text-[11px]">{{category}}</span></td>
-              <td class="text-sm" style="color:var(--text-secondary)">{{#if description}}{{description}}{{else}}<span style="color:#1f2937">&mdash;</span>{{/if}}</td>
-              <td class="text-right font-extrabold text-sm" style="color:{{#if (eq type 'income')}}#6ee7b7{{else}}#fca5a5{{/if}}">
+              <td class="text-sm" style="color:var(--text-secondary)">{{#if description}}{{description}}{{else}}<span style="color:#065f46">&mdash;</span>{{/if}}</td>
+              <td class="text-right font-extrabold text-sm" style="color:{{#if (eq type 'income')}}#34d399{{else}}#fca5a5{{/if}}">
                 {{#if (eq type 'income')}}+{{else}}-{{/if}}&#8369;{{amount}}
               </td>
               {{#if ../isAdmin}}
@@ -991,18 +991,18 @@
           <!-- Running totals footer -->
           <tfoot>
             <tr style="border-top:2px solid rgba(16,185,129,0.2)">
-              <td colspan="3" class="px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-right" style="color:#4b5563">Total Income</td>
-              <td class="px-5 py-3 text-right font-black text-sm" style="color:#6ee7b7">+&#8369;{{finance.totalIncome}}</td>
+              <td colspan="3" class="px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-right" style="color:#10b981">Total Income</td>
+              <td class="px-5 py-3 text-right font-black text-sm" style="color:#34d399">+&#8369;{{finance.totalIncome}}</td>
               {{#if isAdmin}}<td></td>{{/if}}
             </tr>
             <tr style="border-top:1px solid rgba(239,68,68,0.15)">
-              <td colspan="3" class="px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-right" style="color:#4b5563">Total Expenses</td>
+              <td colspan="3" class="px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-right" style="color:#10b981">Total Expenses</td>
               <td class="px-5 py-3 text-right font-black text-sm" style="color:#fca5a5">-&#8369;{{finance.totalExpense}}</td>
               {{#if isAdmin}}<td></td>{{/if}}
             </tr>
             <tr style="border-top:2px solid rgba(5,150,105,0.25)">
-              <td colspan="3" class="px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-right" style="color:#4b5563">Net Balance</td>
-              <td class="px-5 py-3 text-right font-black text-base" style="color:{{#if finance.isProfit}}#a5b4fc{{else}}#f9a8d4{{/if}}">
+              <td colspan="3" class="px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-right" style="color:#10b981">Net Balance</td>
+              <td class="px-5 py-3 text-right font-black text-base" style="color:{{#if finance.isProfit}}#a7f3d0{{else}}#f9a8d4{{/if}}">
                 {{#if finance.isProfit}}+{{else}}-{{/if}}&#8369;{{finance.netBalance}}
               </td>
               {{#if isAdmin}}<td></td>{{/if}}
@@ -1015,7 +1015,7 @@
       <!-- Empty state -->
       <div class="py-14 text-center">
         <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(16,185,129,0.10);border:1px solid rgba(16,185,129,0.15)">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         </div>
         <p class="font-bold text-sm mb-1" style="color:var(--text-primary)">No finance entries yet</p>
         <p class="text-xs mb-5" style="color:var(--text-faint)">Track registration fees, sponsorships, expenses, and more.</p>
@@ -1127,10 +1127,10 @@
   color: #f1f5f9;
   box-shadow: inset 3px 0 0 rgba(16,185,129,0.5);
 }
-.dropdown-item.item-finance { color: #6ee7b7; }
+.dropdown-item.item-finance { color: #34d399; }
 .dropdown-item.item-finance:hover { background: rgba(16,185,129,0.10); box-shadow: inset 3px 0 0 #10b981; }
-.dropdown-item.item-voting { color: #c4b5fd; }
-.dropdown-item.item-voting:hover { background: rgba(139,92,246,0.10); box-shadow: inset 3px 0 0 #34d399; }
+.dropdown-item.item-voting { color: #a7f3d0; }
+.dropdown-item.item-voting:hover { background: rgba(139,92,246,0.10); box-shadow: inset 3px 0 0 #10b981; }
 .dropdown-item.item-danger { color: #fca5a5; }
 .dropdown-item.item-danger:hover { background: rgba(239,68,68,0.12); box-shadow: inset 3px 0 0 #ef4444; }
 
@@ -1140,7 +1140,7 @@
   padding: 4px 12px; border-radius: 999px;
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap;
   background: linear-gradient(135deg, rgba(5,150,105,0.35), rgba(16,185,129,0.25));
-  color: #6ee7b7;
+  color: #34d399;
   border: 1px solid rgba(16,185,129,0.4);
   box-shadow: 0 0 10px rgba(16,185,129,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
 }
@@ -1149,7 +1149,7 @@
   padding: 4px 12px; border-radius: 999px;
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap;
   background: linear-gradient(135deg, rgba(29,78,216,0.35), rgba(16,185,129,0.25));
-  color: #6ee7b7;
+  color: #34d399;
   border: 1px solid rgba(16,185,129,0.4);
   box-shadow: 0 0 10px rgba(16,185,129,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
 }
@@ -1176,7 +1176,7 @@
   padding: 4px 12px; border-radius: 999px;
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap;
   background: rgba(255,255,255,0.07);
-  color: #94a3b8;
+  color: #a7f3d0;
   border: 1px solid rgba(255,255,255,0.14);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
 }
@@ -1185,7 +1185,7 @@
 .contestant-card {
   aspect-ratio: 3/4;
   border: 1px solid var(--border);
-  background: #0d1322;
+  background: #022c22;
   border-radius: 18px;
   overflow: hidden;
   position: relative;
@@ -1202,7 +1202,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(160deg, #0b1530 0%, #0f1e45 40%, #172565 100%);
+  background: linear-gradient(160deg, #022c22 0%, #022c22 40%, #065f46 100%);
 }
 .contestant-initials-placeholder::before {
   content: '';
@@ -1215,7 +1215,7 @@
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.35rem; font-weight: 900; color: #fff;
-  background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #10b981 100%);
+  background: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #10b981 100%);
   box-shadow: 0 4px 20px rgba(5,150,105,0.55), inset 0 1px 0 rgba(255,255,255,0.25);
   border: 2px solid rgba(255,255,255,0.2);
   position: relative;
@@ -1227,7 +1227,7 @@
   font-size: 11px; font-weight: 800;
   padding: 4px 10px; border-radius: 999px;
   background: linear-gradient(135deg, rgba(109,40,217,0.25), rgba(139,92,246,0.2));
-  color: #c4b5fd;
+  color: #a7f3d0;
   border: 1px solid rgba(139,92,246,0.3);
   box-shadow: 0 0 8px rgba(139,92,246,0.15);
 }
@@ -1329,7 +1329,7 @@ function setFinType(type) {
   const incBtn = document.getElementById('fin-income-btn');
   const expBtn = document.getElementById('fin-expense-btn');
   if (type === 'income') {
-    incBtn.style.cssText = 'background:rgba(16,185,129,0.2);color:#6ee7b7;border:2px solid rgba(16,185,129,0.4);padding:8px;border-radius:12px;font-size:0.75rem;font-weight:800;transition:background 80ms ease,color 80ms ease,border-color 80ms ease';
+    incBtn.style.cssText = 'background:rgba(16,185,129,0.2);color:#34d399;border:2px solid rgba(16,185,129,0.4);padding:8px;border-radius:12px;font-size:0.75rem;font-weight:800;transition:background 80ms ease,color 80ms ease,border-color 80ms ease';
     expBtn.style.cssText = 'background:rgba(255,255,255,0.05);color:var(--text-muted);border:2px solid rgba(255,255,255,0.08);padding:8px;border-radius:12px;font-size:0.75rem;font-weight:800;transition:background 80ms ease,color 80ms ease,border-color 80ms ease';
   } else {
     expBtn.style.cssText = 'background:rgba(239,68,68,0.2);color:#fca5a5;border:2px solid rgba(239,68,68,0.4);padding:8px;border-radius:12px;font-size:0.75rem;font-weight:800;transition:background 80ms ease,color 80ms ease,border-color 80ms ease';
@@ -1358,7 +1358,7 @@ if (window.location.hash === '#finance') {
       {
         width:            160,
         margin:           2,
-        color: { dark: "#1e1b4b", light: "#ffffff" },
+        color: { dark: "#022c22", light: "#ffffff" },
         errorCorrectionLevel: "M",
       },
       function(err) {
@@ -1418,7 +1418,7 @@ window._onTimerEventEnd = function() {
       style="border-bottom:1px solid var(--border);background:rgba(5,150,105,0.08)">
       <div class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
-          style="background:linear-gradient(135deg,#064e3b,#047857)">
+          style="background:linear-gradient(135deg,#022c22,#064e3b)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
         <div>
@@ -1439,7 +1439,7 @@ window._onTimerEventEnd = function() {
         {{#each assignedJudges}}
         <div class="flex items-center justify-between px-3 py-2 rounded-xl" style="background:rgba(5,150,105,0.08);border:1px solid rgba(5,150,105,0.18)">
           <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-black flex-shrink-0" style="background:linear-gradient(135deg,#064e3b,#047857)">{{name.[0]}}</div>
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-black flex-shrink-0" style="background:linear-gradient(135deg,#022c22,#064e3b)">{{name.[0]}}</div>
             <div>
               <div class="text-xs font-bold" style="color:var(--text-primary)">{{name}}</div>
               <div class="text-[10px]" style="color:var(--text-muted)">{{email}}</div>

@@ -35,7 +35,7 @@
                 class="relative w-full rounded-xl border-2 border-dashed cursor-pointer overflow-hidden transition"
                 style="border-color:rgba(255,255,255,0.15);min-height:140px;background:rgba(255,255,255,0.03)">
                 <div id="create-cover-placeholder" class="flex flex-col items-center justify-center py-8 gap-2">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                   <p class="text-xs font-semibold" style="color:var(--text-muted)">Click to upload cover photo</p>
                   <p class="text-[11px]" style="color:var(--text-faint)">JPG, PNG, WebP - max 3MB</p>
                 </div>
@@ -51,40 +51,40 @@
                   <button type="button" id="event-type-btn" onclick="toggleTypeDropdown()"
                     class="form-input-bare bg-white w-full text-left flex items-center justify-between gap-2 cursor-pointer select-none">
                     <span id="event-type-label" class="flex items-center gap-2">👑 Pageant (Beauty / Royalty)</span>
-                    <svg id="event-type-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.5" class="shrink-0 transition-transform duration-200"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg id="event-type-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" class="shrink-0 transition-transform duration-200"><polyline points="6 9 12 15 18 9"/></svg>
                   </button>
                   <input type="hidden" name="type" id="event-type-select" value="pageant">
                 </div>
                 <!-- Dropdown portal — appended to body by JS so it escapes overflow:hidden parents -->
                 <div id="event-type-dropdown"
                   class="hidden fixed rounded-xl shadow-2xl overflow-hidden"
-                  style="z-index:9999;max-height:320px;overflow-y:auto;min-width:260px;background:#0f172a;border:1px solid #1e293b;">
-                  <div class="px-3 pt-3 pb-1 text-[10px] font-extrabold uppercase tracking-widest flex items-center gap-1.5" style="color:#475569;">
-                    <span>🏆</span> Scoring Events <span class="font-normal normal-case tracking-normal ml-1" style="color:#334155;">(with judges &amp; criteria)</span>
+                  style="z-index:9999;max-height:320px;overflow-y:auto;min-width:260px;background:#022c22;border:1px solid #065f46;">
+                  <div class="px-3 pt-3 pb-1 text-[10px] font-extrabold uppercase tracking-widest flex items-center gap-1.5" style="color:#10b981;">
+                    <span>🏆</span> Scoring Events <span class="font-normal normal-case tracking-normal ml-1" style="color:#10b981;">(with judges &amp; criteria)</span>
                   </div>
                   <div class="pb-1">
-                    <button type="button" onclick="selectEventType('pageant','👑 Pageant (Beauty / Royalty)')"       class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">👑 <span>Pageant (Beauty / Royalty)</span></button>
-                    <button type="button" onclick="selectEventType('cultural','💃 Street Dancing &amp; Cultural')"   class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">💃 <span>Street Dancing &amp; Cultural</span></button>
-                    <button type="button" onclick="selectEventType('float','🎪 Float Parade Competition')"           class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🎪 <span>Float Parade Competition</span></button>
-                    <button type="button" onclick="selectEventType('marching','🥁 Drum &amp; Lyre / Marching Band')" class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🥁 <span>Drum &amp; Lyre / Marching Band</span></button>
-                    <button type="button" onclick="selectEventType('choral','🎵 Choral &amp; Vocal Contest')"        class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🎵 <span>Choral &amp; Vocal Contest</span></button>
-                    <button type="button" onclick="selectEventType('dance','🕺 Dance Crew / Modern Dance')"          class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🕺 <span>Dance Crew / Modern Dance</span></button>
-                    <button type="button" onclick="selectEventType('sports','🏅 Sports &amp; Palaro')"               class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🏅 <span>Sports &amp; Palaro</span></button>
-                    <button type="button" onclick="selectEventType('academic','📚 Academic &amp; Quiz Bee')"         class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">📚 <span>Academic &amp; Quiz Bee</span></button>
-                    <button type="button" onclick="selectEventType('culinary','🍳 Culinary &amp; Cooking Contest')"  class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🍳 <span>Culinary &amp; Cooking Contest</span></button>
-                    <button type="button" onclick="selectEventType('talent','🎭 Talent Show')"                       class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🎭 <span>Talent Show</span></button>
-                    <button type="button" onclick="selectEventType('other','🏆 Other LGU Competition')"              class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🏆 <span>Other LGU Competition</span></button>
+                    <button type="button" onclick="selectEventType('pageant','👑 Pageant (Beauty / Royalty)')"       class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">👑 <span>Pageant (Beauty / Royalty)</span></button>
+                    <button type="button" onclick="selectEventType('cultural','💃 Street Dancing &amp; Cultural')"   class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">💃 <span>Street Dancing &amp; Cultural</span></button>
+                    <button type="button" onclick="selectEventType('float','🎪 Float Parade Competition')"           class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🎪 <span>Float Parade Competition</span></button>
+                    <button type="button" onclick="selectEventType('marching','🥁 Drum &amp; Lyre / Marching Band')" class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🥁 <span>Drum &amp; Lyre / Marching Band</span></button>
+                    <button type="button" onclick="selectEventType('choral','🎵 Choral &amp; Vocal Contest')"        class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🎵 <span>Choral &amp; Vocal Contest</span></button>
+                    <button type="button" onclick="selectEventType('dance','🕺 Dance Crew / Modern Dance')"          class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🕺 <span>Dance Crew / Modern Dance</span></button>
+                    <button type="button" onclick="selectEventType('sports','🏅 Sports &amp; Palaro')"               class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🏅 <span>Sports &amp; Palaro</span></button>
+                    <button type="button" onclick="selectEventType('academic','📚 Academic &amp; Quiz Bee')"         class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">📚 <span>Academic &amp; Quiz Bee</span></button>
+                    <button type="button" onclick="selectEventType('culinary','🍳 Culinary &amp; Cooking Contest')"  class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🍳 <span>Culinary &amp; Cooking Contest</span></button>
+                    <button type="button" onclick="selectEventType('talent','🎭 Talent Show')"                       class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🎭 <span>Talent Show</span></button>
+                    <button type="button" onclick="selectEventType('other','🏆 Other LGU Competition')"              class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🏆 <span>Other LGU Competition</span></button>
                   </div>
-                  <div class="px-3 pt-2 pb-1 text-[10px] font-extrabold uppercase tracking-widest flex items-center gap-1.5" style="color:#475569;border-top:1px solid #1e293b;">
-                    <span>🎫</span> Non-Scoring Events <span class="font-normal normal-case tracking-normal ml-1" style="color:#334155;">(ticketing only)</span>
+                  <div class="px-3 pt-2 pb-1 text-[10px] font-extrabold uppercase tracking-widest flex items-center gap-1.5" style="color:#10b981;border-top:1px solid #065f46;">
+                    <span>🎫</span> Non-Scoring Events <span class="font-normal normal-case tracking-normal ml-1" style="color:#10b981;">(ticketing only)</span>
                   </div>
                   <div class="pb-2">
-                    <button type="button" onclick="selectEventType('concert','🎤 Concert / Live Performance')"       class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🎤 <span>Concert / Live Performance</span></button>
-                    <button type="button" onclick="selectEventType('exhibit','🖼️ Exhibit / Display')"                class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🖼️ <span>Exhibit / Display</span></button>
-                    <button type="button" onclick="selectEventType('booth','🏪 Agro-Industrial &amp; Booth Display')" class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🏪 <span>Agro-Industrial &amp; Booth Display</span></button>
-                    <button type="button" onclick="selectEventType('seminar','📋 Seminar / Workshop')"               class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">📋 <span>Seminar / Workshop</span></button>
-                    <button type="button" onclick="selectEventType('festival','🎉 Festival / Celebration')"          class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🎉 <span>Festival / Celebration</span></button>
-                    <button type="button" onclick="selectEventType('fundraiser','💰 Fundraiser / Charity Event')"    class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#1e293b';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">💰 <span>Fundraiser / Charity Event</span></button>
+                    <button type="button" onclick="selectEventType('concert','🎤 Concert / Live Performance')"       class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🎤 <span>Concert / Live Performance</span></button>
+                    <button type="button" onclick="selectEventType('exhibit','🖼️ Exhibit / Display')"                class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🖼️ <span>Exhibit / Display</span></button>
+                    <button type="button" onclick="selectEventType('booth','🏪 Agro-Industrial &amp; Booth Display')" class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🏪 <span>Agro-Industrial &amp; Booth Display</span></button>
+                    <button type="button" onclick="selectEventType('seminar','📋 Seminar / Workshop')"               class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">📋 <span>Seminar / Workshop</span></button>
+                    <button type="button" onclick="selectEventType('festival','🎉 Festival / Celebration')"          class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">🎉 <span>Festival / Celebration</span></button>
+                    <button type="button" onclick="selectEventType('fundraiser','💰 Fundraiser / Charity Event')"    class="type-opt w-full text-left px-4 py-2 text-sm flex items-center gap-2 transition-colors" style="color:#cbd5e1;" onmouseover="this.style.background='#065f46';this.style.color='#e2e8f0'" onmouseout="this.style.background='';this.style.color='#cbd5e1'">💰 <span>Fundraiser / Charity Event</span></button>
                   </div>
                 </div>
               </div>
@@ -118,42 +118,42 @@
                 <label class="theme-pick cursor-pointer">
                   <input type="radio" name="theme" value="blue" checked class="sr-only">
                   <span class="theme-swatch flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs font-bold transition"
-                    style="background:linear-gradient(135deg,#064e3b,#059669);color:#fff;border-color:#059669">
+                    style="background:linear-gradient(135deg,#022c22,#064e3b);color:#fff;border-color:#064e3b">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg> Blue
                   </span>
                 </label>
                 <label class="theme-pick cursor-pointer">
                   <input type="radio" name="theme" value="purple" class="sr-only">
                   <span class="theme-swatch flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs font-bold transition"
-                    style="background:linear-gradient(135deg,#064e3b,#047857);color:#fff;border-color:transparent">
+                    style="background:linear-gradient(135deg,#022c22,#064e3b);color:#fff;border-color:transparent">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg> Purple
                   </span>
                 </label>
                 <label class="theme-pick cursor-pointer">
                   <input type="radio" name="theme" value="green" class="sr-only">
                   <span class="theme-swatch flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs font-bold transition"
-                    style="background:linear-gradient(135deg,#064e3b,#10b981);color:#fff;border-color:transparent">
+                    style="background:linear-gradient(135deg,#022c22,#10b981);color:#fff;border-color:transparent">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg> Green
                   </span>
                 </label>
                 <label class="theme-pick cursor-pointer">
                   <input type="radio" name="theme" value="gold" class="sr-only">
                   <span class="theme-swatch flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs font-bold transition"
-                    style="background:linear-gradient(135deg,#92400e,#d97706);color:#fff;border-color:transparent">
+                    style="background:linear-gradient(135deg,#a7f3d0,#d97706);color:#fff;border-color:transparent">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg> Gold
                   </span>
                 </label>
                 <label class="theme-pick cursor-pointer">
                   <input type="radio" name="theme" value="rose" class="sr-only">
                   <span class="theme-swatch flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs font-bold transition"
-                    style="background:linear-gradient(135deg,#881337,#e11d48);color:#fff;border-color:transparent">
+                    style="background:linear-gradient(135deg,#6ee7b7,#e11d48);color:#fff;border-color:transparent">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg> Rose
                   </span>
                 </label>
                 <label class="theme-pick cursor-pointer">
                   <input type="radio" name="theme" value="slate" class="sr-only">
                   <span class="theme-swatch flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs font-bold transition"
-                    style="background:linear-gradient(135deg,#1e293b,#475569);color:#fff;border-color:transparent">
+                    style="background:linear-gradient(135deg,#065f46,#10b981);color:#fff;border-color:transparent">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg> Slate
                   </span>
                 </label>
@@ -216,7 +216,7 @@
         <!-- -- Event Series Options ------------------------------------- -->
         <div class="card-flat" id="series-options-card">
           <div class="px-6 py-4" style="border-bottom:1px solid var(--border)">
-            <h2 class="font-bold" style="color:var(--text-primary)">Event Series Options <span style="color:#64748b;font-weight:500;font-size:0.82rem">(optional)</span></h2>
+            <h2 class="font-bold" style="color:var(--text-primary)">Event Series Options <span style="color:#34d399;font-weight:500;font-size:0.82rem">(optional)</span></h2>
           </div>
           <div class="px-6 py-5 space-y-4">
             <!-- Mark as Series -->
@@ -224,14 +224,14 @@
               <input type="checkbox" name="isEventSeries" value="true" id="isSeriesCheck" onchange="toggleSeriesFields()" style="width:16px;height:16px;cursor:pointer"/>
               <div>
                 <div style="font-weight:700;color:var(--text-primary)">Create as Event Series</div>
-                <div style="font-size:0.78rem;color:#64748b">This event will be a parent that groups multiple sub-events under it</div>
+                <div style="font-size:0.78rem;color:#34d399">This event will be a parent that groups multiple sub-events under it</div>
               </div>
             </label>
             <!-- Sub-Events Inline Builder -->
             <div id="subEventsBuilder" style="display:none;margin-top:12px">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
                 <span style="font-size:0.78rem;font-weight:700;color:var(--text-primary)">Sub-Events</span>
-                <span id="subEventsCount" style="font-size:0.72rem;font-weight:600;padding:1px 8px;border-radius:999px;background:rgba(16,185,129,0.15);color:#6ee7b7;border:1px solid rgba(16,185,129,0.25)">0 sub-events</span>
+                <span id="subEventsCount" style="font-size:0.72rem;font-weight:600;padding:1px 8px;border-radius:999px;background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.25)">0 sub-events</span>
               </div>
               <div id="subEventRows"></div>
               <button type="button" onclick="addSubEventRow()" class="btn-sm btn-sm-blue" style="margin-top:4px;font-size:0.78rem">
@@ -241,23 +241,23 @@
             <input type="hidden" name="subEventsJson" id="subEventsJson"/>
             <!-- Add to existing series -->
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5" style="color:#64748b">Add to Existing Series <span style="color:#94a3b8;font-weight:400">(optional)</span></label>
+              <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5" style="color:#34d399">Add to Existing Series <span style="color:#a7f3d0;font-weight:400">(optional)</span></label>
               <select name="parentEventId" id="parentEventIdSelect" class="form-input-bare bg-white">
                 <option value="">- None (standalone event) -</option>
                 {{#each seriesEvents}}
                 <option value="{{id}}"{{#if (eq ../preParentId id)}} selected{{/if}}>{{name}}</option>
                 {{/each}}
               </select>
-              <p style="font-size:0.75rem;color:#64748b;margin-top:4px">Select a parent series to nest this event under it</p>
+              <p style="font-size:0.75rem;color:#34d399;margin-top:4px">Select a parent series to nest this event under it</p>
             </div>
           </div>
         </div>
 
         <div class="card-flat">
-          <div class="px-6 py-4 border-b border-slate-100"><h2 class="font-bold text-slate-800 text-sm flex items-center gap-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Ready to Create</h2></div>
+          <div class="px-6 py-4 border-b border-slate-100"><h2 class="font-bold text-slate-800 text-sm flex items-center gap-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Ready to Create</h2></div>
           <div class="px-6 py-4 space-y-2 text-sm text-slate-600">
-            <div class="flex items-center gap-2"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Add contestants after creation</div>
-            <div class="flex items-center gap-2"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Criteria auto-set below - edit before saving</div>
+            <div class="flex items-center gap-2"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Add contestants after creation</div>
+            <div class="flex items-center gap-2"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Criteria auto-set below - edit before saving</div>
           </div>
           <div class="px-6 pb-5 space-y-2">
             <button type="submit" class="btn-primary w-full py-3 text-sm justify-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>Create Event</button>
@@ -269,11 +269,11 @@
         <div class="card-flat" id="criteria-builder-card">
           <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
             <h2 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="19" cy="17" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="19" cy="17" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/></svg>
               Scoring Criteria
             </h2>
             <div class="flex items-center gap-2">
-              <span id="criteria-weight-badge" class="text-xs font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(139,92,246,0.15);color:#c4b5fd;border:1px solid rgba(139,92,246,0.3)">0 / 100%</span>
+              <span id="criteria-weight-badge" class="text-xs font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(139,92,246,0.15);color:#a7f3d0;border:1px solid rgba(139,92,246,0.3)">0 / 100%</span>
             </div>
           </div>
 
@@ -285,20 +285,20 @@
             </div>
             <button type="button" id="multi-cat-btn" onclick="toggleMultiCategory()"
               class="flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition"
-              style="background:rgba(5,150,105,0.12);color:#a5b4fc;border:1px solid rgba(5,150,105,0.3)">
+              style="background:rgba(5,150,105,0.12);color:#a7f3d0;border:1px solid rgba(5,150,105,0.3)">
               Enable
             </button>
           </div>
           <!-- Multi-category preview (hidden by default) -->
           <div id="multi-cat-preview" class="hidden px-5 py-3 space-y-3">
             <div class="rounded-xl p-3" style="background:rgba(5,150,105,0.06);border:1px solid rgba(5,150,105,0.15)">
-              <p class="text-xs font-bold mb-2" style="color:#a5b4fc">5 categories will be created after saving:</p>
+              <p class="text-xs font-bold mb-2" style="color:#a7f3d0">5 categories will be created after saving:</p>
               <div class="space-y-1.5 text-[11px]" style="color:var(--text-secondary)">
-                <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0" style="background:#059669">1</span> Production Number (5 criteria)</div>
-                <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0" style="background:#059669">2</span> Festival Headdress (4 criteria)</div>
-                <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0" style="background:#059669">3</span> Denim Attire (5 criteria)</div>
-                <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0" style="background:#059669">4</span> Casual Wear (5 criteria)</div>
-                <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0" style="background:#059669">5</span> Long Gown (5 criteria)</div>
+                <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0" style="background:#064e3b">1</span> Production Number (5 criteria)</div>
+                <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0" style="background:#064e3b">2</span> Festival Headdress (4 criteria)</div>
+                <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0" style="background:#064e3b">3</span> Denim Attire (5 criteria)</div>
+                <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0" style="background:#064e3b">4</span> Casual Wear (5 criteria)</div>
+                <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0" style="background:#064e3b">5</span> Long Gown (5 criteria)</div>
               </div>
             </div>
             <input type="hidden" name="useMultiCategory" id="use-multi-cat" value=""/>
@@ -309,22 +309,22 @@
             <div class="px-5 pt-3 pb-1 relative" id="preset-dropdown-wrap">
               <button type="button" onclick="togglePresetDropdown()"
                 class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold transition"
-                style="background:rgba(139,92,246,0.1);color:#a78bfa;border:1px solid rgba(139,92,246,0.3)">
+                style="background:rgba(139,92,246,0.1);color:#a7f3d0;border:1px solid rgba(139,92,246,0.3)">
                 ✨ Load Preset Criteria
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div id="preset-dropdown-menu" class="hidden absolute left-5 mt-1 z-10 rounded-xl overflow-hidden shadow-xl"
                 style="background:var(--bg-card);border:1px solid var(--border);min-width:260px">
-                <div class="px-3 py-2 text-[10px] font-extrabold uppercase tracking-widest" style="color:#64748b;border-bottom:1px solid rgba(255,255,255,0.07)">Digital / Creative Events</div>
+                <div class="px-3 py-2 text-[10px] font-extrabold uppercase tracking-widest" style="color:#34d399;border-bottom:1px solid rgba(255,255,255,0.07)">Digital / Creative Events</div>
                 <button type="button" onclick="loadDigitalPreset('logo')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-white/10 transition" style="color:#cbd5e1;background:transparent;border:none;cursor:pointer">🖼️ Digital Logo Making</button>
                 <button type="button" onclick="loadDigitalPreset('photography')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-white/10 transition" style="color:#cbd5e1;background:transparent;border:none;cursor:pointer">📷 Photography</button>
                 <button type="button" onclick="loadDigitalPreset('poster')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-white/10 transition" style="color:#cbd5e1;background:transparent;border:none;cursor:pointer">🎨 Digital Poster / Slogan</button>
                 <button type="button" onclick="loadDigitalPreset('video')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-white/10 transition" style="color:#cbd5e1;background:transparent;border:none;cursor:pointer">🎬 Short Video / Reel</button>
-                <div class="px-3 py-2 text-[10px] font-extrabold uppercase tracking-widest" style="color:#64748b;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07)">Pageant</div>
+                <div class="px-3 py-2 text-[10px] font-extrabold uppercase tracking-widest" style="color:#34d399;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07)">Pageant</div>
                 <button type="button" onclick="loadDigitalPreset('pageant_standard')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-white/10 transition" style="color:#cbd5e1;background:transparent;border:none;cursor:pointer">👑 Pageant (Standard)</button>
               </div>
             </div>
-            <div class="px-5 py-2 text-xs" style="color:var(--text-muted)">Auto-filled from event type. Edit, remove, or add rows. Weights must total <strong style="color:#c4b5fd">100%</strong>.</div>
+            <div class="px-5 py-2 text-xs" style="color:var(--text-muted)">Auto-filled from event type. Edit, remove, or add rows. Weights must total <strong style="color:#a7f3d0">100%</strong>.</div>
             <!-- Column headers -->
             <div class="px-5 flex items-center gap-2 mb-1">
               <span class="flex-1 text-[10px] font-bold uppercase tracking-wider" style="color:var(--text-faint)">Criteria Name</span>
@@ -337,7 +337,7 @@
             <!-- Add row button -->
             <div class="px-5 py-3">
               <button type="button" onclick="addCriteriaRow()" class="w-full flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold transition"
-                style="background:rgba(139,92,246,0.08);color:#a78bfa;border:1.5px dashed rgba(139,92,246,0.3)">
+                style="background:rgba(139,92,246,0.08);color:#a7f3d0;border:1.5px dashed rgba(139,92,246,0.3)">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 Add Criteria Row
               </button>
@@ -370,7 +370,7 @@
           <button type="button"
             onclick="document.getElementById('payment-qr-card').classList.remove('hidden');document.getElementById('payment-qr-toggle-wrap').classList.add('hidden')"
             class="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition"
-            style="background:rgba(16,185,129,0.08);color:#6ee7b7;border:2px dashed rgba(16,185,129,0.3)">
+            style="background:rgba(16,185,129,0.08);color:#34d399;border:2px dashed rgba(16,185,129,0.3)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
             Add Payment QR Code (optional)
           </button>
@@ -756,7 +756,7 @@ function updateWeightBadge() {
   badge.textContent = total + ' / 100%';
   const ok = total === 100;
   badge.style.background    = ok ? 'rgba(16,185,129,0.15)' : 'rgba(139,92,246,0.15)';
-  badge.style.color         = ok ? '#6ee7b7'               : '#c4b5fd';
+  badge.style.color         = ok ? '#34d399'               : '#a7f3d0';
   badge.style.borderColor   = ok ? 'rgba(16,185,129,0.3)'  : 'rgba(139,92,246,0.3)';
 }
 
@@ -835,7 +835,7 @@ window.toggleMultiCategory = function() {
     flatSection.classList.remove('hidden');
     btn.textContent = 'Enable';
     btn.style.background = 'rgba(5,150,105,0.12)';
-    btn.style.color = '#a5b4fc';
+    btn.style.color = '#a7f3d0';
     btn.style.borderColor = 'rgba(5,150,105,0.3)';
     hiddenInput.value = '';
   }
@@ -918,7 +918,7 @@ window.loadDigitalPreset = function(presetKey) {
   if (btn) {
     btn.textContent = 'Enable';
     btn.style.background = 'rgba(5,150,105,0.12)';
-    btn.style.color = '#a5b4fc';
+    btn.style.color = '#a7f3d0';
     btn.style.borderColor = 'rgba(5,150,105,0.3)';
   }
   document.getElementById('use-multi-cat').value = '';

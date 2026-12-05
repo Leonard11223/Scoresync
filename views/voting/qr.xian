@@ -1,6 +1,6 @@
 ﻿{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg" style="margin:0!important;padding:0!important;padding-top:0!important">
-  <header class="h-14 border-b flex items-center justify-between px-4 sm:px-6" style="background:#0d1424;border-bottom-color:rgba(255,255,255,0.06)">
+  <header class="h-14 border-b flex items-center justify-between px-4 sm:px-6" style="background:#022c22;border-bottom-color:rgba(255,255,255,0.06)">
     <a href="/" class="flex items-center gap-2">
       <img src="/icon.png" alt="ScoreSync" class="w-8 h-8 object-cover rounded-full" style="border:1.5px solid rgba(255,255,255,0.15)"/>
       <span class="font-black text-white text-sm tracking-tight">ScoreSync</span>
@@ -20,7 +20,7 @@
           <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
         </svg>
       </div>
-      <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#6ee7b7">Audience Voting</p>
+      <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#34d399">Audience Voting</p>
       <h1 class="text-2xl sm:text-3xl font-black text-white">{{event.name}}</h1>
       <p class="mt-2 text-sm" style="color:var(--text-secondary)">Scan this code with your phone to vote for your favorite contestant.</p>
 
@@ -43,7 +43,7 @@
         <p class="mt-2 text-xs" style="color:var(--text-muted)">Scanning opens the public ballot. Admin tools are not shown to voters.</p>
         {{else}}
         <div class="mt-6 rounded-2xl p-5 text-left" style="background:rgba(96,165,250,0.08);border:1px solid rgba(96,165,250,0.18)" role="status">
-          <p class="text-sm font-bold" style="color:#bfdbfe">Voting is not open yet</p>
+          <p class="text-sm font-bold" style="color:#a7f3d0">Voting is not open yet</p>
           <p class="mt-1 text-sm leading-relaxed" style="color:var(--text-secondary)">Open audience voting from the event page to generate a shareable QR code.</p>
         </div>
         {{/if}}
@@ -68,7 +68,7 @@
       window.QRCode.toCanvas(
         document.getElementById('vote-qr'),
         publicUrl,
-        { width: 264, margin: 1, color: { dark: '#0f2156', light: '#ffffff' } }
+        { width: 264, margin: 1, color: { dark: '#022c22', light: '#ffffff' } }
       ).catch(function (error) {
         console.error('Could not generate audience voting QR code:', error);
         errorLabel.classList.remove('hidden');

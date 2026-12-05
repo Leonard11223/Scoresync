@@ -19,7 +19,7 @@
   {{#if isAdmin}}{{#unless false}}
   <div class="section-card animate-fadeup-1">
     <div class="section-header">
-      <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Category</h2>
+      <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Category</h2>
     </div>
     <form method="POST" action="/events/{{event.id}}/categories" class="px-5 py-4 flex flex-wrap gap-3 items-end">
       <input type="hidden" name="_csrf" value="{{csrfToken}}">
@@ -41,7 +41,7 @@
   {{#if isOrganizer}}
   <div class="section-card animate-fadeup-1">
     <div class="section-header">
-      <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Category</h2>
+      <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Category</h2>
     </div>
     <form method="POST" action="/events/{{event.id}}/categories" class="px-5 py-4 flex flex-wrap gap-3 items-end">
       <input type="hidden" name="_csrf" value="{{csrfToken}}">
@@ -67,7 +67,7 @@
       <div class="section-header" style="background:rgba(5,150,105,0.06)">
         <div class="flex items-center gap-3">
           <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-black text-sm"
-            style="background:linear-gradient(135deg,#059669,#047857)">{{order}}</div>
+            style="background:linear-gradient(135deg,#064e3b,#064e3b)">{{order}}</div>
           <div>
             <h2 style="color:var(--text-primary)">{{name}}</h2>
             <p class="text-xs mt-0.5" style="color:var(--text-muted)">{{criteria.length}} criteria — {{totalWeight}}% / 100%</p>
@@ -125,7 +125,7 @@
         {{#each criteria}}
         <div class="px-5 py-3 flex items-center gap-4">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0"
-            style="background:linear-gradient(135deg,#064e3b,#047857)">{{weight}}<span style="font-size:9px">%</span></div>
+            style="background:linear-gradient(135deg,#022c22,#064e3b)">{{weight}}<span style="font-size:9px">%</span></div>
           <div class="flex-1 min-w-0">
             <div class="font-semibold text-sm" style="color:var(--text-primary)">{{name}}</div>
             {{#if description}}<div class="text-xs" style="color:var(--text-muted)">{{description}}</div>{{/if}}

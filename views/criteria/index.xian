@@ -17,7 +17,7 @@
     <div class="lg:col-span-3 section-card">
       <div class="section-header">
         <h2>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           Current Criteria
         </h2>
         <div class="flex items-center gap-1.5 text-sm font-bold {{#if (eq totalWeight 100)}}text-emerald-600{{else}}{{#if (gt totalWeight 100)}}text-red-600{{else}}text-amber-500{{/if}}{{/if}}">
@@ -69,7 +69,7 @@
     <div class="lg:col-span-2 section-card self-start sticky top-4">
       <div class="section-header">
         <h2>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Add Criteria
         </h2>
       </div>
@@ -81,7 +81,7 @@
           <div><label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Weight % <span class="text-red-500">*</span></label><input type="number" name="weight" placeholder="30" min="1" max="100" required class="form-input-bare"/></div>
           <div><label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Max Score</label><input type="number" name="maxScore" placeholder="100" min="1" value="100" class="form-input-bare"/></div>
         </div>
-        <div class="rounded-lg px-3 py-2 text-xs flex items-center gap-2" style="background:rgba(139,92,246,0.10);border:1px solid rgba(139,92,246,0.25);color:#c4b5fd">
+        <div class="rounded-lg px-3 py-2 text-xs flex items-center gap-2" style="background:rgba(139,92,246,0.10);border:1px solid rgba(139,92,246,0.25);color:#a7f3d0">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           Weight used so far: <strong>{{totalWeight}}%</strong>
         </div>
@@ -96,7 +96,7 @@
     <div class="lg:col-span-2 section-card self-start sticky top-4">
       <div class="section-header">
         <h2>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Add Criteria
         </h2>
       </div>
@@ -108,7 +108,7 @@
           <div><label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Weight % <span class="text-red-500">*</span></label><input type="number" name="weight" placeholder="30" min="1" max="100" required class="form-input-bare"/></div>
           <div><label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Max Score</label><input type="number" name="maxScore" placeholder="100" min="1" value="100" class="form-input-bare"/></div>
         </div>
-        <div class="rounded-lg px-3 py-2 text-xs flex items-center gap-2" style="background:rgba(139,92,246,0.10);border:1px solid rgba(139,92,246,0.25);color:#c4b5fd">
+        <div class="rounded-lg px-3 py-2 text-xs flex items-center gap-2" style="background:rgba(139,92,246,0.10);border:1px solid rgba(139,92,246,0.25);color:#a7f3d0">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           Weight used so far: <strong>{{totalWeight}}%</strong>
         </div>

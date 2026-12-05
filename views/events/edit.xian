@@ -77,7 +77,7 @@
                 class="relative w-full rounded-xl border-2 border-dashed cursor-pointer overflow-hidden transition"
                 style="border-color:rgba(255,255,255,0.15);min-height:140px;background:rgba(255,255,255,0.03)">
                 <div id="edit-cover-placeholder" class="flex flex-col items-center justify-center py-8 gap-2 {{#if event.coverPhoto}}hidden{{/if}}">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                   <p class="text-xs font-semibold" style="color:var(--text-muted)">Click to upload cover photo</p>
                   <p class="text-[11px]" style="color:var(--text-faint)">JPG, PNG, WebP - max 3MB</p>
                 </div>
@@ -146,12 +146,12 @@
           <div class="px-6 py-5">
             <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-3">Card Color</label>
             <div class="grid grid-cols-3 gap-2">
-              <label class="cursor-pointer"><input type="radio" name="theme" value="blue" class="sr-only peer" {{#if (eq event.theme 'blue')}}checked{{/if}} {{#unless event.theme}}checked{{/unless}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-blue-500 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#064e3b,#10b981)"></div><p class="text-center text-xs text-slate-500 mt-1">Blue</p></label>
-              <label class="cursor-pointer"><input type="radio" name="theme" value="purple" class="sr-only peer" {{#if (eq event.theme 'purple')}}checked{{/if}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-purple-500 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#064e3b,#34d399)"></div><p class="text-center text-xs text-slate-500 mt-1">Purple</p></label>
-              <label class="cursor-pointer"><input type="radio" name="theme" value="green" class="sr-only peer" {{#if (eq event.theme 'green')}}checked{{/if}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-emerald-500 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#064e3b,#10b981)"></div><p class="text-center text-xs text-slate-500 mt-1">Green</p></label>
-              <label class="cursor-pointer"><input type="radio" name="theme" value="gold" class="sr-only peer" {{#if (eq event.theme 'gold')}}checked{{/if}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-yellow-400 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#92400e,#fbbf24)"></div><p class="text-center text-xs text-slate-500 mt-1">Gold</p></label>
-              <label class="cursor-pointer"><input type="radio" name="theme" value="rose" class="sr-only peer" {{#if (eq event.theme 'rose')}}checked{{/if}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-rose-500 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#881337,#f43f5e)"></div><p class="text-center text-xs text-slate-500 mt-1">Rose</p></label>
-              <label class="cursor-pointer"><input type="radio" name="theme" value="slate" class="sr-only peer" {{#if (eq event.theme 'slate')}}checked{{/if}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-slate-500 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#1e293b,#64748b)"></div><p class="text-center text-xs text-slate-500 mt-1">Dark</p></label>
+              <label class="cursor-pointer"><input type="radio" name="theme" value="blue" class="sr-only peer" {{#if (eq event.theme 'blue')}}checked{{/if}} {{#unless event.theme}}checked{{/unless}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-blue-500 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#022c22,#10b981)"></div><p class="text-center text-xs text-slate-500 mt-1">Blue</p></label>
+              <label class="cursor-pointer"><input type="radio" name="theme" value="purple" class="sr-only peer" {{#if (eq event.theme 'purple')}}checked{{/if}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-purple-500 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#022c22,#10b981)"></div><p class="text-center text-xs text-slate-500 mt-1">Purple</p></label>
+              <label class="cursor-pointer"><input type="radio" name="theme" value="green" class="sr-only peer" {{#if (eq event.theme 'green')}}checked{{/if}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-emerald-500 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#022c22,#10b981)"></div><p class="text-center text-xs text-slate-500 mt-1">Green</p></label>
+              <label class="cursor-pointer"><input type="radio" name="theme" value="gold" class="sr-only peer" {{#if (eq event.theme 'gold')}}checked{{/if}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-yellow-400 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#a7f3d0,#fbbf24)"></div><p class="text-center text-xs text-slate-500 mt-1">Gold</p></label>
+              <label class="cursor-pointer"><input type="radio" name="theme" value="rose" class="sr-only peer" {{#if (eq event.theme 'rose')}}checked{{/if}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-rose-500 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#6ee7b7,#f43f5e)"></div><p class="text-center text-xs text-slate-500 mt-1">Rose</p></label>
+              <label class="cursor-pointer"><input type="radio" name="theme" value="slate" class="sr-only peer" {{#if (eq event.theme 'slate')}}checked{{/if}}/><div class="h-10 rounded-lg peer-checked:ring-2 peer-checked:ring-slate-500 peer-checked:ring-offset-2 transition" style="background:linear-gradient(135deg,#065f46,#34d399)"></div><p class="text-center text-xs text-slate-500 mt-1">Dark</p></label>
             </div>
           </div>
         </div>
@@ -161,7 +161,7 @@
           <button type="button" id="show-payment-qr-btn"
             onclick="document.getElementById('payment-qr-edit-card').style.display='';document.getElementById('payment-qr-toggle-wrap').style.display='none'"
             class="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition"
-            style="background:rgba(16,185,129,0.08);color:#6ee7b7;border:2px dashed rgba(16,185,129,0.3)">
+            style="background:rgba(16,185,129,0.08);color:#34d399;border:2px dashed rgba(16,185,129,0.3)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
             Add Payment QR Code (optional)
           </button>

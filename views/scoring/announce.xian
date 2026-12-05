@@ -63,7 +63,7 @@
       letter-spacing: .18em; text-transform: uppercase; margin-bottom: 16px;
     }
     .badge-bronze  { background: rgba(205,127,50,.2);  color: #cd7f32; border: 1px solid rgba(205,127,50,.4); }
-    .badge-silver  { background: rgba(148,163,184,.15); color: #94a3b8; border: 1px solid rgba(148,163,184,.3); }
+    .badge-silver  { background: rgba(148,163,184,.15); color: #a7f3d0; border: 1px solid rgba(148,163,184,.3); }
     .badge-champion{ background: rgba(245,158,11,.18);  color: #f59e0b; border: 1px solid rgba(245,158,11,.4); }
     .contestant-photo {
       width: 128px; height: 128px; border-radius: 50%;
@@ -74,7 +74,7 @@
       width: 128px; height: 128px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       margin: 0 auto 16px; font-size: 2.5rem; font-weight: 900;
-      background: linear-gradient(135deg,#064e3b,#059669); color: #fff;
+      background: linear-gradient(135deg,#022c22,#064e3b); color: #fff;
     }
     .contestant-name {
       font-size: 2.2rem; font-weight: 900;
@@ -201,12 +201,12 @@
 
   const RANK_INFO = {
     3: { label: 'BRONZE',   badgeClass: 'badge-bronze',   scoreColor: '#cd7f32' },
-    2: { label: 'SILVER',   badgeClass: 'badge-silver',   scoreColor: '#94a3b8' },
+    2: { label: 'SILVER',   badgeClass: 'badge-silver',   scoreColor: '#a7f3d0' },
     1: { label: 'CHAMPION', badgeClass: 'badge-champion', scoreColor: '#f59e0b' },
   };
 
   function getInfo(rank) {
-    return RANK_INFO[rank] || { label: 'RANK ' + rank, badgeClass: 'badge-silver', scoreColor: '#34d399' };
+    return RANK_INFO[rank] || { label: 'RANK ' + rank, badgeClass: 'badge-silver', scoreColor: '#10b981' };
   }
 
   function buildProgressDots() {
@@ -294,7 +294,7 @@
   }
 
   function spawnConfetti() {
-    const colors = ['#f59e0b','#fbbf24','#fff','#a78bfa','#34d399','#34d399'];
+    const colors = ['#f59e0b','#fbbf24','#fff','#a7f3d0','#10b981','#10b981'];
     for (let i = 0; i < 50; i++) {
       const piece = document.createElement('div');
       piece.className = 'confetti-piece';
