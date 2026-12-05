@@ -1547,49 +1547,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   // ── Page loading spinner on navigation ──
-  var spinner = document.getElementById('page-loader-spinner');
-  function showSpinner() {
-    if (spinner) spinner.style.display = 'flex';
-  }
-  function hideSpinner() {
-    if (spinner) spinner.style.display = 'none';
-  }
-  // Hide on page load
-  hideSpinner();
-
-  // Show on any internal link click
-  document.addEventListener('click', function(e) {
-    var a = e.target.closest('a[href]');
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (!href || href.startsWith('#') || href.startsWith('javascript') || href.startsWith('mailto') || href.startsWith('tel')) return;
-    if (a.target === '_blank') return;
-    if (a.hasAttribute('download')) return;
-    if (href.startsWith('http') && !href.startsWith(location.origin)) return;
-    // Skip AJAX/API links
-    if (href.startsWith('/api/')) return;
-    showSpinner();
-  }, true);
-
-  // Show on form submit — but only real navigating forms
-  document.addEventListener('submit', function(e) {
-    var form = e.target;
-    if (!form) return;
-    // Skip forms with onsubmit="return false" (they use confirm dialog)
-    if (form.getAttribute('onsubmit') === 'return false') return;
-    // Skip forms with data-no-spinner
-    if (form.dataset.noSpinner) return;
-    // Skip forms inside modals
-    if (form.closest('#add-judge-modal, #add-tabulator-modal, #ss-confirm-overlay, [id$="-modal"]')) return;
-    // Skip AJAX forms
-    if (form.dataset.ajax) return;
-    showSpinner();
-  }, true);
-
-  // Hide on pageshow (bfcache restore)
-  window.addEventListener('pageshow', function() {
-    hideSpinner();
-  });
+  // (uses existing page-loader-spinner from navbar.xian)
 });
   </script>
 
