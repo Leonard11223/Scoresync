@@ -933,7 +933,11 @@
 @media screen and (max-width: 640px) {
   .results-toolbar { padding-top: 10px; padding-bottom: 10px; }
   .results-toolbar-main { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .results-toolbar-actions {
+  /* Button alignment fix */
+.results-toolbar-actions { align-items: center !important; }
+.results-toolbar-actions > form { display: contents !important; }
+.results-toolbar-actions .btn-sm { height: 34px !important; min-height: 34px !important; display: inline-flex !important; align-items: center !important; }
+.results-toolbar-actions {
     width: 100%; max-width: none !important;
     flex-wrap: wrap; justify-content: stretch; overflow: visible;
   }

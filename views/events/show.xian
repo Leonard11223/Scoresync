@@ -1072,7 +1072,9 @@
 .px-4.py-3.flex.flex-wrap form { display: contents; }
 .px-4.py-3.flex.flex-wrap .btn-sm,
 .px-4.py-3.flex.flex-wrap button.btn-sm,
-.px-4.py-3.flex.flex-wrap a.btn-sm { vertical-align: middle; }
+.px-4.py-3.flex.flex-wrap a.btn-sm { vertical-align: middle; height: 34px; min-height: 34px !important; display: inline-flex; align-items: center; }
+/* Force all action bar forms to not break layout */
+[style*="border-top:1px solid var(--border)"] form { display: contents !important; }
 
 /* -- Premium Dropdown -- */
 .dropdown-menu-premium {
