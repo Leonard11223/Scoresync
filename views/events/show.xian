@@ -60,7 +60,7 @@
       </div>
     </div>
     <!-- Action toolbar -->
-    <div class="px-4 py-3 flex flex-wrap items-center gap-2" style="border-top:1px solid var(--border);background:var(--bg-card-hover);position:relative;overflow:visible;z-index:20">
+    <div class="px-4 py-3 flex flex-wrap items-center gap-2" style="border-top:1px solid var(--border);background:var(--bg-card-hover);position:relative;overflow:visible;z-index:20;align-items:center">
       {{#if isAdmin}}
 
       <!-- Primary actions &mdash; always visible -->
@@ -1068,6 +1068,12 @@
 <!-- QR Code library (CDN, no install needed) -->
 <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 <style>
+/* -- Button toolbar alignment -- */
+.px-4.py-3.flex.flex-wrap form { display: contents; }
+.px-4.py-3.flex.flex-wrap .btn-sm,
+.px-4.py-3.flex.flex-wrap button.btn-sm,
+.px-4.py-3.flex.flex-wrap a.btn-sm { vertical-align: middle; }
+
 /* -- Premium Dropdown -- */
 .dropdown-menu-premium {
   background: rgba(13,18,36,0.92);
@@ -1451,7 +1457,7 @@ window._onTimerEventEnd = function() {
     <form method="POST" action="/events/{{event.id}}/judges/assign" class="px-5 py-4 space-y-3">
     <input type="hidden" name="_csrf" value="{{csrfToken}}">
       {{#if availableJudges.length}}
-      <select name="judgeId" required class="form-input-bare w-full" style="font-size:0.875rem;min-height:unset;height:40px">
+      <select name="judgeId" required class="form-input-bare w-full" style="font-size:0.875rem;min-height:unset;height:44px;background:var(--bg-input);color:var(--text-primary);border:1.5px solid var(--border-strong);border-radius:12px;padding:0 12px">
         <option value="">&mdash; Select a judge &mdash;</option>
         {{#each availableJudges}}
         <option value="{{id}}">{{name}} ({{email}})</option>
