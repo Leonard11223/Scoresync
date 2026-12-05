@@ -24,8 +24,8 @@
   <link rel="preload" href="/fa.embedded.css" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <title>{{ title }} - ScoreSync</title>
-  <!-- Light mode default -->
-  <script>document.documentElement.setAttribute('data-theme','light');</script>
+  <!-- Always dark mode -->
+  <script>document.documentElement.setAttribute('data-theme','dark');</script>
   <style>
     /* â”€â”€ Fix 300ms tap delay on all mobile browsers â”€â”€ */
     html { touch-action: manipulation; margin: 0 !important; padding: 0 !important; background: var(--bg-page); scroll-behavior: smooth; overflow-x: hidden; }
@@ -38,28 +38,28 @@
     * { -webkit-tap-highlight-color: transparent; }
 
     /* â”€â”€ Theme CSS Variables â”€â”€ */
-    :root, [data-theme="dark"], [data-theme="light"] {
-      --bg-page:        #f5f5f5;
-      --bg-page-deep:   #eeeeee;
-      --bg-navbar:      #ffffff;
-      --bg-card:        #ffffff;
-      --bg-card-sub:    rgba(0,0,0,0.04);
-      --bg-card-hover:  rgba(0,0,0,0.02);
-      --bg-input:       #ffffff;
-      --bg-sidebar:     linear-gradient(180deg,#ffffff 0%,#f5f5f5 100%);
-      --bg-sidebar-foot:linear-gradient(180deg,#f5f5f5,#eeeeee);
-      --bg-overlay:     rgba(0,0,0,0.5);
-      --border:         rgba(0,0,0,0.1);
-      --border-strong:  rgba(0,0,0,0.15);
-      --border-subtle:  rgba(0,0,0,0.06);
-      --text-primary:   #111111;
-      --text-secondary: #333333;
-      --text-muted:     #666666;
-      --text-faint:     #999999;
-      --text-bright:    #000000;
-      --scrollbar-track:#eeeeee;
+    :root, [data-theme="dark"] {
+      --bg-page:        #0f1117;
+      --bg-page-deep:   #0b0e14;
+      --bg-navbar:      #13161f;
+      --bg-card:        #161b27;
+      --bg-card-sub:    rgba(255,255,255,0.07);
+      --bg-card-hover:  rgba(255,255,255,0.04);
+      --bg-input:       rgba(255,255,255,0.08);
+      --bg-sidebar:     linear-gradient(180deg,#0d1428 0%,#132050 50%,#1a2d75 100%);
+      --bg-sidebar-foot:linear-gradient(180deg,#060e22,#0b1a45);
+      --bg-overlay:     rgba(15,22,42,0.82);
+      --border:         rgba(255,255,255,0.12);
+      --border-strong:  rgba(255,255,255,0.18);
+      --border-subtle:  rgba(255,255,255,0.08);
+      --text-primary:   #f1f5f9;
+      --text-secondary: #a8b8cc;
+      --text-muted:     #718096;
+      --text-faint:     #556070;
+      --text-bright:    #f8fafc;
+      --scrollbar-track:#13161f;
       --scrollbar-thumb:#2563eb;
-      --table-head-bg:  #f5f5f5;
+      --table-head-bg:  #13161f;
     }
       --text-secondary: #a8b8cc;
       --text-muted:     #718096;
@@ -99,7 +99,7 @@
     :focus-visible { outline: none; }
 
     /* â”€â”€ Smooth scrolling + touch â”€â”€ */
-    html { -webkit-tap-highlight-color: transparent; background: #f5f5f5; }
+    html { -webkit-tap-highlight-color: transparent; background: #0f1117; }
     body, .ss-page-bg { background: var(--bg-page) !important; color: var(--text-primary); -webkit-font-smoothing: antialiased; }
     /* GPU compositing for smooth animations */
     .card, .card-flat, .section-card, .kpi-card, .btn-primary, .btn-secondary, .btn-danger {
