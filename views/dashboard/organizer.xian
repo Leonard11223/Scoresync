@@ -331,7 +331,7 @@
         class="qa-amber flex flex-col items-center gap-3 p-5 rounded-2xl transition-all duration-200 group"
         style="background:var(--bg-card);border:1px solid rgba(245,158,11,0.1)">
         <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 text-white transition-transform group-hover:scale-105"
-          style="background:linear-gradient(135deg,#92400e,#b45309);box-shadow:0 4px 16px rgba(180,83,9,0.3)">
+          style="background:linear-gradient(135deg,#92400e,#059669);box-shadow:0 4px 16px rgba(180,83,9,0.3)">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </div>
         <div class="text-center">
@@ -409,7 +409,7 @@
           barEl.style.width = avg + '%';
           barEl.style.background = avg >= 100
             ? 'linear-gradient(90deg,#059669,#10b981)'
-            : 'linear-gradient(90deg,#d97706,#fbbf24)';
+            : 'linear-gradient(90deg,#10b981,#fbbf24)';
         }
       })
       .catch(function(){});

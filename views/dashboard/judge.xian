@@ -106,7 +106,7 @@
       <div class="step-card rounded-2xl p-4 relative overflow-hidden" data-step="3"
         style="background:linear-gradient(145deg,rgba(245,158,11,0.1),rgba(217,119,6,0.05));border:1px solid rgba(245,158,11,0.18)">
         <div class="absolute top-3 right-3 text-[10px] font-black px-2 py-0.5 rounded-full" style="background:rgba(245,158,11,0.2);color:#fbbf24">STEP 3</div>
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center mb-3 shadow" style="background:linear-gradient(135deg,#78350f,#d97706)">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center mb-3 shadow" style="background:linear-gradient(135deg,#78350f,#10b981)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
         <div class="font-extrabold text-sm mb-1" style="color:var(--text-primary)">Submit &amp; Done</div>

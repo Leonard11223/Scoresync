@@ -69,9 +69,9 @@
 
     <a href="/inventory" class="sidebar-link"
       style="border-left:3px solid transparent;padding:10px 12px;border-radius:10px;margin-bottom:2px;transition:all 0.2s ease;display:flex;align-items:center;gap:10px"
-      onmouseover="this.style.borderLeftColor='#d97706';this.style.background='rgba(217,119,6,0.08)';this.style.boxShadow='inset 3px 0 12px rgba(217,119,6,0.06)'"
+      onmouseover="this.style.borderLeftColor='#10b981';this.style.background='rgba(217,119,6,0.08)';this.style.boxShadow='inset 3px 0 12px rgba(217,119,6,0.06)'"
       onmouseout="this.style.borderLeftColor='transparent';this.style.background='';this.style.boxShadow=''">
-      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#b45309,#d97706);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#059669,#10b981);display:flex;align-items:center;justify-content:center;flex-shrink:0">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg>
       </div>
       <span>Ticket Sales</span>
@@ -83,7 +83,7 @@
       style="border-left:3px solid transparent;padding:10px 12px;border-radius:10px;margin-bottom:2px;transition:all 0.2s ease;display:flex;align-items:center;gap:10px"
       onmouseover="this.style.borderLeftColor='#047857';this.style.background='rgba(124,58,237,0.08)';this.style.boxShadow='inset 3px 0 12px rgba(124,58,237,0.06)'"
       onmouseout="this.style.borderLeftColor='transparent';this.style.background='';this.style.boxShadow=''">
-      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#581c87,#047857);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#065f46,#059669);display:flex;align-items:center;justify-content:center;flex-shrink:0">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       </div>
       <span>Manage Users</span>
@@ -124,9 +124,9 @@
 
     <a href="/events" class="sidebar-link"
       style="border-left:3px solid transparent;padding:10px 12px;border-radius:10px;margin-bottom:2px;transition:all 0.2s ease;display:flex;align-items:center;gap:10px"
-      onmouseover="this.style.borderLeftColor='#14b8a6';this.style.background='rgba(20,184,166,0.08)';this.style.boxShadow='inset 3px 0 12px rgba(20,184,166,0.06)'"
+      onmouseover="this.style.borderLeftColor='#10b981';this.style.background='rgba(20,184,166,0.08)';this.style.boxShadow='inset 3px 0 12px rgba(20,184,166,0.06)'"
       onmouseout="this.style.borderLeftColor='transparent';this.style.background='';this.style.boxShadow=''">
-      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#134e4a,#14b8a6);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#065f46,#10b981);display:flex;align-items:center;justify-content:center;flex-shrink:0">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
       </div>
       <span>Contestant Entry</span>
@@ -173,9 +173,9 @@
     <div id="org-finance" class="space-y-0.5">
       <a href="/inventory" class="sidebar-link"
         style="border-left:3px solid transparent;padding:10px 12px;border-radius:10px;margin-bottom:2px;transition:all 0.2s ease;display:flex;align-items:center;gap:10px"
-        onmouseover="this.style.borderLeftColor='#d97706';this.style.background='rgba(217,119,6,0.08)';this.style.boxShadow='inset 3px 0 12px rgba(217,119,6,0.06)'"
+        onmouseover="this.style.borderLeftColor='#10b981';this.style.background='rgba(217,119,6,0.08)';this.style.boxShadow='inset 3px 0 12px rgba(217,119,6,0.06)'"
         onmouseout="this.style.borderLeftColor='transparent';this.style.background='';this.style.boxShadow=''">
-        <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#b45309,#d97706);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#059669,#10b981);display:flex;align-items:center;justify-content:center;flex-shrink:0">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg>
         </div>
         <span>Ticket Sales</span>

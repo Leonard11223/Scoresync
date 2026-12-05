@@ -79,7 +79,7 @@
     style="background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.22)">
     <div class="flex items-center gap-3">
       <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-        style="background:linear-gradient(135deg,#b45309,#d97706)">
+        style="background:linear-gradient(135deg,#059669,#10b981)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
       <div>
@@ -331,7 +331,7 @@
             onmouseover="this.style.background='rgba(245,158,11,0.07)';this.style.borderColor='rgba(245,158,11,0.18)';this.querySelector('svg:last-child').style.transform='translateX(3px)';this.querySelector('.qa-icon').style.boxShadow='0 0 16px rgba(180,83,9,0.5)'"
             onmouseout="this.style.background='';this.style.borderColor='transparent';this.querySelector('svg:last-child').style.transform='';this.querySelector('.qa-icon').style.boxShadow=''">
             <div class="qa-icon w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
-              style="background:linear-gradient(135deg,#b45309,#d97706);transition:box-shadow 0.2s ease">
+              style="background:linear-gradient(135deg,#059669,#10b981);transition:box-shadow 0.2s ease">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
             </div>
             <div class="flex-1">
@@ -347,7 +347,7 @@
             onmouseover="this.style.background='rgba(20,184,166,0.07)';this.style.borderColor='rgba(20,184,166,0.18)';this.querySelector('svg:last-child').style.transform='translateX(3px)';this.querySelector('.qa-icon').style.boxShadow='0 0 16px rgba(20,184,166,0.5)'"
             onmouseout="this.style.background='';this.style.borderColor='transparent';this.querySelector('svg:last-child').style.transform='';this.querySelector('.qa-icon').style.boxShadow=''">
             <div class="qa-icon w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
-              style="background:linear-gradient(135deg,#134e4a,#14b8a6);transition:box-shadow 0.2s ease">
+              style="background:linear-gradient(135deg,#134e4a,#10b981);transition:box-shadow 0.2s ease">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
