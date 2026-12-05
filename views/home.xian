@@ -24,7 +24,9 @@
     position: relative; overflow: hidden;
     background: #0f1117;
     padding: 0 24px clamp(48px,8vw,100px);
+    margin-top: 0 !important;
   }
+  .hero-layout { margin-top: 0 !important; padding-top: 0 !important; }
   .hero-bg-glow-1 {
     position: absolute; top: -180px; left: -120px;
     width: 700px; height: 700px; border-radius: 50%;
@@ -532,7 +534,7 @@
 </header>
 
 <!-- -- Hero -- -->
-<section class="hero-section">
+<section class="hero-section" style="margin-top:0;padding-top:0">
   <div class="hero-grid"></div>
   <div class="hero-bg-glow-1"></div>
   <div class="hero-bg-glow-2"></div>
