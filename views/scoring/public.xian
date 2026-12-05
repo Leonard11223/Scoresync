@@ -20,7 +20,6 @@
   </style>
 </head>
 <body class="min-h-screen" style="margin:0!important;padding:0!important;padding-top:0!important">
-
   <!-- Header -->
   <div class="text-center py-10 px-4" style="background:linear-gradient(135deg,#071a0e,#0a2a14,#0d1f2d)">
     <img src="/icon.png" alt="ScoreSync" class="w-16 h-16 rounded-full mx-auto mb-4 shadow-xl" style="border:3px solid rgba(16,185,129,0.5)"/>

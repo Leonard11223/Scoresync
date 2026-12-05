@@ -64,7 +64,6 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col" style="margin:0!important;padding:0!important;padding-top:0!important">
-
   <!-- Reload progress bar at very top -->
   <div class="fixed top-0 left-0 right-0 z-50 h-1" style="background:rgba(255,255,255,0.06)">
     <div id="reload-bar" class="h-full transition-none" style="width:100%;background:linear-gradient(90deg,#10b981,#34d399);transform-origin:left"></div>

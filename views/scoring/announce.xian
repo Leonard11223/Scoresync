@@ -160,7 +160,6 @@
   </style>
 </head>
 <body style="margin:0!important;padding:0!important;padding-top:0!important">
-
 <!-- Back to Results (screen only; hidden on print) -->
 <a href="/events/{{event.id}}/results" class="btn-sm btn-sm-gray no-print announce-back-btn" aria-label="Back to Results">
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>

@@ -493,8 +493,6 @@
 </style>
 
 <body class="flex flex-col min-h-screen" style="background:#0f1117;color:#e2e8f0">
-
-<!-- -- Navbar -- -->
 <header class="nav-bar">
   <div class="section-wrap">
     <div class="flex items-center justify-between h-16 gap-4">
