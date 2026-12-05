@@ -19,7 +19,7 @@
       radial-gradient(ellipse at 12% 20%, rgba(88,56,255,0.22) 0%, transparent 52%),
       radial-gradient(ellipse at 88% 78%, rgba(6,182,212,0.14) 0%, transparent 52%),
       radial-gradient(ellipse at 55%  5%, rgba(124,58,237,0.14) 0%, transparent 45%),
-      radial-gradient(ellipse at 5%  80%, rgba(99,102,241,0.09) 0%, transparent 45%),
+      radial-gradient(ellipse at 5%  80%, rgba(16,185,129,0.09) 0%, transparent 45%),
       radial-gradient(ellipse at 90% 15%, rgba(14,165,233,0.09) 0%, transparent 40%);
     animation: bgPulse 22s ease-in-out infinite alternate;
   }
@@ -89,7 +89,7 @@
   }
   .auth-tab:not(.active):hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.05); }
   .auth-tab.active {
-    background: linear-gradient(135deg, rgba(124,58,237,0.85), rgba(99,102,241,0.85));
+    background: linear-gradient(135deg, rgba(124,58,237,0.85), rgba(16,185,129,0.85));
     color: #fff;
     box-shadow: 0 4px 20px rgba(124,58,237,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
   }
@@ -114,7 +114,7 @@
   .auth-card::before {
     content: '';
     position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.6), rgba(99,102,241,0.6), rgba(6,182,212,0.4), transparent);
+    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.6), rgba(16,185,129,0.6), rgba(6,182,212,0.4), transparent);
     border-radius: 20px 20px 0 0;
   }
   @keyframes cardIn {
@@ -201,7 +201,7 @@
     margin-bottom: 6px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.25);
   }
-  .role-card-judge    .role-icon { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+  .role-card-judge    .role-icon { background: linear-gradient(135deg, #059669, #047857); }
   .role-card-tabulator .role-icon { background: linear-gradient(135deg, #c2410c, #f59e0b); }
   .role-card-organizer .role-icon { background: linear-gradient(135deg, #065f46, #10b981); }
   .role-title { font-size: 11px; font-weight: 700; color: #f1f5f9; margin-bottom: 3px; }
@@ -218,7 +218,7 @@
     width: 100%; height: 48px;
     border-radius: 14px; font-size: 14px; font-weight: 700;
     color: #fff; border: none; cursor: pointer;
-    background: linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #3b82f6 100%);
+    background: linear-gradient(135deg, #047857 0%, #10b981 55%, #34d399 100%);
     box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
     transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
     display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -564,7 +564,7 @@ window.addEventListener('pageshow', function() {
 (function(){
   var wrap=document.getElementById('auth-particles');
   if(!wrap)return;
-  var colors=['rgba(124,58,237,0.6)','rgba(99,102,241,0.5)','rgba(14,165,233,0.5)','rgba(167,139,250,0.45)','rgba(255,255,255,0.3)'];
+  var colors=['rgba(124,58,237,0.6)','rgba(16,185,129,0.5)','rgba(14,165,233,0.5)','rgba(167,139,250,0.45)','rgba(255,255,255,0.3)'];
   for(var i=0;i<28;i++){
     var p=document.createElement('div');
     p.className='auth-particle';

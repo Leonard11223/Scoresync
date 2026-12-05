@@ -64,10 +64,10 @@
     {{#each categories}}
     <div class="section-card">
       <!-- Category Header -->
-      <div class="section-header" style="background:rgba(99,102,241,0.06)">
+      <div class="section-header" style="background:rgba(16,185,129,0.06)">
         <div class="flex items-center gap-3">
           <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-black text-sm"
-            style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">{{order}}</div>
+            style="background:linear-gradient(135deg,#059669,#047857)">{{order}}</div>
           <div>
             <h2 style="color:var(--text-primary)">{{name}}</h2>
             <p class="text-xs mt-0.5" style="color:var(--text-muted)">{{criteria.length}} criteria — {{totalWeight}}% / 100%</p>
@@ -125,7 +125,7 @@
         {{#each criteria}}
         <div class="px-5 py-3 flex items-center gap-4">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0"
-            style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">{{weight}}<span style="font-size:9px">%</span></div>
+            style="background:linear-gradient(135deg,#064e3b,#047857)">{{weight}}<span style="font-size:9px">%</span></div>
           <div class="flex-1 min-w-0">
             <div class="font-semibold text-sm" style="color:var(--text-primary)">{{name}}</div>
             {{#if description}}<div class="text-xs" style="color:var(--text-muted)">{{description}}</div>{{/if}}
@@ -154,8 +154,8 @@
   </div>
   {{else}}
   <div class="section-card py-16 text-center animate-fadeup-1">
-    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(99,102,241,0.1)">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(16,185,129,0.1)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
     </div>
     <h3 class="font-bold text-sm mb-1" style="color:var(--text-primary)">No categories yet</h3>
     <p class="text-xs max-w-xs mx-auto" style="color:var(--text-muted)">Add categories like "Production Number", "Festival Headdress" etc. Each category has its own criteria set.</p>

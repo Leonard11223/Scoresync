@@ -10,7 +10,7 @@
     .dashboard-event-actions a,
     .dashboard-event-actions button { display:inline-flex; width:30px; min-width:30px; height:30px; min-height:30px !important; align-items:center; justify-content:center; flex:0 0 30px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.04); color:var(--text-muted); transition:all 0.15s ease; }
     .dashboard-event-actions a:hover,
-    .dashboard-event-actions button:hover { background:rgba(99,102,241,0.12); border-color:rgba(99,102,241,0.3); color:#a5b4fc; }
+    .dashboard-event-actions button:hover { background:rgba(16,185,129,0.12); border-color:rgba(16,185,129,0.3); color:#a5b4fc; }
     .dashboard-event-actions svg { width:12px; height:12px; flex-shrink:0; }
     @media (max-width:640px) {
       .dashboard-events-scroll { overflow-x:hidden !important; }
@@ -46,12 +46,12 @@
   {{#if error_msg}}<div class="alert-error animate-fadeup">{{error_msg}}</div>{{/if}}
 
   <!-- -- Header -- -->
-  <div style="background:linear-gradient(135deg,rgba(16,185,129,0.4),rgba(37,99,235,0.3),rgba(139,92,246,0.3));padding:1px;border-radius:1.25rem">
+  <div style="background:linear-gradient(135deg,rgba(16,185,129,0.4),rgba(16,185,129,0.3),rgba(139,92,246,0.3));padding:1px;border-radius:1.25rem">
     <div class="animate-fadeup rounded-2xl p-5 sm:p-6 relative overflow-hidden"
       style="background:linear-gradient(135deg,#071a0e 0%,#0a2a14 50%,#0d1f2d 100%);border:1px solid rgba(16,185,129,0.18)">
       <!-- subtle glow blobs -->
       <div class="absolute top-0 right-0 w-48 h-48 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(16,185,129,0.12) 0%,transparent 70%);transform:translate(30%,-30%)"></div>
-      <div class="absolute bottom-0 left-0 w-32 h-32 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(37,99,235,0.08) 0%,transparent 70%);transform:translate(-30%,30%)"></div>
+      <div class="absolute bottom-0 left-0 w-32 h-32 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(16,185,129,0.08) 0%,transparent 70%);transform:translate(-30%,30%)"></div>
 
       <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -118,19 +118,19 @@
 
     <!-- Active Users -->
     <div class="rounded-2xl p-4 sm:p-5 relative overflow-hidden"
-      style="background:var(--bg-card);border:1px solid var(--border);border-top:3px solid #3b82f6;transition:all 0.25s ease"
+      style="background:var(--bg-card);border:1px solid var(--border);border-top:3px solid #34d399;transition:all 0.25s ease"
       onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 30px rgba(0,0,0,0.3)'"
       onmouseout="this.style.transform='';this.style.boxShadow=''">
       <div class="flex items-center justify-between mb-3">
         <div class="w-9 h-9 rounded-xl flex items-center justify-center"
-          style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.2)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.2)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
       </div>
       <p class="kpi-number" style="color:var(--text-bright);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:2.5rem;font-weight:900;letter-spacing:-0.02em">{{totalUsers}}</p>
       <p class="text-xs font-semibold mt-1" style="color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Active Users</p>
-      <a href="/users" class="text-xs font-bold mt-2 inline-flex items-center gap-1" style="color:#60a5fa">
+      <a href="/users" class="text-xs font-bold mt-2 inline-flex items-center gap-1" style="color:#6ee7b7">
         Manage <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
     </div>
@@ -313,10 +313,10 @@
 
           <a href="/events" class="flex items-center gap-3 p-3 rounded-xl transition"
             style="border:1px solid transparent"
-            onmouseover="this.style.background='rgba(59,130,246,0.07)';this.style.borderColor='rgba(59,130,246,0.18)';this.querySelector('svg:last-child').style.transform='translateX(3px)';this.querySelector('.qa-icon').style.boxShadow='0 0 16px rgba(37,99,235,0.5)'"
+            onmouseover="this.style.background='rgba(52,211,153,0.07)';this.style.borderColor='rgba(52,211,153,0.18)';this.querySelector('svg:last-child').style.transform='translateX(3px)';this.querySelector('.qa-icon').style.boxShadow='0 0 16px rgba(16,185,129,0.5)'"
             onmouseout="this.style.background='';this.style.borderColor='transparent';this.querySelector('svg:last-child').style.transform='';this.querySelector('.qa-icon').style.boxShadow=''">
             <div class="qa-icon w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
-              style="background:linear-gradient(135deg,#1e3a8a,#2563eb);transition:box-shadow 0.2s ease">
+              style="background:linear-gradient(135deg,#064e3b,#10b981);transition:box-shadow 0.2s ease">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg>
             </div>
             <div class="flex-1">

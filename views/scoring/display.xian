@@ -18,7 +18,7 @@
     .rank-1 { background: linear-gradient(135deg,#92400e,#f59e0b,#fbbf24); }
     .rank-2 { background: linear-gradient(135deg,#374151,#6b7280,#9ca3af); }
     .rank-3 { background: linear-gradient(135deg,#7c2d12,#c2410c,#f97316); }
-    .rank-other { background: linear-gradient(135deg,#1e3a5f,#2563eb); }
+    .rank-other { background: linear-gradient(135deg,#1e3a5f,#10b981); }
     .score-bar { transition: width 1s cubic-bezier(0.4,0,0.2,1); }
     .gold-text { background: linear-gradient(90deg,#f59e0b,#fbbf24,#f59e0b); background-size:200%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation: shimmer 3s ease infinite; }
     .display-podium-layout { margin-bottom:1rem !important; }
@@ -175,7 +175,7 @@
     <div class="max-w-4xl mx-auto space-y-2">
       <div class="flex items-center justify-between px-1">
         <h2 class="text-sm font-extrabold text-white">All Participants by Rank</h2>
-        <span class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(59,130,246,0.12);color:#93c5fd">{{ranked.length}} participants</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(52,211,153,0.12);color:#93c5fd">{{ranked.length}} participants</span>
       </div>
       {{#each ranked}}
       <div class="display-rank-row flex items-center gap-4 px-5 py-3.5 rounded-2xl animate-in"
@@ -191,7 +191,7 @@
         {{#if photo}}
         <img src="{{photo}}" alt="{{name}}" class="w-10 h-10 rounded-xl object-cover flex-shrink-0 shadow" style="object-position:center top" loading="lazy"/>
         {{else}}
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style="background:linear-gradient(135deg,#1e3a8a,#2563eb)">{{number}}</div>
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style="background:linear-gradient(135deg,#064e3b,#10b981)">{{number}}</div>
         {{/if}}
 
         <!-- Name -->
@@ -210,7 +210,7 @@
           <div class="h-2 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.06)">
             <div class="h-full rounded-full score-bar
               {{#if (eq rank 1)}}{{else}}{{/if}}"
-              style="width:{{finalScoreDisplay}}%;background:{{#if (eq rank 1)}}linear-gradient(90deg,#f59e0b,#fbbf24){{else}}{{#if (eq rank 2)}}linear-gradient(90deg,#64748b,#94a3b8){{else}}{{#if (eq rank 3)}}linear-gradient(90deg,#c2410c,#f97316){{else}}linear-gradient(90deg,#1e40af,#3b82f6){{/if}}{{/if}}{{/if}}"></div>
+              style="width:{{finalScoreDisplay}}%;background:{{#if (eq rank 1)}}linear-gradient(90deg,#f59e0b,#fbbf24){{else}}{{#if (eq rank 2)}}linear-gradient(90deg,#64748b,#94a3b8){{else}}{{#if (eq rank 3)}}linear-gradient(90deg,#c2410c,#f97316){{else}}linear-gradient(90deg,#065f46,#34d399){{/if}}{{/if}}{{/if}}"></div>
           </div>
         </div>
 
