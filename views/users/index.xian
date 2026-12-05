@@ -58,23 +58,23 @@
   <!-- Stats -->
   <div class="users-stats-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 animate-fadeup-1">
     <div class="card-flat px-5 py-4 flex items-center gap-4">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#022c22,#064e3b)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#1e3a8a,#2563eb)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
       <div><p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Total</p><p class="text-2xl font-black text-slate-800">{{totalUsers}}</p></div>
     </div>
     <div class="card-flat px-5 py-4 flex items-center gap-4">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#022c22,#064e3b)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#1e3a8a,#2563eb)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
       <div><p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Admins</p><p class="text-2xl font-black text-blue-700">{{adminCount}}</p></div>
     </div>
     <div class="card-flat px-5 py-4 flex items-center gap-4">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#022c22,#064e3b)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
       <div><p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Judges</p><p class="text-2xl font-black text-purple-700">{{judgeCount}}</p></div>
     </div>
     <div class="card-flat px-5 py-4 flex items-center gap-4">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#a7f3d0,#d97706)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="m9 10 2 2 4-4"/></svg></div>
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#92400e,#d97706)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="m9 10 2 2 4-4"/></svg></div>
       <div><p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Tabulators</p><p class="text-2xl font-black text-amber-700">{{tabulatorCount}}</p></div>
     </div>
     <div class="card-flat px-5 py-4 flex items-center gap-4">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#6ee7b7,#f59e0b)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2z"/></svg></div>
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm" style="background:linear-gradient(135deg,#78350f,#f59e0b)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2z"/></svg></div>
       <div><p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Organizers</p><p class="text-2xl font-black text-yellow-600">{{organizerCount}}</p></div>
     </div>
   </div>
@@ -121,7 +121,7 @@
               <div class="flex items-center justify-end gap-2">
                 <form method="POST" action="/users/{{id}}/approve" class="inline">
     <input type="hidden" name="_csrf" value="{{csrfToken}}">
-                  <button type="submit" style="height:34px;padding:0 12px;font-size:0.75rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;min-height:unset;border-radius:999px;border:none;cursor:pointer;background:linear-gradient(135deg,#064e3b,#10b981);color:#fff">
+                  <button type="submit" style="height:34px;padding:0 12px;font-size:0.75rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;min-height:unset;border-radius:999px;border:none;cursor:pointer;background:linear-gradient(135deg,#047857,#10b981);color:#fff">
                     Approve
                   </button>
                 </form>
@@ -147,7 +147,7 @@
   <!-- Table -->
   <div class="section-card animate-fadeup-2">
     <div class="section-header">
-      <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>All Users</h2>
+      <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>All Users</h2>
       <button type="button" onclick="toggleAddUserModal()" class="btn-sm btn-sm-blue text-xs"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add User</button>
     </div>
     {{#if users.length}}
@@ -160,7 +160,7 @@
             <td>
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-black flex-shrink-0 shadow-sm"
-                  style="background:{{#if (eq role 'admin')}}linear-gradient(135deg,#022c22,#064e3b){{else}}{{#if (eq role 'judge')}}linear-gradient(135deg,#022c22,#064e3b){{else}}linear-gradient(135deg,#022c22,#064e3b){{/if}}{{/if}}">
+                  style="background:{{#if (eq role 'admin')}}linear-gradient(135deg,#1e3a8a,#2563eb){{else}}{{#if (eq role 'judge')}}linear-gradient(135deg,#4c1d95,#7c3aed){{else}}linear-gradient(135deg,#064e3b,#059669){{/if}}{{/if}}">
                   {{#if name}}{{name.[0]}}{{else}}U{{/if}}
                 </div>
                 <div>
@@ -179,7 +179,7 @@
             <td>
               {{#if (eq role 'admin')}}
               <!-- Admin role is protected &mdash; cannot be changed -->
-              <span class="text-xs font-bold px-3 py-1.5 rounded-lg" style="background:rgba(5,150,105,0.10);color:#34d399;border:1px solid rgba(5,150,105,0.2)">
+              <span class="text-xs font-bold px-3 py-1.5 rounded-lg" style="background:rgba(37,99,235,0.10);color:#93c5fd;border:1px solid rgba(37,99,235,0.2)">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;margin-right:4px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 Protected
               </span>
@@ -233,7 +233,7 @@
   style="background:rgba(0,0,0,0.7);backdrop-filter:blur(4px)">
   <div class="rounded-2xl shadow-2xl w-full max-w-md overflow-hidden"
     style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.1)">
-    <div class="p-5 flex items-center justify-between" style="background:linear-gradient(135deg,#022c22,#064e3b)">
+    <div class="p-5 flex items-center justify-between" style="background:linear-gradient(135deg,#1e3a8a,#1d4ed8)">
       <div class="flex items-center gap-2 text-white">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="19 8 19 14 22 11 16 11"/></svg>
         <h3 class="font-bold text-base">Add New User</h3>
@@ -344,7 +344,7 @@
       b.disabled = disabled;
       b.style.cssText = 'padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:' + (disabled ? 'not-allowed' : 'pointer') + ';border:1px solid;'
         + (active
-          ? 'background:rgba(16,185,129,0.2);color:#10b981;border-color:rgba(16,185,129,0.4)'
+          ? 'background:rgba(16,185,129,0.2);color:#34d399;border-color:rgba(16,185,129,0.4)'
           : 'background:rgba(255,255,255,0.04);color:var(--text-faint);border-color:rgba(255,255,255,0.1)');
       if (!disabled && !active) {
         b.addEventListener('mouseenter', function(){ b.style.background='rgba(255,255,255,0.08)'; });

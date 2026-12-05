@@ -110,8 +110,8 @@ hbs.registerHelper("json", (obj) => JSON.stringify(obj));
 
 // Theme → gradient mapping for event cards
 const THEME_GRADIENTS = {
-  blue:   "linear-gradient(135deg,#064e3b,#059669)",
-  purple: "linear-gradient(135deg,#064e3b,#059669)",
+  blue:   "linear-gradient(135deg,#1e3a8a,#2563eb)",
+  purple: "linear-gradient(135deg,#4c1d95,#7c3aed)",
   green:  "linear-gradient(135deg,#064e3b,#059669)",
   gold:   "linear-gradient(135deg,#92400e,#d97706)",
   rose:   "linear-gradient(135deg,#881337,#e11d48)",
@@ -122,7 +122,7 @@ hbs.registerHelper("themeGradient", (theme) =>
 );
 
 // Criteria colour by index (used in scoring pages)
-const CRITERIA_COLORS = ["#059669","#059669","#059669","#dc2626","#d97706","#0891b2","#be185d","#65a30d"];
+const CRITERIA_COLORS = ["#2563eb","#7c3aed","#059669","#dc2626","#d97706","#0891b2","#be185d","#65a30d"];
 hbs.registerHelper("criteriaColor", (idx) => CRITERIA_COLORS[Number(idx) % CRITERIA_COLORS.length]);
 hbs.registerHelper("lookup", (obj, key) => (obj && obj[key] !== undefined) ? obj[key] : 0);
 
@@ -186,9 +186,9 @@ app.use("/", router);
 app.use((req, res) => {
   res.status(404).send(`
     <div style="font-family:sans-serif;text-align:center;padding:80px;background:#0a0f1e;color:#e2e8f0;min-height:100vh">
-      <h1 style="font-size:4rem;color:#059669">404</h1>
+      <h1 style="font-size:4rem;color:#2563eb">404</h1>
       <p>Page not found.</p>
-      <a href="/" style="color:#059669">Go Home</a>
+      <a href="/" style="color:#2563eb">Go Home</a>
     </div>
   `);
 });
@@ -200,7 +200,7 @@ app.use((err, req, res, next) => {
     <div style="font-family:sans-serif;text-align:center;padding:80px;background:#0a0f1e;color:#e2e8f0;min-height:100vh">
       <h1 style="font-size:3rem;color:#ef4444">500 — Server Error</h1>
       <p style="color:#64748b">${process.env.NODE_ENV === 'development' ? err.message : 'Something went wrong. Please try again.'}</p>
-      <a href="/" style="color:#059669">Go Home</a>
+      <a href="/" style="color:#2563eb">Go Home</a>
     </div>
   `);
 });

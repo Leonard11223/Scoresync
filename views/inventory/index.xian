@@ -86,7 +86,7 @@
 
     <!-- Avg per Ticket -->
     <div class="card-flat p-5 relative overflow-hidden">
-      <div class="absolute inset-0 rounded-2xl pointer-events-none" style="background:linear-gradient(135deg,rgba(5,150,105,0.07),transparent)"></div>
+      <div class="absolute inset-0 rounded-2xl pointer-events-none" style="background:linear-gradient(135deg,rgba(99,102,241,0.07),transparent)"></div>
       <div class="relative">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -339,8 +339,8 @@
       </div>
       <!-- Live total -->
       <div class="flex items-center justify-between px-4 py-3 rounded-xl" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2)">
-        <span class="text-xs font-semibold" style="color:#34d399">Estimated Total</span>
-        <span id="add-total-preview" class="font-extrabold text-base" style="color:#34d399">&#8369;0.00</span>
+        <span class="text-xs font-semibold" style="color:#6ee7b7">Estimated Total</span>
+        <span id="add-total-preview" class="font-extrabold text-base" style="color:#6ee7b7">&#8369;0.00</span>
       </div>
       <div>
         <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5" style="color:var(--text-muted)">Attachment <span class="font-normal text-[10px] normal-case" style="color:var(--text-faint)">optional</span></label>
@@ -350,7 +350,7 @@
           onmouseover="this.style.background='rgba(16,185,129,0.1)'" onmouseout="this.style.background='rgba(16,185,129,0.06)'">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <div>
-            <div class="text-xs font-semibold" style="color:#34d399">Upload receipt / QR</div>
+            <div class="text-xs font-semibold" style="color:#6ee7b7">Upload receipt / QR</div>
             <div class="text-[10px]" style="color:var(--text-muted)">PNG/JPG  max 2MB</div>
           </div>
         </div>
@@ -430,9 +430,9 @@
 .preset-pill {
   padding:4px 10px; border-radius:999px; font-size:0.7rem; font-weight:700;
   cursor:pointer; transition:all 0.15s;
-  background:rgba(255,255,255,0.06); color:#a7f3d0; border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.06); color:#94a3b8; border:1px solid rgba(255,255,255,0.1);
 }
-.preset-pill:hover { background:rgba(16,185,129,0.12); color:#34d399; border-color:rgba(16,185,129,0.3); }
+.preset-pill:hover { background:rgba(16,185,129,0.12); color:#6ee7b7; border-color:rgba(16,185,129,0.3); }
 
   /* -- Mobile responsiveness (max-width: 640px) -- */
   @media (max-width: 640px) {
@@ -467,7 +467,7 @@ if (avgEl) {
 }
 
 /*  Colour palette  */
-const COLORS = ['#10b981','#f59e0b','#10b981','#ef4444','#10b981','#10b981','#ec4899','#14b8a6'];
+const COLORS = ['#10b981','#f59e0b','#6366f1','#ef4444','#3b82f6','#8b5cf6','#ec4899','#14b8a6'];
 
 /*  Bar chart  */
 const barCtx = document.getElementById('income-bar-chart');
@@ -491,9 +491,9 @@ if (barCtx && ITEMS.length) {
         callbacks: { label: ctx => ' ?' + ctx.parsed.y.toLocaleString('en-PH', {minimumFractionDigits:2}) }
       }},
       scales: {
-        x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#a7f3d0' } },
+        x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#94a3b8' } },
         y: { grid: { color: '#f1f5f9' }, ticks: {
-          font: { size: 11 }, color: '#a7f3d0',
+          font: { size: 11 }, color: '#94a3b8',
           callback: v => '\u20B1' + (v >= 1000 ? (v/1000).toFixed(0)+'K' : v)
         }},
       },
@@ -559,7 +559,7 @@ if (donutCtx && ITEMS.length) {
   el.innerHTML = `<svg width="100%" height="40" viewBox="0 0 ${vals.length*12+4} 40" preserveAspectRatio="none">
     ${vals.map((v,i) => {
       const h = Math.max(4, (v/max)*32);
-      const colors = ['#10b981','#f59e0b','#10b981'];
+      const colors = ['#10b981','#f59e0b','#6366f1'];
       return `<rect x="${i*12+2}" y="${40-h}" width="8" height="${h}" rx="2" fill="${colors[si]}55"/>`;
     }).join('')}
   </svg>`;

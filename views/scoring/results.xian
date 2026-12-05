@@ -47,26 +47,26 @@
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
           Back
         </a>
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg" style="background:linear-gradient(135deg,#022c22,#064e3b)">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg" style="background:linear-gradient(135deg,#1e3a8a,#2563eb)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         </div>
         <div class="min-w-0">
           <div class="font-extrabold text-sm truncate" style="color:var(--text-primary)">Official Results — {{event.name}}</div>
-          <span id="rt-live-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(16,185,129,0.15);color:#10b981;display:none">
-            <span id="rt-pulse-dot" class="w-1.5 h-1.5 rounded-full" style="background:#10b981;animation:rt-pulse 1.5s infinite"></span>
+          <span id="rt-live-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(16,185,129,0.15);color:#34d399;display:none">
+            <span id="rt-pulse-dot" class="w-1.5 h-1.5 rounded-full" style="background:#34d399;animation:rt-pulse 1.5s infinite"></span>
             LIVE
           </span>
           <style>@keyframes rt-pulse{0%,100%{opacity:1}50%{opacity:0.3}}</style>
           <div class="results-meta flex items-center gap-2 mt-0.5">
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(5,150,105,0.15);color:#10b981">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(37,99,235,0.15);color:#60a5fa">
               <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               {{judgeCount}} judges
             </span>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(124,58,237,0.15);color:#a7f3d0">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(124,58,237,0.15);color:#a78bfa">
               <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
               {{ranked.length}} participants
             </span>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(5,150,105,0.15);color:#10b981">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(5,150,105,0.15);color:#34d399">
               <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               {{criteria.length}} criteria
             </span>
@@ -84,7 +84,7 @@
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Export CSV
         </a>
-        <a href="/events/{{event.id}}/announce" class="btn-sm btn-sm-gold text-xs no-print">&#047857; Announce</a>
+        <a href="/events/{{event.id}}/announce" class="btn-sm btn-sm-gold text-xs no-print">&#127881; Announce</a>
         {{/if}}
         {{#if isOrganizer}}
         <a href="/events/{{event.id}}/report" class="btn-sm btn-sm-purple text-xs no-print">
@@ -95,7 +95,7 @@
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Export CSV
         </a>
-        <a href="/events/{{event.id}}/announce" class="btn-sm btn-sm-gold text-xs no-print">&#047857; Announce</a>
+        <a href="/events/{{event.id}}/announce" class="btn-sm btn-sm-gold text-xs no-print">&#127881; Announce</a>
         {{/if}}
         {{#if isTabulator}}
         <a href="/events/{{event.id}}/report" class="btn-sm btn-sm-purple text-xs no-print">
@@ -106,7 +106,7 @@
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Export CSV
         </a>
-        <a href="/events/{{event.id}}/announce" class="btn-sm btn-sm-gold text-xs no-print">&#047857; Announce</a>
+        <a href="/events/{{event.id}}/announce" class="btn-sm btn-sm-gold text-xs no-print">&#127881; Announce</a>
         <form method="POST" action="/events/{{event.id}}/lock" id="results-lock-form" class="no-print" style="display:contents" style="display:contents">
           <input type="hidden" name="_csrf" value="{{csrfToken}}">
           <button type="button" onclick="resultsLockConfirm()"
@@ -125,7 +125,7 @@
           <svg id="auto-reload-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           <span id="auto-reload-label">Auto: 15s</span>
         </button>
-        <button type="button" onclick="runResultsAiAnomaly()" id="results-ai-btn" class="btn-sm text-xs no-print flex-shrink-0" style="background:linear-gradient(135deg,#064e3b,#064e3b);color:white;border:none">
+        <button type="button" onclick="runResultsAiAnomaly()" id="results-ai-btn" class="btn-sm text-xs no-print flex-shrink-0" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:white;border:none">
           🤖 AI Check
         </button>
         {{/if}}
@@ -134,10 +134,10 @@
   </div>
 
   {{#if event.isEventSeries}}
-  <div class="mx-4 mt-3 rounded-xl px-4 py-3 flex items-center justify-between gap-3 no-print" style="background:rgba(5,150,105,0.08);border:1px solid rgba(5,150,105,0.3)">
+  <div class="mx-4 mt-3 rounded-xl px-4 py-3 flex items-center justify-between gap-3 no-print" style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.3)">
     <div>
-      <div class="text-sm font-bold" style="color:#a7f3d0">This is an Event Series</div>
-      <div class="text-xs" style="color:#34d399">View the combined overall results for all sub-events</div>
+      <div class="text-sm font-bold" style="color:#a5b4fc">This is an Event Series</div>
+      <div class="text-xs" style="color:#64748b">View the combined overall results for all sub-events</div>
     </div>
     <a href="/events/{{event.id}}/series-results" class="btn-sm btn-solid-indigo text-xs flex-shrink-0">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -156,15 +156,15 @@
   {{#if ranked.length}}
 
   <!-- -- Podium Hero -- -->
-  <div id="podium-container" class="fm-fade-up overflow-hidden rounded-2xl" style="background:linear-gradient(160deg,#022c22 0%,#022c22 50%,#022c22 100%);border:1px solid rgba(255,255,255,0.07);box-shadow:0 8px 48px rgba(0,0,0,0.6)">
+  <div id="podium-container" class="fm-fade-up overflow-hidden rounded-2xl" style="background:linear-gradient(160deg,#060d1f 0%,#0a1535 50%,#0d1e42 100%);border:1px solid rgba(255,255,255,0.07);box-shadow:0 8px 48px rgba(0,0,0,0.6)">
     <!-- Hero header -->
-    <div class="relative overflow-hidden px-6 pt-8 pb-6 text-center" style="background:linear-gradient(135deg,#022c22,#065f46,#022c22)">
+    <div class="relative overflow-hidden px-6 pt-8 pb-6 text-center" style="background:linear-gradient(135deg,#0c1e4a,#1a3a8c,#0c2060)">
       <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 0%,rgba(96,165,250,0.12) 0%,transparent 65%)"></div>
       <!-- Decorative stars -->
       <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div style="position:absolute;top:12px;left:8%;width:2px;height:2px;border-radius:50%;background:#10b981;opacity:.6"></div>
+        <div style="position:absolute;top:12px;left:8%;width:2px;height:2px;border-radius:50%;background:#60a5fa;opacity:.6"></div>
         <div style="position:absolute;top:24px;left:18%;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.3"></div>
-        <div style="position:absolute;top:8px;right:12%;width:2px;height:2px;border-radius:50%;background:#a7f3d0;opacity:.5"></div>
+        <div style="position:absolute;top:8px;right:12%;width:2px;height:2px;border-radius:50%;background:#a78bfa;opacity:.5"></div>
         <div style="position:absolute;top:32px;right:22%;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.25"></div>
         <div style="position:absolute;top:18px;left:40%;width:2px;height:2px;border-radius:50%;background:#fbbf24;opacity:.4"></div>
       </div>
@@ -186,20 +186,20 @@
         {{#each ranked}}{{#if (eq rank 2)}}
         <div class="flex-1 min-w-0 text-center max-w-[190px]" data-podium-rank="2">
           <div class="text-4xl mb-3 animate-fadeup-1" style="filter:drop-shadow(0 2px 8px rgba(148,163,184,0.4))">🥈</div>
-          <div class="rounded-2xl p-5 border transition-all hover:scale-[1.02]" style="border-color:rgba(148,163,184,0.25);background:linear-gradient(160deg,#065f46,#065f46);box-shadow:0 4px 24px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.05)">
+          <div class="rounded-2xl p-5 border transition-all hover:scale-[1.02]" style="border-color:rgba(148,163,184,0.25);background:linear-gradient(160deg,#1a2240,#1e2a4a);box-shadow:0 4px 24px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.05)">
             <div class="text-[9px] uppercase font-black tracking-[0.2em] mb-3" style="color:rgba(148,163,184,0.7)">2nd Place</div>
             <div class="w-16 h-16 rounded-full overflow-hidden mx-auto mb-3 shadow-xl" style="border:2px solid rgba(148,163,184,0.4);ring:4px solid rgba(148,163,184,0.1)">
               {{#if photo}}
               <img src="{{photo}}" alt="{{name}}" class="w-full h-full object-cover" style="object-position:center top" loading="lazy"/>
               {{else}}
-              <div class="w-full h-full flex items-center justify-center text-white text-sm font-extrabold" style="background:linear-gradient(135deg,#10b981,#a7f3d0)">{{number}}</div>
+              <div class="w-full h-full flex items-center justify-center text-white text-sm font-extrabold" style="background:linear-gradient(135deg,#475569,#94a3b8)">{{number}}</div>
               {{/if}}
             </div>
             <div class="font-extrabold text-sm leading-tight mb-1" style="color:#e2e8f0;overflow-wrap:anywhere">{{name}}</div>
             {{#if barangay}}<div class="text-[10px] mb-3" style="color:rgba(148,163,184,0.6)">Brgy. {{barangay}}</div>{{/if}}
-            <div class="text-2xl font-black leading-none mt-3" style="color:#a7f3d0"><span data-podium-score>{{finalScoreDisplay}}</span><span class="text-sm font-normal opacity-60">%</span></div>
+            <div class="text-2xl font-black leading-none mt-3" style="color:#94a3b8"><span data-podium-score>{{finalScoreDisplay}}</span><span class="text-sm font-normal opacity-60">%</span></div>
             <div class="mt-3 h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.07)">
-              <div class="h-full rounded-full transition-all duration-1000" style="width:{{finalScoreDisplay}}%;background:linear-gradient(90deg,#34d399,#a7f3d0)"></div>
+              <div class="h-full rounded-full transition-all duration-1000" style="width:{{finalScoreDisplay}}%;background:linear-gradient(90deg,#64748b,#94a3b8)"></div>
             </div>
           </div>
           <div class="mt-2 h-14 rounded-t-xl mx-6" style="background:linear-gradient(180deg,rgba(148,163,184,0.3),rgba(148,163,184,0.1))"></div>
@@ -210,7 +210,7 @@
         {{#each ranked}}{{#if (eq rank 1)}}
         <div class="flex-1 min-w-0 text-center max-w-[210px] -mt-8" data-podium-rank="1">
           <div class="text-5xl mb-3 animate-fadeup" style="filter:drop-shadow(0 4px 16px rgba(251,191,36,0.6))">🏆</div>
-          <div class="rounded-2xl p-5 border-2 border-yellow-400/40 transition-all hover:scale-[1.02]" style="background:linear-gradient(160deg,#2a1f05,#10b981,#2a1f05);box-shadow:0 8px 40px rgba(245,158,11,0.25),0 0 0 1px rgba(245,158,11,0.15),inset 0 1px 0 rgba(255,255,255,0.08)">
+          <div class="rounded-2xl p-5 border-2 border-yellow-400/40 transition-all hover:scale-[1.02]" style="background:linear-gradient(160deg,#2a1f05,#3d2a06,#2a1f05);box-shadow:0 8px 40px rgba(245,158,11,0.25),0 0 0 1px rgba(245,158,11,0.15),inset 0 1px 0 rgba(255,255,255,0.08)">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full mb-3" style="background:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.3)">
               <span class="text-[9px] text-yellow-400 uppercase font-black tracking-[0.18em]">Champion</span>
             </div>
@@ -218,7 +218,7 @@
               {{#if photo}}
               <img src="{{photo}}" alt="{{name}}" class="w-full h-full object-cover" style="object-position:center top" loading="lazy"/>
               {{else}}
-              <div class="w-full h-full flex items-center justify-center text-white text-lg font-extrabold" style="background:linear-gradient(135deg,#a7f3d0,#f59e0b)">{{number}}</div>
+              <div class="w-full h-full flex items-center justify-center text-white text-lg font-extrabold" style="background:linear-gradient(135deg,#92400e,#f59e0b)">{{number}}</div>
               {{/if}}
             </div>
             <div class="font-extrabold text-base leading-tight mb-1" style="color:#fef3c7;overflow-wrap:anywhere">{{name}}</div>
@@ -242,14 +242,14 @@
               {{#if photo}}
               <img src="{{photo}}" alt="{{name}}" class="w-full h-full object-cover" style="object-position:center top" loading="lazy"/>
               {{else}}
-              <div class="w-full h-full flex items-center justify-center text-white text-sm font-extrabold" style="background:linear-gradient(135deg,#6ee7b7,#f97316)">{{number}}</div>
+              <div class="w-full h-full flex items-center justify-center text-white text-sm font-extrabold" style="background:linear-gradient(135deg,#78350f,#f97316)">{{number}}</div>
               {{/if}}
             </div>
             <div class="font-extrabold text-sm leading-tight mb-1" style="color:#fed7aa;overflow-wrap:anywhere">{{name}}</div>
             {{#if barangay}}<div class="text-[10px] mb-3" style="color:rgba(205,127,50,0.6)">Brgy. {{barangay}}</div>{{/if}}
             <div class="text-2xl font-black mt-3 leading-none" style="color:#cd7f32"><span data-podium-score>{{finalScoreDisplay}}</span><span class="text-sm font-normal opacity-60">%</span></div>
             <div class="mt-3 h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.07)">
-              <div class="h-full rounded-full transition-all duration-1000" style="width:{{finalScoreDisplay}}%;background:linear-gradient(90deg,#a7f3d0,#f97316)"></div>
+              <div class="h-full rounded-full transition-all duration-1000" style="width:{{finalScoreDisplay}}%;background:linear-gradient(90deg,#92400e,#f97316)"></div>
             </div>
           </div>
           <div class="mt-2 h-8 rounded-t-xl mx-6" style="background:linear-gradient(180deg,rgba(205,127,50,0.3),rgba(205,127,50,0.08))"></div>
@@ -266,7 +266,7 @@
     <div class="px-5 py-3.5" style="border-bottom:1px solid rgba(255,255,255,0.06)">
       <h2 class="text-sm font-extrabold flex items-center gap-2" style="color:var(--text-primary)">
         <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:rgba(96,165,250,0.15)">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
         </span>
         Criteria Weight Distribution
       </h2>
@@ -288,7 +288,7 @@
     try { criteria = JSON.parse(raw.textContent); } catch(e) { return; }
     if (!criteria || !criteria.length) return;
 
-    var COLORS = ['#10b981','#10b981','#f59e0b','#a7f3d0','#f87171','#10b981'];
+    var COLORS = ['#60a5fa','#34d399','#f59e0b','#a78bfa','#f87171','#38bdf8'];
     var r = 70, cx = 100, cy = 100, circumference = 2 * Math.PI * r;
     var svg = document.getElementById('criteria-donut-svg');
     var legend = document.getElementById('criteria-donut-legend');
@@ -354,17 +354,17 @@
   <div id="standings-container" class="space-y-2 fm-reveal">
     <div class="flex items-center justify-between px-1 mb-3">
       <h3 class="font-extrabold text-sm flex items-center gap-2" style="color:var(--text-primary)">
-        <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:rgba(5,150,105,0.18)">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:rgba(37,99,235,0.18)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         </span>
         All Participants by Rank
       </h3>
-      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold" style="background:rgba(5,150,105,0.12);color:#10b981;border:1px solid rgba(5,150,105,0.2)">{{ranked.length}} participants</span>
+      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold" style="background:rgba(37,99,235,0.12);color:#60a5fa;border:1px solid rgba(37,99,235,0.2)">{{ranked.length}} participants</span>
     </div>
 
     {{#each ranked}}
     <div data-contestant-card="1" class="overflow-hidden fm-hover"
-      style="border-radius:14px;background:linear-gradient(135deg,#022c22,#111827);border:1px solid rgba(255,255,255,0.07);box-shadow:0 2px 12px rgba(0,0,0,0.3);
+      style="border-radius:14px;background:linear-gradient(135deg,#0d1526,#111827);border:1px solid rgba(255,255,255,0.07);box-shadow:0 2px 12px rgba(0,0,0,0.3);
       {{#if (eq rank 1)}}border-color:rgba(245,158,11,0.35);box-shadow:0 4px 20px rgba(245,158,11,0.12);{{/if}}
       {{#if (eq rank 2)}}border-color:rgba(148,163,184,0.25);{{/if}}
       {{#if (eq rank 3)}}border-color:rgba(205,127,50,0.25);{{/if}}
@@ -375,19 +375,19 @@
 
         <!-- Rank badge -->
         <div class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-black text-sm shadow"
-          style="{{#if (eq rank 1)}}background:linear-gradient(135deg,#a7f3d0,#f59e0b);color:#fff{{else}}{{#if (eq rank 2)}}background:linear-gradient(135deg,#10b981,#a7f3d0);color:#fff{{else}}{{#if (eq rank 3)}}background:linear-gradient(135deg,#6ee7b7,#f97316);color:#fff{{else}}background:rgba(255,255,255,0.06);color:#34d399;border:1px solid rgba(255,255,255,0.1){{/if}}{{/if}}{{/if}}">
+          style="{{#if (eq rank 1)}}background:linear-gradient(135deg,#92400e,#f59e0b);color:#fff{{else}}{{#if (eq rank 2)}}background:linear-gradient(135deg,#334155,#94a3b8);color:#fff{{else}}{{#if (eq rank 3)}}background:linear-gradient(135deg,#78350f,#f97316);color:#fff{{else}}background:rgba(255,255,255,0.06);color:#64748b;border:1px solid rgba(255,255,255,0.1){{/if}}{{/if}}{{/if}}">
           {{rank}}
         </div>
 
         <!-- Contestant number -->
-        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0" style="background:linear-gradient(135deg,#022c22,#064e3b);box-shadow:0 2px 8px rgba(5,150,105,0.3)">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);box-shadow:0 2px 8px rgba(37,99,235,0.3)">
           {{number}}
         </div>
 
         <!-- Name + breakdown -->
         <div class="results-standing-name flex-1 min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <div class="font-extrabold text-sm leading-tight {{#if eliminated}}line-through{{/if}}" style="color:{{#if eliminated}}#a7f3d0{{else}}var(--text-primary){{/if}}">{{name}}</div>
+            <div class="font-extrabold text-sm leading-tight {{#if eliminated}}line-through{{/if}}" style="color:{{#if eliminated}}#94a3b8{{else}}var(--text-primary){{/if}}">{{name}}</div>
             {{#if eliminated}}
             <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-black tracking-wider" style="background:rgba(220,38,38,0.2);color:#f87171;border:1px solid rgba(220,38,38,0.35)">
               <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -408,9 +408,9 @@
           {{#if @root.isMultiCategory}}
           <div class="flex gap-1.5 mt-2 flex-wrap">
             {{#each categoryScores}}
-            <div class="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(5,150,105,0.1);border:1px solid rgba(5,150,105,0.2)">
-              <span style="color:#a7f3d0">{{categoryName}}</span>
-              <span style="color:#a7f3d0;font-weight:800">{{score}}%</span>
+            <div class="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2)">
+              <span style="color:#94a3b8">{{categoryName}}</span>
+              <span style="color:#c7d2fe;font-weight:800">{{score}}%</span>
             </div>
             {{/each}}
           </div>
@@ -443,7 +443,7 @@
       <!-- Score bar -->
       <div class="h-0.5" style="background:rgba(255,255,255,0.04)">
         <div class="h-full transition-all duration-1000"
-          style="width:{{finalScoreDisplay}}%;background:{{#if (eq rank 1)}}linear-gradient(90deg,#d97706,#fbbf24){{else}}{{#if (eq rank 2)}}linear-gradient(90deg,#10b981,#a7f3d0){{else}}{{#if (eq rank 3)}}linear-gradient(90deg,#c2410c,#fb923c){{else}}linear-gradient(90deg,#064e3b,#10b981){{/if}}{{/if}}{{/if}}">
+          style="width:{{finalScoreDisplay}}%;background:{{#if (eq rank 1)}}linear-gradient(90deg,#d97706,#fbbf24){{else}}{{#if (eq rank 2)}}linear-gradient(90deg,#475569,#94a3b8){{else}}{{#if (eq rank 3)}}linear-gradient(90deg,#c2410c,#fb923c){{else}}linear-gradient(90deg,#1d4ed8,#60a5fa){{/if}}{{/if}}{{/if}}">
         </div>
       </div>
 
@@ -455,14 +455,14 @@
   <div class="section-card fm-reveal print-tabulation-sheet" style="border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.07)">
     <div class="section-header no-print flex items-center justify-between px-5 py-4" style="background:linear-gradient(135deg,rgba(13,20,36,0.9),rgba(17,24,39,0.9));border-bottom:1px solid rgba(255,255,255,0.07)">
       <h2 class="flex items-center gap-2 font-extrabold text-sm" style="color:var(--text-primary)">
-        <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:rgba(16,185,129,0.18)">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:rgba(59,130,246,0.18)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
         </span>
         Official Tabulation Sheet
       </h2>
       <div class="flex items-center gap-2">
-        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold" style="background:rgba(5,150,105,0.12);color:#10b981;border:1px solid rgba(5,150,105,0.18)">{{event.name}}</span>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold no-print" style="background:rgba(124,58,237,0.12);color:#a7f3d0;border:1px solid rgba(124,58,237,0.18)">{{judgeCount}} judge(s)</span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold" style="background:rgba(37,99,235,0.12);color:#60a5fa;border:1px solid rgba(37,99,235,0.18)">{{event.name}}</span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold no-print" style="background:rgba(124,58,237,0.12);color:#a78bfa;border:1px solid rgba(124,58,237,0.18)">{{judgeCount}} judge(s)</span>
       </div>
     </div>
     <div class="tabulation-note no-print">
@@ -485,27 +485,27 @@
       <caption class="sr-only">Official standings with each criterion's average score, weighted contribution, final score, and gap to first place.</caption>
       <thead>
         <tr>
-          <th scope="col" class="tabulation-sticky-rank text-center" style="color:#a7f3d0;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Rank</th>
-          <th scope="col" class="tabulation-sticky-number" style="color:#a7f3d0;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">No.</th>
-          <th scope="col" class="tabulation-sticky-contestant" style="color:#a7f3d0;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Contestant</th>
-          <th scope="col" class="hidden sm:table-cell" style="color:#a7f3d0;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Barangay</th>
+          <th scope="col" class="tabulation-sticky-rank text-center" style="color:#94a3b8;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Rank</th>
+          <th scope="col" class="tabulation-sticky-number" style="color:#94a3b8;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">No.</th>
+          <th scope="col" class="tabulation-sticky-contestant" style="color:#94a3b8;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Contestant</th>
+          <th scope="col" class="hidden sm:table-cell" style="color:#94a3b8;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Barangay</th>
           {{#if @root.isMultiCategory}}
           {{#each @root.categoryGroups}}
           <th scope="col" class="text-center text-xs px-3 print-criterion-col">
             <div class="font-bold" style="color:#e2e8f0">{{name}}</div>
-            <div class="font-normal text-[10px] mt-0.5" style="color:#34d399">Category Score</div>
+            <div class="font-normal text-[10px] mt-0.5" style="color:#64748b">Category Score</div>
           </th>
           {{/each}}
           {{else}}
           {{#each criteria}}
           <th scope="col" class="text-center text-xs px-3 print-criterion-col">
             <div class="font-bold" style="color:#e2e8f0">{{name}}</div>
-            <div class="font-normal text-[10px] mt-0.5" style="color:#34d399">{{weight}}% &bull; max {{maxScore}}</div>
+            <div class="font-normal text-[10px] mt-0.5" style="color:#64748b">{{weight}}% &bull; max {{maxScore}}</div>
           </th>
           {{/each}}
           {{/if}}
-          <th scope="col" class="text-center font-extrabold print-final-score" style="color:#10b981;font-size:11px">Final Score</th>
-          <th scope="col" class="text-center text-xs no-print" style="color:#34d399">Gap to 1st</th>
+          <th scope="col" class="text-center font-extrabold print-final-score" style="color:#60a5fa;font-size:11px">Final Score</th>
+          <th scope="col" class="text-center text-xs no-print" style="color:#64748b">Gap to 1st</th>
         </tr>
       </thead>
       <tbody>
@@ -513,13 +513,13 @@
         <tr data-contestant-id="{{id}}" style="{{#if (eq rank 1)}}background:rgba(217,119,6,0.07){{else}}{{#if (eq rank 2)}}background:rgba(100,116,139,0.04){{/if}}{{/if}}{{#if eliminated}};opacity:0.6{{/if}}">
           <td class="text-center tabulation-sticky-rank">
             <span data-rank-cell class="inline-flex items-center justify-center w-8 h-8 rounded-full text-xs font-black"
-              style="{{#if (eq rank 1)}}background:linear-gradient(135deg,#a7f3d0,#f59e0b);color:#fff{{else}}{{#if (eq rank 2)}}background:linear-gradient(135deg,#10b981,#a7f3d0);color:#fff{{else}}{{#if (eq rank 3)}}background:linear-gradient(135deg,#6ee7b7,#f97316);color:#fff{{else}}background:rgba(255,255,255,0.06);color:#34d399{{/if}}{{/if}}{{/if}}">
+              style="{{#if (eq rank 1)}}background:linear-gradient(135deg,#92400e,#f59e0b);color:#fff{{else}}{{#if (eq rank 2)}}background:linear-gradient(135deg,#334155,#94a3b8);color:#fff{{else}}{{#if (eq rank 3)}}background:linear-gradient(135deg,#78350f,#f97316);color:#fff{{else}}background:rgba(255,255,255,0.06);color:#64748b{{/if}}{{/if}}{{/if}}">
               #{{rank}}
             </span>
           </td>
-          <td class="font-mono text-xs text-center tabulation-sticky-number" style="color:#34d399">{{number}}</td>
+          <td class="font-mono text-xs text-center tabulation-sticky-number" style="color:#64748b">{{number}}</td>
           <td class="tabulation-sticky-contestant">
-            <div class="font-extrabold text-sm {{#if eliminated}}line-through{{/if}}" style="color:{{#if eliminated}}#34d399{{else}}var(--text-primary){{/if}}">{{name}}</div>
+            <div class="font-extrabold text-sm {{#if eliminated}}line-through{{/if}}" style="color:{{#if eliminated}}#64748b{{else}}var(--text-primary){{/if}}">{{name}}</div>
             {{#if eliminated}}
             <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-black tracking-wider" style="background:rgba(220,38,38,0.18);color:#f87171;border:1px solid rgba(220,38,38,0.3)">ELIMINATED</span>
             {{/if}}
@@ -537,7 +537,7 @@
           {{#if @root.isMultiCategory}}
           {{#each categoryScores}}
           <td class="text-center px-3 print-criterion-col">
-            <div class="font-extrabold text-base" style="color:#10b981">{{score}}%</div>
+            <div class="font-extrabold text-base" style="color:#60a5fa">{{score}}%</div>
           </td>
           {{/each}}
           {{else}}
@@ -559,7 +559,7 @@
           </td>
           <td class="text-center no-print">
             {{#if (eq rank 1)}}
-            <span class="text-[10px] font-bold" style="color:#34d399">-</span>
+            <span class="text-[10px] font-bold" style="color:#64748b">-</span>
             {{else}}
             <span class="text-[11px] font-bold" style="color:rgba(239,68,68,0.75)">-{{gapToFirst}}%</span>
             {{/if}}
@@ -573,15 +573,15 @@
 
   <!-- -- Judge Scoring Progress -- -->
   {{#if ranked.length}}
-  <div class="animate-fadeup-2 no-print overflow-hidden" style="border-radius:16px;background:linear-gradient(135deg,#022c22,#111827);border:1px solid rgba(255,255,255,0.07);box-shadow:0 2px 16px rgba(0,0,0,0.3)">
+  <div class="animate-fadeup-2 no-print overflow-hidden" style="border-radius:16px;background:linear-gradient(135deg,#0d1526,#111827);border:1px solid rgba(255,255,255,0.07);box-shadow:0 2px 16px rgba(0,0,0,0.3)">
     <div class="flex items-center justify-between px-5 py-4" style="border-bottom:1px solid rgba(255,255,255,0.06)">
       <h2 class="flex items-center gap-2 font-extrabold text-sm" style="color:var(--text-primary)">
         <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,0.18)">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </span>
         Judge Scoring Progress
       </h2>
-      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold" style="background:rgba(124,58,237,0.12);color:#a7f3d0;border:1px solid rgba(124,58,237,0.2)">
+      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold" style="background:rgba(124,58,237,0.12);color:#a78bfa;border:1px solid rgba(124,58,237,0.2)">
         <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping inline-block"></span>
         Live
       </span>
@@ -595,11 +595,11 @@
         <div class="flex-1 min-w-0">
           <div class="flex items-center justify-between mb-1.5">
             <span class="font-bold text-sm" style="color:var(--text-primary)">{{alias}}</span>
-            <span class="text-[10px] font-bold" style="color:#a7f3d0">{{completionPct}}%</span>
+            <span class="text-[10px] font-bold" style="color:#a78bfa">{{completionPct}}%</span>
           </div>
           <div class="flex items-center gap-2">
             <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.07)">
-              <div class="h-full rounded-full transition-all" style="width:{{completionPct}}%;background:linear-gradient(90deg,#064e3b,#a7f3d0)"></div>
+              <div class="h-full rounded-full transition-all" style="width:{{completionPct}}%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></div>
             </div>
             <span class="text-[10px]" style="color:var(--text-muted)">{{scoredCount}}/{{totalContestants}}</span>
           </div>
@@ -636,7 +636,7 @@
               name.textContent = j.alias || ('Judge ' + (idx + 1));
               const pctLabel = document.createElement('span');
               pctLabel.className = 'text-[10px] font-bold';
-              pctLabel.style.color = '#a7f3d0';
+              pctLabel.style.color = '#a78bfa';
               pctLabel.textContent = pct + '%';
               topRow.appendChild(name); topRow.appendChild(pctLabel);
               const barRow = document.createElement('div');
@@ -646,11 +646,11 @@
               barWrap.style.background = 'rgba(255,255,255,0.07)';
               const bar = document.createElement('div');
               bar.className = 'h-full rounded-full transition-all';
-              bar.style.cssText = 'width:' + pct + '%;background:linear-gradient(90deg,#064e3b,#a7f3d0)';
+              bar.style.cssText = 'width:' + pct + '%;background:linear-gradient(90deg,#6d28d9,#a78bfa)';
               barWrap.appendChild(bar);
               const sub = document.createElement('span');
               sub.className = 'text-[10px]';
-              sub.style.color = '#34d399';
+              sub.style.color = '#64748b';
               sub.textContent = j.scoredCount + '/' + j.totalContestants;
               barRow.appendChild(barWrap); barRow.appendChild(sub);
               info.appendChild(topRow); info.appendChild(barRow);
@@ -672,7 +672,7 @@
 
   <!-- -- People's Choice -- -->
   {{#if totalAudienceVotes}}
-  <div class="animate-fadeup-2 no-print overflow-hidden" style="border-radius:16px;background:linear-gradient(135deg,#022c22,#111827);border:1px solid rgba(255,255,255,0.07);box-shadow:0 2px 16px rgba(0,0,0,0.3)">
+  <div class="animate-fadeup-2 no-print overflow-hidden" style="border-radius:16px;background:linear-gradient(135deg,#0d1526,#111827);border:1px solid rgba(255,255,255,0.07);box-shadow:0 2px 16px rgba(0,0,0,0.3)">
     <div class="flex items-center justify-between px-5 py-4" style="border-bottom:1px solid rgba(255,255,255,0.06)">
       <h2 class="flex items-center gap-2 font-extrabold text-sm" style="color:var(--text-primary)">
         <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:rgba(225,29,72,0.15)">
@@ -681,12 +681,12 @@
         People's Choice
         <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold" style="background:rgba(225,29,72,0.15);color:#fb7185;border:1px solid rgba(225,29,72,0.2)">Audience Vote</span>
       </h2>
-      <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold" style="background:rgba(255,255,255,0.06);color:#a7f3d0;border:1px solid rgba(255,255,255,0.08)">{{totalAudienceVotes}} votes</span>
+      <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold" style="background:rgba(255,255,255,0.06);color:#94a3b8;border:1px solid rgba(255,255,255,0.08)">{{totalAudienceVotes}} votes</span>
     </div>
     <div class="px-5 py-4 space-y-3">
       {{#each ranked}}
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0" style="background:linear-gradient(135deg,#6ee7b7,#e11d48);box-shadow:0 2px 8px rgba(225,29,72,0.3)">{{number}}</div>
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0" style="background:linear-gradient(135deg,#881337,#e11d48);box-shadow:0 2px 8px rgba(225,29,72,0.3)">{{number}}</div>
         <div class="flex-1 min-w-0">
           <div class="flex items-center justify-between mb-1.5">
             <span class="font-bold text-sm truncate" style="color:var(--text-primary)">{{name}}</span>
@@ -704,15 +704,15 @@
 
   <!-- -- Per-Judge Breakdown -- -->
   {{#if judgeBreakdown.length}}
-  <div class="animate-fadeup-2 no-print overflow-hidden" style="border-radius:16px;background:linear-gradient(135deg,#022c22,#111827);border:1px solid rgba(255,255,255,0.07);box-shadow:0 2px 16px rgba(0,0,0,0.3)">
+  <div class="animate-fadeup-2 no-print overflow-hidden" style="border-radius:16px;background:linear-gradient(135deg,#0d1526,#111827);border:1px solid rgba(255,255,255,0.07);box-shadow:0 2px 16px rgba(0,0,0,0.3)">
     <div class="flex items-center justify-between px-5 py-4" style="border-bottom:1px solid rgba(255,255,255,0.06)">
       <h2 class="flex items-center gap-2 font-extrabold text-sm" style="color:var(--text-primary)">
         <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:rgba(124,58,237,0.18)">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </span>
         Judge Breakdown
       </h2>
-      <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold" style="background:rgba(124,58,237,0.12);color:#a7f3d0;border:1px solid rgba(124,58,237,0.18)">{{judgeCount}} judges</span>
+      <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold" style="background:rgba(124,58,237,0.12);color:#a78bfa;border:1px solid rgba(124,58,237,0.18)">{{judgeCount}} judges</span>
     </div>
     {{#each judgeBreakdown}}
     <div class="px-5 py-4" style="border-top:1px solid rgba(255,255,255,0.05)">
@@ -728,9 +728,9 @@
         </div>
         <div>
           <div class="h-1.5 rounded-full w-24 overflow-hidden" style="background:rgba(255,255,255,0.07)">
-            <div class="h-full rounded-full transition-all" style="width:{{completionPct}}%;background:linear-gradient(90deg,#064e3b,#a7f3d0)"></div>
+            <div class="h-full rounded-full transition-all" style="width:{{completionPct}}%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></div>
           </div>
-          <div class="text-[10px] font-bold text-right mt-0.5" style="color:#a7f3d0">{{completionPct}}%</div>
+          <div class="text-[10px] font-bold text-right mt-0.5" style="color:#a78bfa">{{completionPct}}%</div>
         </div>
       </div>
       <div class="flex flex-wrap gap-2">
@@ -738,7 +738,7 @@
         <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)">
           <span class="font-bold" style="color:var(--text-primary)">{{contestantName}}</span>
           <span style="color:var(--text-faint)">&bull;</span>
-          <span class="font-extrabold" style="color:#a7f3d0">{{score}}%</span>
+          <span class="font-extrabold" style="color:#a78bfa">{{score}}%</span>
         </div>
         {{/each}}
       </div>
@@ -750,9 +750,9 @@
   {{else}}
   <!-- -- No Scores Yet -- -->
   <div class="animate-fadeup-1 overflow-hidden" style="border-radius:16px;border:1px solid rgba(255,255,255,0.07)">
-    <div class="px-6 py-20 text-center" style="background:linear-gradient(135deg,#022c22,#111827)">
-      <div class="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg" style="background:linear-gradient(135deg,#022c22,#065f46)">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    <div class="px-6 py-20 text-center" style="background:linear-gradient(135deg,#0d1526,#111827)">
+      <div class="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg" style="background:linear-gradient(135deg,#1e3a8a,#1e2d5a)">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
       </div>
       <h3 class="font-extrabold text-lg mb-2" style="color:var(--text-primary)">No scores yet</h3>
       <p class="text-sm max-w-xs mx-auto" style="color:var(--text-muted)">Judges need to submit scores before results can be displayed here.</p>
@@ -788,7 +788,7 @@
         <tr>
           <th style="width:40px">#</th>
           <th>Contestant</th>
-          <th style="background:rgba(16,185,129,0.1);color:#10b981">Average</th>
+          <th style="background:rgba(16,185,129,0.1);color:#34d399">Average</th>
         </tr>
       </thead>
       <tbody id="judge-comparison-tbody">
@@ -834,7 +834,7 @@
     var avgTd = document.createElement('td');
     avgTd.textContent = c.avg.toFixed(2);
     avgTd.style.fontWeight = '700';
-    avgTd.style.color = '#10b981';
+    avgTd.style.color = '#34d399';
     tr.appendChild(avgTd);
     tbody.appendChild(tr);
   });
@@ -853,12 +853,12 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 20px;
-  color: #34d399;
+  color: #64748b;
   font-size: 11px;
   border-bottom: 1px solid rgba(255,255,255,0.05);
   background: rgba(0,0,0,0.2);
 }
-.tabulation-scroll-hint { color: #10b981; }
+.tabulation-scroll-hint { color: #60a5fa; }
 .tabulation-scroll {
   max-width: 100%;
   overflow-x: auto;
@@ -874,7 +874,7 @@
   position: sticky;
   top: 0;
   z-index: 3;
-  background: #022c22;
+  background: #0a1020;
   padding: 10px 12px;
   border-bottom: 1px solid rgba(255,255,255,0.07);
 }
@@ -916,7 +916,7 @@
 .tabulation-table thead .tabulation-sticky-number,
 .tabulation-table thead .tabulation-sticky-contestant { z-index: 4; }
 .tabulation-unit {
-  color: #34d399;
+  color: #64748b;
   font-size: 9px;
   font-weight: 500;
 }
@@ -925,8 +925,8 @@
   min-width: 76px;
   padding: 5px 10px;
   border-radius: 10px;
-  background: rgba(5,150,105,0.08);
-  border: 1px solid rgba(5,150,105,0.15);
+  background: rgba(37,99,235,0.08);
+  border: 1px solid rgba(37,99,235,0.15);
 }
 
 /* -- Mobile -- */
@@ -1001,10 +1001,10 @@
     page-break-inside: avoid; margin-bottom: 12px !important;
   }
   h1, h2, h3, h4, .font-extrabold, .font-black, .font-bold { color: #111 !important; }
-  p, span, td, th, div { color: #10b981 !important; }
+  p, span, td, th, div { color: #334155 !important; }
   table { width: 100% !important; border-collapse: collapse !important; }
-  th { background: #f1f5f9 !important; color: #10b981 !important; font-size: 10px !important; padding: 6px 10px !important; border: 1px solid #e2e8f0 !important; }
-  td { padding: 6px 10px !important; border: 1px solid #f1f5f9 !important; color: #10b981 !important; font-size: 11px !important; }
+  th { background: #f1f5f9 !important; color: #334155 !important; font-size: 10px !important; padding: 6px 10px !important; border: 1px solid #e2e8f0 !important; }
+  td { padding: 6px 10px !important; border: 1px solid #f1f5f9 !important; color: #334155 !important; font-size: 11px !important; }
   tbody tr:nth-child(even) { background: #f8fafc !important; }
   .animate-fadeup { display: none !important; }
   .animate-fadeup-1, .animate-fadeup-2, .animate-fadeup-3 { display: block !important; }
@@ -1022,9 +1022,9 @@
   .data-table th:nth-child(4), .data-table td:nth-child(4) { width: 12% !important; }
   .data-table .print-final-score { width: 9% !important; }
   .data-table tbody tr { page-break-inside: avoid; break-inside: avoid; }
-  .print-show { display: block !important; border-bottom: 2px solid #022c22; padding-bottom: 16px; margin-bottom: 16px; }
-  .print-show h2 { font-size: 18px !important; font-weight: 900 !important; color: #022c22 !important; text-align: center !important; }
-  .print-show p { font-size: 11px !important; color: #34d399 !important; text-align: center !important; }
+  .print-show { display: block !important; border-bottom: 2px solid #1e3a8a; padding-bottom: 16px; margin-bottom: 16px; }
+  .print-show h2 { font-size: 18px !important; font-weight: 900 !important; color: #1e3a8a !important; text-align: center !important; }
+  .print-show p { font-size: 11px !important; color: #64748b !important; text-align: center !important; }
   .section-header { background: #f8fafc !important; border-bottom: 1px solid #e2e8f0 !important; padding: 8px 16px !important; }
   .tabulation-score { background: transparent !important; border: none !important; }
 }
@@ -1125,7 +1125,7 @@
 
   /* Restore table header bg */
   .print-rank-table th {
-    background: #022c22 !important;
+    background: #1e3a8a !important;
     color: #fff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -1153,7 +1153,7 @@
     font-size: 12px;
   }
   .print-rank-table th {
-    background: #022c22;
+    background: #1e3a8a;
     color: #fff;
     padding: 8px 10px;
     text-align: left;
@@ -1172,11 +1172,11 @@
   .print-rank-table .print-rank-num {
     font-weight: 900;
     font-size: 14px;
-    color: #022c22;
+    color: #1e3a8a;
   }
   .print-rank-table .print-score {
     font-weight: 800;
-    color: #022c22;
+    color: #1e3a8a;
   }
   .print-rank-table .print-footer {
     margin-top: 16px;
@@ -1310,7 +1310,7 @@ function resultsLockConfirm() {
     if(on){
       btn.style.background = 'rgba(20,184,166,0.3)';
       btn.style.borderColor = 'rgba(20,184,166,0.6)';
-      btn.style.color = '#34d399';
+      btn.style.color = '#5eead4';
       icon.style.animation = 'spin 1.5s linear infinite';
       startCountdown();
     } else {
@@ -1426,8 +1426,8 @@ function showAiModal(data, eventName) {
         + '<span style="font-weight:800;color:#e2e8f0;font-size:12px">' + a.judge + ' — ' + a.criteria + '</span>'
         + '<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(239,68,68,0.15);color:' + sc + '">' + (a.severity||'medium').toUpperCase() + '</span>'
         + '</div>'
-        + '<div style="font-size:11px;color:#a7f3d0">Score: <strong style="color:#f1f5f9">' + a.score + '</strong> vs avg: <strong style="color:#f1f5f9">' + (typeof a.average === 'number' ? a.average.toFixed(1) : a.average) + '</strong></div>'
-        + (a.note ? '<div style="font-size:11px;color:#34d399;margin-top:3px">' + a.note + '</div>' : '')
+        + '<div style="font-size:11px;color:#94a3b8">Score: <strong style="color:#f1f5f9">' + a.score + '</strong> vs avg: <strong style="color:#f1f5f9">' + (typeof a.average === 'number' ? a.average.toFixed(1) : a.average) + '</strong></div>'
+        + (a.note ? '<div style="font-size:11px;color:#64748b;margin-top:3px">' + a.note + '</div>' : '')
         + '</div>';
     });
     anomalyHtml += '</div>';
@@ -1435,17 +1435,17 @@ function showAiModal(data, eventName) {
   var modal = document.createElement('div');
   modal.id = 'ai-results-modal';
   modal.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px';
-  modal.innerHTML = '<div style="max-width:500px;width:100%;background:linear-gradient(145deg,#022c22,#111827);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,0.6);max-height:80vh;overflow-y:auto">'
+  modal.innerHTML = '<div style="max-width:500px;width:100%;background:linear-gradient(145deg,#0d1424,#111827);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,0.6);max-height:80vh;overflow-y:auto">'
     + '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">'
-    + '<div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#064e3b,#064e3b);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🤖</div>'
+    + '<div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🤖</div>'
     + '<div><div style="font-weight:900;font-size:15px;color:#f1f5f9">AI Score Anomaly Analysis</div>'
-    + '<div style="font-size:11px;color:#34d399">Powered by Gemini AI • ' + eventName + '</div></div></div>'
+    + '<div style="font-size:11px;color:#64748b">Powered by Gemini AI • ' + eventName + '</div></div></div>'
     + '<div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:14px;margin-bottom:4px;border:1px solid;border-color:' + (data.hasAnomaly ? 'rgba(239,68,68,0.3)' : 'rgba(16,185,129,0.3)') + '">'
     + '<div style="font-size:14px;font-weight:800;color:' + color + ';margin-bottom:5px">' + icon + ' ' + (data.hasAnomaly ? 'Anomalies Detected' : 'No Anomalies Detected') + '</div>'
-    + '<div style="font-size:12px;color:#a7f3d0">' + (data.summary || '') + '</div></div>'
+    + '<div style="font-size:12px;color:#94a3b8">' + (data.summary || '') + '</div></div>'
     + anomalyHtml
-    + (data.recommendation ? '<div style="margin-top:12px;padding:12px;background:rgba(5,150,105,0.08);border:1px solid rgba(5,150,105,0.2);border-radius:10px;font-size:11px;color:#a7f3d0"><strong>💡 Recommendation:</strong> ' + data.recommendation + '</div>' : '')
-    + '<button onclick="document.getElementById(\'ai-results-modal\').remove()" style="margin-top:16px;width:100%;padding:10px;border-radius:10px;background:rgba(255,255,255,0.07);color:#a7f3d0;font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,0.1);cursor:pointer">Close</button>'
+    + (data.recommendation ? '<div style="margin-top:12px;padding:12px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:10px;font-size:11px;color:#a5b4fc"><strong>💡 Recommendation:</strong> ' + data.recommendation + '</div>' : '')
+    + '<button onclick="document.getElementById(\'ai-results-modal\').remove()" style="margin-top:16px;width:100%;padding:10px;border-radius:10px;background:rgba(255,255,255,0.07);color:#94a3b8;font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,0.1);cursor:pointer">Close</button>'
     + '</div>';
   document.body.appendChild(modal);
   modal.addEventListener('click', function(e) { if (e.target === modal) modal.remove(); });

@@ -7,7 +7,7 @@
     padding: 24px 16px;
     position: relative; isolation: isolate;
     overflow-y: auto; overflow-x: hidden;
-    background: #022c22;
+    background: #0f1117;
   }
 
   /* ── Mesh gradient background ── */
@@ -21,7 +21,7 @@
       radial-gradient(ellipse at 12% 20%, rgba(88,56,255,0.22) 0%, transparent 52%),
       radial-gradient(ellipse at 88% 78%, rgba(6,182,212,0.14) 0%, transparent 52%),
       radial-gradient(ellipse at 55%  5%, rgba(124,58,237,0.14) 0%, transparent 45%),
-      radial-gradient(ellipse at 5%  80%, rgba(5,150,105,0.09) 0%, transparent 45%),
+      radial-gradient(ellipse at 5%  80%, rgba(99,102,241,0.09) 0%, transparent 45%),
       radial-gradient(ellipse at 90% 15%, rgba(14,165,233,0.09) 0%, transparent 40%);
     animation: bgPulse 22s ease-in-out infinite alternate;
   }
@@ -98,7 +98,7 @@
   }
   .auth-tab:not(.active):hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.05); }
   .auth-tab.active {
-    background: linear-gradient(135deg, rgba(124,58,237,0.85), rgba(5,150,105,0.85));
+    background: linear-gradient(135deg, rgba(124,58,237,0.85), rgba(99,102,241,0.85));
     color: #fff;
     box-shadow: 0 4px 20px rgba(124,58,237,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
   }
@@ -175,7 +175,7 @@
     width: 100%; height: 42px;
     border-radius: 12px; font-size: 13px; font-weight: 700;
     color: #fff; border: none; cursor: pointer;
-    background: linear-gradient(135deg, #064e3b 0%, #10b981 55%, #10b981 100%);
+    background: linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #3b82f6 100%);
     box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
     transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
     display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -207,15 +207,15 @@
     display: flex; align-items: center; gap: 8px;
     font-size: 13px; color: rgba(148,163,184,0.8); cursor: pointer;
   }
-  .auth-remember input[type="checkbox"] { width: 14px; height: 14px; accent-color: #064e3b; cursor: pointer; flex-shrink: 0; }
+  .auth-remember input[type="checkbox"] { width: 14px; height: 14px; accent-color: #7c3aed; cursor: pointer; flex-shrink: 0; }
   .auth-forgot { font-size: 13px; color: rgba(167,139,250,0.9) !important; text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
-  .auth-forgot:hover { color: #a7f3d0 !important; }
+  .auth-forgot:hover { color: #c4b5fd !important; }
 
   /* ── Footer ── */
   .auth-footer { margin-top: 14px; text-align: center; }
   .auth-footer p { color: rgba(100,116,139,0.8); font-size: 12px; margin-bottom: 14px; }
   .auth-footer a { color: rgba(167,139,250,0.95) !important; font-weight: 600; text-decoration: none; transition: color 0.2s ease; }
-  .auth-footer a:hover { color: #a7f3d0 !important; }
+  .auth-footer a:hover { color: #c4b5fd !important; }
   .auth-home-link {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     height: 32px; padding: 0 20px;
@@ -326,7 +326,7 @@
   .auth-card::before {
     content: '';
     position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.6), rgba(5,150,105,0.6), rgba(6,182,212,0.4), transparent);
+    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.6), rgba(99,102,241,0.6), rgba(6,182,212,0.4), transparent);
     border-radius: 18px 18px 0 0;
   }
   .auth-card { position: relative; }
@@ -373,7 +373,7 @@
   </div>
   {{/if}}
   {{#if success_msg}}
-  <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:12px;padding:12px 16px;margin-bottom:16px;color:#6ee7b7;font-size:13px;display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box">
+  <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:12px;padding:12px 16px;margin-bottom:16px;color:#86efac;font-size:13px;display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg>
     <span>{{success_msg}}</span>
   </div>
@@ -476,7 +476,7 @@ window.addEventListener('pageshow', function() {
 (function(){
   var wrap=document.getElementById('auth-particles');
   if(!wrap)return;
-  var colors=['rgba(124,58,237,0.6)','rgba(5,150,105,0.5)','rgba(14,165,233,0.5)','rgba(167,139,250,0.45)','rgba(255,255,255,0.3)'];
+  var colors=['rgba(124,58,237,0.6)','rgba(99,102,241,0.5)','rgba(14,165,233,0.5)','rgba(167,139,250,0.45)','rgba(255,255,255,0.3)'];
   for(var i=0;i<28;i++){
     var p=document.createElement('div');
     p.className='auth-particle';
