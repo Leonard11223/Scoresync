@@ -24,8 +24,8 @@
   <link rel="preload" href="/fa.embedded.css" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <title>{{ title }} - ScoreSync</title>
-  <!-- Always dark mode -->
-  <script>document.documentElement.setAttribute('data-theme','dark');</script>
+  <!-- Always dark mode by default, overridden by user preference -->
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('ss-theme') || 'dark');</script>
   <style>
     /* â”€â”€ Fix 300ms tap delay on all mobile browsers â”€â”€ */
     html { touch-action: manipulation; margin: 0 !important; padding: 0 !important; background: var(--bg-page); scroll-behavior: smooth; overflow-x: hidden; }
@@ -1548,11 +1548,88 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // ── Page loading spinner on navigation ──
   // (uses existing page-loader-spinner from navbar.xian)
+
+  // ── Dark/Light Mode Toggle ──
+  var savedTheme = localStorage.getItem('ss-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeIcons(savedTheme);
+
+  function updateThemeIcons(theme) {
+    var sun = document.getElementById('theme-icon-sun');
+    var moon = document.getElementById('theme-icon-moon');
+    if (!sun || !moon) return;
+    if (theme === 'dark') { sun.style.display = 'block'; moon.style.display = 'none'; }
+    else { sun.style.display = 'none'; moon.style.display = 'block'; }
+  }
 });
   </script>
 
+<script>
+// Global theme toggle function
+function toggleTheme() {
+  var current = document.documentElement.getAttribute('data-theme') || 'dark';
+  var next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('ss-theme', next);
+  var sun = document.getElementById('theme-icon-sun');
+  var moon = document.getElementById('theme-icon-moon');
+  if (sun && moon) {
+    if (next === 'dark') { sun.style.display = 'block'; moon.style.display = 'none'; }
+    else { sun.style.display = 'none'; moon.style.display = 'block'; }
+  }
+}
+// Apply saved theme immediately
+(function() {
+  var t = localStorage.getItem('ss-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+
 <style>
 /* â•â• LIGHT MODE â€” Global Overrides â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+/* ── Light Mode Theme ── */
+[data-theme="light"] {
+  --bg-page:        #f1f5f9;
+  --bg-page-deep:   #e2e8f0;
+  --bg-navbar:      #ffffff;
+  --bg-card:        #ffffff;
+  --bg-card-sub:    rgba(0,0,0,0.04);
+  --bg-card-hover:  rgba(0,0,0,0.02);
+  --bg-input:       #f8fafc;
+  --bg-sidebar:     linear-gradient(180deg,#ffffff 0%,#f1f5f9 50%,#e2e8f0 100%);
+  --bg-sidebar-foot:linear-gradient(180deg,#f1f5f9,#e2e8f0);
+  --bg-overlay:     rgba(15,23,42,0.5);
+  --border:         rgba(0,0,0,0.1);
+  --border-strong:  rgba(0,0,0,0.15);
+  --border-subtle:  rgba(0,0,0,0.06);
+  --text-primary:   #0f172a;
+  --text-secondary: #334155;
+  --text-muted:     #64748b;
+  --text-faint:     #94a3b8;
+  --text-bright:    #020617;
+  --scrollbar-track:#e2e8f0;
+  --scrollbar-thumb:#2563eb;
+  --table-head-bg:  #f8fafc;
+}
+[data-theme="light"] body,
+[data-theme="light"] .ss-page-bg { background: var(--bg-page) !important; color: var(--text-primary) !important; }
+[data-theme="light"] nav.dark-nav,
+[data-theme="light"] nav { background: var(--bg-navbar) !important; border-bottom-color: var(--border) !important; box-shadow: 0 1px 0 var(--border-subtle), 0 2px 8px rgba(0,0,0,0.08) !important; }
+[data-theme="light"] .sidebar { background: var(--bg-sidebar) !important; }
+[data-theme="light"] .sidebar-link { color: #334155 !important; }
+[data-theme="light"] .sidebar-link:hover { background: rgba(0,0,0,0.06) !important; color: #0f172a !important; }
+[data-theme="light"] .sidebar-link.active { background: rgba(37,99,235,0.1) !important; color: #1d4ed8 !important; border-left-color: #2563eb !important; }
+[data-theme="light"] .sidebar-section { color: rgba(100,116,139,0.6) !important; }
+[data-theme="light"] .card, [data-theme="light"] .card-flat, [data-theme="light"] .section-card, [data-theme="light"] .kpi-card {
+  background: #ffffff !important; border-color: rgba(0,0,0,0.08) !important; box-shadow: 0 1px 4px rgba(0,0,0,0.08) !important;
+}
+[data-theme="light"] .data-table thead th { background: #f8fafc !important; color: #64748b !important; }
+[data-theme="light"] .data-table tbody tr:hover { background: rgba(37,99,235,0.04) !important; }
+[data-theme="light"] .form-input, [data-theme="light"] .form-input-bare {
+  background: #ffffff !important; color: #0f172a !important; border-color: rgba(0,0,0,0.15) !important;
+}
+[data-theme="light"] #theme-toggle-btn { background: rgba(0,0,0,0.06) !important; border-color: rgba(0,0,0,0.12) !important; color: #334155 !important; }
 
 /* Navbar */
 
