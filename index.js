@@ -110,11 +110,11 @@ hbs.registerHelper("json", (obj) => JSON.stringify(obj));
 
 // Theme → gradient mapping for event cards
 const THEME_GRADIENTS = {
-  blue:   "linear-gradient(135deg,#1e3a8a,#2563eb)",
-  purple: "linear-gradient(135deg,#4c1d95,#7c3aed)",
-  green:  "linear-gradient(135deg,#064e3b,#059669)",
-  gold:   "linear-gradient(135deg,#92400e,#d97706)",
-  rose:   "linear-gradient(135deg,#881337,#e11d48)",
+  blue:   "linear-gradient(135deg,#1e40af,#3b82f6)",
+  purple: "linear-gradient(135deg,#6b21a8,#a855f7)",
+  green:  "linear-gradient(135deg,#065f46,#10b981)",
+  gold:   "linear-gradient(135deg,#b45309,#f59e0b)",
+  rose:   "linear-gradient(135deg,#9f1239,#f43f5e)",
   slate:  "linear-gradient(135deg,#1e293b,#475569)",
 };
 hbs.registerHelper("themeGradient", (theme) =>
