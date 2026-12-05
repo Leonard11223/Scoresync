@@ -27,8 +27,15 @@
   <!-- Always dark mode -->
   <script>document.documentElement.setAttribute('data-theme','dark');</script>
   <style>
+    /* Post-Tailwind reset - override any Tailwind preflight spacing */
+    html, body { margin: 0 !important; padding: 0 !important; }
+    body { display: flex; flex-direction: column; }
+    body > * { flex-shrink: 0; }
+    nav, header { margin: 0 !important; padding-left: 0; padding-right: 0; }
+  </style>
+  <style>
     /* â”€â”€ Fix 300ms tap delay on all mobile browsers â”€â”€ */
-    html { touch-action: manipulation; margin: 0 !important; padding: 0 !important; background: var(--bg-page); scroll-behavior: smooth; overflow-x: hidden; }
+    html { touch-action: manipulation; margin: 0 !important; padding: 0 !important; border: 0 !important; background: var(--bg-page); scroll-behavior: smooth; overflow-x: hidden; display: block; vertical-align: top; }
     body { scroll-behavior: smooth; }
     body { margin: 0 !important; padding: 0 !important; background: var(--bg-page) !important; gap: 0 !important; line-height: 1.6 !important; }
     nav, header { margin-top: 0 !important; padding-top: 0 !important; margin: 0 !important; }
