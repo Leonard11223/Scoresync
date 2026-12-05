@@ -23,7 +23,7 @@
   .hero-section {
     position: relative; overflow: hidden;
     background: #0f1117;
-    padding: clamp(32px,5vw,60px) 24px clamp(48px,8vw,100px);
+    padding: 0 24px clamp(48px,8vw,100px);
   }
   .hero-bg-glow-1 {
     position: absolute; top: -180px; left: -120px;
