@@ -299,7 +299,7 @@
     .judge-sheet { margin-bottom: 12px; }
   </style>
 </head>
-<body>
+<body style="margin:0!important;padding:0!important;padding-top:0!important">
 
 <!-- Screen navigation bar -->
 <nav class="screen-nav no-print">

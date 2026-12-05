@@ -1,5 +1,5 @@
 ﻿﻿{{> head }}
-<body class="min-h-screen flex flex-col ss-page-bg" style="margin:0;padding:0">
+<body class="min-h-screen flex flex-col ss-page-bg" style="margin:0!important;padding:0!important;padding-top:0!important">
 {{> navbar }}
 <div class="flex flex-1 overflow-hidden" style="margin:0;padding:0">
 {{> sidebar }}

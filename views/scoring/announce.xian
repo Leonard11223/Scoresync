@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -159,7 +159,7 @@
     .dot.done   { background: rgba(255,255,255,.5); }
   </style>
 </head>
-<body>
+<body style="margin:0!important;padding:0!important;padding-top:0!important">
 
 <!-- Back to Results (screen only; hidden on print) -->
 <a href="/events/{{event.id}}/results" class="btn-sm btn-sm-gray no-print announce-back-btn" aria-label="Back to Results">

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
@@ -19,7 +19,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen" style="margin:0!important;padding:0!important;padding-top:0!important">
 
   <!-- Header -->
   <div class="text-center py-10 px-4" style="background:linear-gradient(135deg,#071a0e,#0a2a14,#0d1f2d)">

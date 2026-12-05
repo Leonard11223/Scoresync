@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
@@ -63,7 +63,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col" style="margin:0!important;padding:0!important;padding-top:0!important">
 
   <!-- Reload progress bar at very top -->
   <div class="fixed top-0 left-0 right-0 z-50 h-1" style="background:rgba(255,255,255,0.06)">
