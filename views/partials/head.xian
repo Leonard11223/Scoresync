@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <!-- Critical reset - must be first -->
   <style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0!important;padding:0!important;padding-top:0!important;margin-top:0!important}body>*:first-child{margin-top:0!important;padding-top:0!important}</style>
   <link rel="manifest" href="/manifest.json"/>
