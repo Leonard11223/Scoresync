@@ -43,9 +43,9 @@
 
   <!-- -- Hero Header -- -->
   <div class="relative rounded-2xl overflow-hidden fm-fade-up"
-    style="background:linear-gradient(135deg,#1e1b4b 0%,#2e1065 40%,#1e3a8a 100%);border:1px solid rgba(139,92,246,0.25)">
+    style="background:linear-gradient(135deg,#1e1b4b 0%,#2e1065 40%,#064e3b 100%);border:1px solid rgba(139,92,246,0.25)">
     <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full blur-3xl pointer-events-none" style="background:rgba(139,92,246,0.15)"></div>
-    <div class="absolute -left-8 -bottom-8 w-48 h-48 rounded-full blur-3xl pointer-events-none" style="background:rgba(37,99,235,0.12)"></div>
+    <div class="absolute -left-8 -bottom-8 w-48 h-48 rounded-full blur-3xl pointer-events-none" style="background:rgba(5,150,105,0.12)"></div>
     <div class="relative px-6 sm:px-8 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
       <div class="space-y-2">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold"
@@ -54,7 +54,7 @@
           {{#if isTabulator}}Official Tabulator Panel{{else}}Official Judge Panel{{/if}}
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
-          Welcome, <span style="background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent">{{userName}}</span>
+          Welcome, <span style="background:linear-gradient(90deg,#a78bfa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent">{{userName}}</span>
         </h1>
         <p class="text-sm font-medium" style="color:rgba(196,181,253,0.7)">
           {{#if isTabulator}}Review and correct scores for any event from this panel.{{else}}Score your assigned events below - work through one contestant at a time.{{/if}}
@@ -83,9 +83,9 @@
     <div class="grid grid-cols-3 gap-3" id="step-flow">
 
       <div class="step-card rounded-2xl p-4 relative overflow-hidden" data-step="1"
-        style="background:linear-gradient(145deg,rgba(79,70,229,0.12),rgba(99,102,241,0.06));border:1px solid rgba(99,102,241,0.2)">
-        <div class="absolute top-3 right-3 text-[10px] font-black px-2 py-0.5 rounded-full" style="background:rgba(99,102,241,0.2);color:#818cf8">STEP 1</div>
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center mb-3 shadow" style="background:linear-gradient(135deg,#4f46e5,#6366f1)">
+        style="background:linear-gradient(145deg,rgba(5,150,105,0.12),rgba(5,150,105,0.06));border:1px solid rgba(5,150,105,0.2)">
+        <div class="absolute top-3 right-3 text-[10px] font-black px-2 py-0.5 rounded-full" style="background:rgba(5,150,105,0.2);color:#818cf8">STEP 1</div>
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center mb-3 shadow" style="background:linear-gradient(135deg,#059669,#10b981)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </div>
         <div class="font-extrabold text-sm mb-1" style="color:var(--text-primary)">Pick an Event</div>
@@ -162,7 +162,7 @@
         data-status="{{status}}"
         data-assigned="{{isAssigned}}"
         data-sort="{{#if (eq status 'ongoing')}}0{{else}}{{#if (eq status 'completed')}}2{{else}}1{{/if}}{{/if}}"
-        style="background:var(--bg-card);border:1px solid {{#if (eq status 'ongoing')}}rgba(16,185,129,0.3){{else}}{{#if (eq status 'completed')}}rgba(59,130,246,0.18){{else}}rgba(255,255,255,0.07){{/if}}{{/if}};box-shadow:{{#if (eq status 'ongoing')}}0 4px 24px rgba(16,185,129,0.1){{else}}none{{/if}}">
+        style="background:var(--bg-card);border:1px solid {{#if (eq status 'ongoing')}}rgba(16,185,129,0.3){{else}}{{#if (eq status 'completed')}}rgba(16,185,129,0.18){{else}}rgba(255,255,255,0.07){{/if}}{{/if}};box-shadow:{{#if (eq status 'ongoing')}}0 4px 24px rgba(16,185,129,0.1){{else}}none{{/if}}">
 
         {{!-- Ongoing label stripe at top --}}
         {{#if (eq status 'ongoing')}}
@@ -228,7 +228,7 @@
                 </div>
                 <div class="h-2 rounded-full overflow-hidden" style="background:var(--bg-card-sub)">
                   <div class="h-full rounded-full transition-all duration-700"
-                    style="width:{{completionPct}}%;background:{{#if (gte completionPct 100)}}linear-gradient(90deg,#059669,#34d399){{else}}linear-gradient(90deg,#6366f1,#8b5cf6){{/if}}"></div>
+                    style="width:{{completionPct}}%;background:{{#if (gte completionPct 100)}}linear-gradient(90deg,#059669,#34d399){{else}}linear-gradient(90deg,#10b981,#34d399){{/if}}"></div>
                 </div>
               </div>
               {{/if}}
@@ -353,8 +353,8 @@
     <div class="rounded-2xl py-20 text-center px-4"
       style="background:var(--bg-card);border:1px solid var(--border-subtle)">
       <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5"
-        style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2)">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        style="background:rgba(5,150,105,0.1);border:1px solid rgba(5,150,105,0.2)">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
       </div>
       <h3 class="font-bold text-base mb-2" style="color:var(--text-primary)">No Events Yet</h3>
       <p class="text-sm max-w-xs mx-auto leading-relaxed" style="color:var(--text-faint)">
@@ -397,8 +397,8 @@
   </div>
   {{else}}
   <div class="grid sm:grid-cols-3 gap-3 animate-fadeup-2">
-    <div class="rounded-2xl p-4 flex items-start gap-3" style="background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.15)">
-      <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(99,102,241,0.15)">
+    <div class="rounded-2xl p-4 flex items-start gap-3" style="background:rgba(5,150,105,0.06);border:1px solid rgba(5,150,105,0.15)">
+      <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(5,150,105,0.15)">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       </div>
       <div>
@@ -508,7 +508,7 @@
   const stepCards = document.querySelectorAll('.step-card');
   if (stepCards.length === 3) {
     if (!hasOngoing) {
-      stepCards[0].style.boxShadow = '0 0 0 2px rgba(99,102,241,0.5)';
+      stepCards[0].style.boxShadow = '0 0 0 2px rgba(5,150,105,0.5)';
     } else if (hasOngoing && !allDone) {
       stepCards[1].style.boxShadow = '0 0 0 2px rgba(16,185,129,0.5)';
     } else {

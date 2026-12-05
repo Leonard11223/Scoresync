@@ -63,7 +63,7 @@
         {{#each categories}}
         <a href="/events/{{../event.id}}/scoring/{{id}}"
           class="flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition"
-          style="{{#if (eq id ../activeCategoryId)}}background:rgba(99,102,241,0.3);color:#c7d2fe;border:1px solid rgba(99,102,241,0.5){{else}}background:var(--bg-card-sub);color:var(--text-muted);border:1px solid var(--border){{/if}}">
+          style="{{#if (eq id ../activeCategoryId)}}background:rgba(5,150,105,0.3);color:#c7d2fe;border:1px solid rgba(5,150,105,0.5){{else}}background:var(--bg-card-sub);color:var(--text-muted);border:1px solid var(--border){{/if}}">
           {{name}}
           {{#if scoreCount}}<span class="ml-1 text-[9px] font-black" style="color:#6ee7b7">&#10003;</span>{{/if}}
         </a>
@@ -96,7 +96,7 @@
   {{#if error_msg}}<div class="alert-error m-4">{{error_msg}}</div>{{/if}}
 
   {{#if readOnly}}
-  <div class="mx-4 mt-3 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print" style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.25)">
+  <div class="mx-4 mt-3 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print" style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25)">
   <div class="text-xs" style="color:#bfdbfe">{{#if isTabulator}}Scoring is locked. Scores are available in read-only mode.{{else}}Event completed. Scores are available in read-only mode.{{/if}}</div>
     <a href="/events/{{event.id}}/results" class="text-xs font-bold" style="color:#6ee7b7">View event results &rarr;</a>
   </div>
@@ -186,7 +186,7 @@
 
             {{#if description}}
             <!-- Criteria description — hidden by default, shown on input focus -->
-            <div class="criteria-desc" style="display:none;font-size:0.75rem;color:#94a3b8;margin-bottom:6px;padding:8px 12px;background:rgba(99,102,241,0.08);border-left:3px solid rgba(99,102,241,0.4);border-radius:0 8px 8px 0;line-height:1.5">
+            <div class="criteria-desc" style="display:none;font-size:0.75rem;color:#94a3b8;margin-bottom:6px;padding:8px 12px;background:rgba(5,150,105,0.08);border-left:3px solid rgba(5,150,105,0.4);border-radius:0 8px 8px 0;line-height:1.5">
               📋 {{description}}
             </div>
             {{/if}}

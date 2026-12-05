@@ -30,7 +30,7 @@
     {{#if event.date}}<p class="text-xs mt-1" style="color:var(--text-faint)">{{event.date}}</p>{{/if}}
     <div class="flex items-center justify-center gap-4 mt-4">
       <span class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(16,185,129,0.12);color:#34d399;border:1px solid rgba(16,185,129,0.25)">{{ranked.length}} Contestants</span>
-      <span class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(99,102,241,0.12);color:#a5b4fc;border:1px solid rgba(99,102,241,0.25)">{{criteria.length}} Criteria</span>
+      <span class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(5,150,105,0.12);color:#a5b4fc;border:1px solid rgba(5,150,105,0.25)">{{criteria.length}} Criteria</span>
       <span class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(245,158,11,0.12);color:#fcd34d;border:1px solid rgba(245,158,11,0.25)">{{judgeCount}} Judge(s)</span>
     </div>
     <div class="mt-4 flex items-center justify-center gap-3 no-print">
@@ -47,7 +47,7 @@
 
       <!-- Rank -->
       <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-lg text-white flex-shrink-0"
-        style="background:{{#if (eq rank 1)}}linear-gradient(135deg,#92400e,#f59e0b){{else}}{{#if (eq rank 2)}}linear-gradient(135deg,#374151,#9ca3af){{else}}{{#if (eq rank 3)}}linear-gradient(135deg,#7c2d12,#f97316){{else}}linear-gradient(135deg,#1e3a8a,#2563eb){{/if}}{{/if}}{{/if}}">
+        style="background:{{#if (eq rank 1)}}linear-gradient(135deg,#92400e,#f59e0b){{else}}{{#if (eq rank 2)}}linear-gradient(135deg,#374151,#9ca3af){{else}}{{#if (eq rank 3)}}linear-gradient(135deg,#7c2d12,#f97316){{else}}linear-gradient(135deg,#064e3b,#059669){{/if}}{{/if}}{{/if}}">
         {{rank}}
       </div>
 
@@ -55,7 +55,7 @@
       {{#if photo}}
       <img src="{{photo}}" alt="{{name}}" class="w-12 h-12 rounded-xl object-cover flex-shrink-0 shadow" style="object-position:center top" loading="lazy"/>
       {{else}}
-      <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white text-sm font-bold flex-shrink-0" style="background:linear-gradient(135deg,#1e3a8a,#2563eb)">{{number}}</div>
+      <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white text-sm font-bold flex-shrink-0" style="background:linear-gradient(135deg,#064e3b,#059669)">{{number}}</div>
       {{/if}}
 
       <!-- Info -->

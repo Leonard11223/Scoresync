@@ -78,7 +78,7 @@
         <!-- AI Anomaly Detection Button -->
         <button type="button" onclick="runAiAnomalyDetection()"
           class="btn-sm flex-shrink-0"
-          style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:white;border:none"
+          style="background:linear-gradient(135deg,#059669,#047857);color:white;border:none"
           id="ai-anomaly-btn">
           🤖 AI Anomaly Check
         </button>
@@ -103,7 +103,7 @@
       <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl"
         style="background:var(--bg-card-hover);border:1px solid {{#if done}}rgba(16,185,129,0.3){{else}}var(--border-subtle){{/if}}">
         <span class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black text-white flex-shrink-0"
-          style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">{{num}}</span>
+          style="background:linear-gradient(135deg,#059669,#047857)">{{num}}</span>
         <div class="flex-1 min-w-0">
           <div class="text-xs font-bold truncate" style="color:var(--text-primary)">{{alias}}</div>
           <div class="text-[10px] truncate" style="color:var(--text-muted)">{{name}}</div>
@@ -205,7 +205,7 @@
                 <!-- Judge label -->
                 <div class="flex items-center gap-2 w-28 flex-shrink-0">
                   <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black text-white flex-shrink-0"
-                    style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">
+                    style="background:linear-gradient(135deg,#059669,#047857)">
                     {{num}}
                   </span>
                   <span class="text-xs font-bold truncate" style="color:var(--text-secondary)">{{alias}}</span>
@@ -495,14 +495,14 @@ function showAiResultModal(data) {
   modal.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px';
   modal.innerHTML = '<div style="max-width:520px;width:100%;background:linear-gradient(145deg,#0d1424,#111827);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,0.6)">'
     + '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">'
-    + '<div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:18px">🤖</div>'
+    + '<div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#059669,#047857);display:flex;align-items:center;justify-content:center;font-size:18px">🤖</div>'
     + '<div><div style="font-weight:900;font-size:15px;color:#f1f5f9">AI Score Anomaly Analysis</div>'
     + '<div style="font-size:11px;color:#64748b">Powered by Gemini AI • {{event.name}}</div></div></div>'
     + '<div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:14px;margin-bottom:12px;border:1px solid;border-color:' + (data.hasAnomaly ? 'rgba(239,68,68,0.3)' : 'rgba(16,185,129,0.3)') + '">'
     + '<div style="font-size:14px;font-weight:800;color:' + color + ';margin-bottom:6px">' + icon + ' ' + (data.hasAnomaly ? 'Anomalies Detected' : 'No Anomalies Detected') + '</div>'
     + '<div style="font-size:12px;color:#94a3b8">' + (data.summary || '') + '</div></div>'
     + anomalyHtml
-    + (data.recommendation ? '<div style="margin-top:12px;padding:12px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:10px;font-size:11px;color:#a5b4fc"><strong>💡 Recommendation:</strong> ' + data.recommendation + '</div>' : '')
+    + (data.recommendation ? '<div style="margin-top:12px;padding:12px;background:rgba(5,150,105,0.08);border:1px solid rgba(5,150,105,0.2);border-radius:10px;font-size:11px;color:#a5b4fc"><strong>💡 Recommendation:</strong> ' + data.recommendation + '</div>' : '')
     + '<button onclick="document.getElementById(\'ai-modal\').remove()" style="margin-top:16px;width:100%;padding:10px;border-radius:10px;background:rgba(255,255,255,0.07);color:#94a3b8;font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,0.1);cursor:pointer">Close</button>'
     + '</div>';
   document.body.appendChild(modal);

@@ -49,14 +49,14 @@
             <button type="button" id="notif-mute-btn" onclick="toggleNotifMute()"
               title="Toggle notification sound"
               style="font-size:0.9rem;background:none;border:none;cursor:pointer;color:#64748b;padding:0;line-height:1;flex-shrink:0">🔔</button>
-            <input type="range" id="notif-volume" min="0" max="100" value="70" title="Notification volume" oninput="setNotifVolume(this.value)" style="width:80px;accent-color:#6366f1;cursor:pointer;flex-shrink:0">
+            <input type="range" id="notif-volume" min="0" max="100" value="70" title="Notification volume" oninput="setNotifVolume(this.value)" style="width:80px;accent-color:#10b981;cursor:pointer;flex-shrink:0">
             <span id="notif-vol-pct" style="font-size:0.65rem;color:#64748b;flex-shrink:0">70%</span>
           </div>
         </div>
         <!-- Filter tabs -->
         <div id="notif-filter-tabs" style="display:flex;align-items:center;gap:0;padding:0 16px;border-bottom:1px solid rgba(255,255,255,0.07)">
           <button type="button" class="notif-filter-tab" data-filter="all" onclick="setNotifFilter('all')"
-            style="font-size:0.68rem;padding:4px 8px;background:none;border:none;border-bottom:2px solid #6366f1;color:#818cf8;font-weight:700;cursor:pointer;transition:all 150ms ease">All</button>
+            style="font-size:0.68rem;padding:4px 8px;background:none;border:none;border-bottom:2px solid #10b981;color:#818cf8;font-weight:700;cursor:pointer;transition:all 150ms ease">All</button>
           <button type="button" class="notif-filter-tab" data-filter="critical" onclick="setNotifFilter('critical')"
             style="font-size:0.68rem;padding:4px 8px;background:none;border:none;border-bottom:2px solid transparent;color:#64748b;font-weight:400;cursor:pointer;transition:all 150ms ease">Critical</button>
           <button type="button" class="notif-filter-tab" data-filter="info" onclick="setNotifFilter('info')"
@@ -237,7 +237,7 @@
     tabs.forEach(function(t) {
       var isActive = t.dataset.filter === tab;
       t.style.color = isActive ? '#818cf8' : '#64748b';
-      t.style.borderBottom = isActive ? '2px solid #6366f1' : '2px solid transparent';
+      t.style.borderBottom = isActive ? '2px solid #10b981' : '2px solid transparent';
       t.style.fontWeight = isActive ? '700' : '400';
     });
     renderFilteredList();
@@ -381,9 +381,9 @@
       return;
     }
 
-    var colors = { critical: '#ef4444', warning: '#f59e0b', info: '#6366f1' };
-    var bgs    = { critical: 'rgba(239,68,68,0.06)', warning: 'rgba(245,158,11,0.06)', info: 'rgba(99,102,241,0.06)' };
-    var iconBgs = { critical: 'rgba(239,68,68,0.15)', warning: 'rgba(245,158,11,0.15)', info: 'rgba(99,102,241,0.15)' };
+    var colors = { critical: '#ef4444', warning: '#f59e0b', info: '#10b981' };
+    var bgs    = { critical: 'rgba(239,68,68,0.06)', warning: 'rgba(245,158,11,0.06)', info: 'rgba(5,150,105,0.06)' };
+    var iconBgs = { critical: 'rgba(239,68,68,0.15)', warning: 'rgba(245,158,11,0.15)', info: 'rgba(5,150,105,0.15)' };
     var seen = getSeen();
 
     list.innerHTML = alerts.map(function(a) {

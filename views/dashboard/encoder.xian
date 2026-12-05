@@ -72,7 +72,7 @@
         </div>
         <div class="flex items-center gap-2.5 self-end sm:self-center flex-shrink-0">
           <a href="/events/{{id}}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs text-white transition"
-            style="background:linear-gradient(135deg,#1d4ed8,#2563eb);box-shadow:0 4px 12px rgba(37,99,235,0.3)">
+            style="background:linear-gradient(135deg,#047857,#059669);box-shadow:0 4px 12px rgba(5,150,105,0.3)">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
             Contestants
           </a>

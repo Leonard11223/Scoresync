@@ -74,7 +74,7 @@
       width: 128px; height: 128px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       margin: 0 auto 16px; font-size: 2.5rem; font-weight: 900;
-      background: linear-gradient(135deg,#1e3a8a,#2563eb); color: #fff;
+      background: linear-gradient(135deg,#064e3b,#059669); color: #fff;
     }
     .contestant-name {
       font-size: 2.2rem; font-weight: 900;
@@ -206,7 +206,7 @@
   };
 
   function getInfo(rank) {
-    return RANK_INFO[rank] || { label: 'RANK ' + rank, badgeClass: 'badge-silver', scoreColor: '#60a5fa' };
+    return RANK_INFO[rank] || { label: 'RANK ' + rank, badgeClass: 'badge-silver', scoreColor: '#34d399' };
   }
 
   function buildProgressDots() {
@@ -294,7 +294,7 @@
   }
 
   function spawnConfetti() {
-    const colors = ['#f59e0b','#fbbf24','#fff','#a78bfa','#60a5fa','#34d399'];
+    const colors = ['#f59e0b','#fbbf24','#fff','#a78bfa','#34d399','#34d399'];
     for (let i = 0; i < 50; i++) {
       const piece = document.createElement('div');
       piece.className = 'confetti-piece';

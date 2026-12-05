@@ -9,7 +9,7 @@
   {{#if error_msg}}<div class="alert-error animate-fadeup"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="flex-shrink-0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{{error_msg}}</div>{{/if}}
 
   {{#if event.parentEventId}}
-  <div class="rounded-xl px-4 py-3 flex items-center gap-3 animate-fadeup" style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2)">
+  <div class="rounded-xl px-4 py-3 flex items-center gap-3 animate-fadeup" style="background:rgba(5,150,105,0.08);border:1px solid rgba(5,150,105,0.2)">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
     <span style="font-size:0.82rem;color:#a5b4fc">Part of event series: <a href="/events/{{event.parentEventId}}" style="font-weight:700;color:#818cf8">{{event.parentEventName}}</a></span>
   </div>
@@ -238,7 +238,7 @@
     <div class="section-card">
       <div class="section-header">
         <h2>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           Participants by Sub-Event
         </h2>
         <!-- No Add button for series parent -->
@@ -263,7 +263,7 @@
             {{#if photo}}
             <div class="w-12 h-12 rounded-full mx-auto mb-2 overflow-hidden ss-lazy-photo" data-eid="{{../id}}" data-cid="{{id}}" style="background:linear-gradient(135deg,#1e293b,#334155)"></div>
             {{else}}
-            <div class="w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-white font-black" style="background:linear-gradient(135deg,#1e3a8a,#4f46e5)">{{number}}</div>
+            <div class="w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-white font-black" style="background:linear-gradient(135deg,#064e3b,#059669)">{{number}}</div>
             {{/if}}
             <div class="text-xs font-bold" style="color:var(--text-primary)">{{name}}</div>
             <div class="text-[10px]" style="color:var(--text-faint)">#{{number}}</div>
@@ -283,7 +283,7 @@
     <!-- Contestants -->
     <div class="section-card">
       <div class="section-header">
-        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Participants <span class="ml-1.5 bg-blue-100 text-blue-600 text-xs font-bold px-2 py-0.5 rounded-full">{{contestants.length}}</span></h2>
+        <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Participants <span class="ml-1.5 bg-blue-100 text-blue-600 text-xs font-bold px-2 py-0.5 rounded-full">{{contestants.length}}</span></h2>
         {{#if isAdmin}}<a href="/events/{{event.id}}/contestants/add" class="btn-primary btn-sm text-xs px-3 py-1.5"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</a>{{/if}}
         {{#if isOrganizer}}<a href="/events/{{event.id}}/contestants/add" class="btn-primary btn-sm text-xs px-3 py-1.5"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add</a>{{/if}}
       </div>
@@ -317,7 +317,7 @@
 
           <!-- Number badge top-left -->
           <div class="absolute top-2 left-2" style="z-index:6">
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-white text-xs font-extrabold shadow-md border border-white/30" style="background:rgba(37,99,235,0.85)">{{number}}</span>
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-white text-xs font-extrabold shadow-md border border-white/30" style="background:rgba(5,150,105,0.85)">{{number}}</span>
           </div>
 
           <!-- Admin/Organizer actions top-right -->
@@ -398,7 +398,7 @@
             {{/if}}
             {{#if submissionLink}}
             <div class="mt-1">
-              <a href="{{submissionLink}}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background:rgba(99,102,241,0.5);color:#e0e7ff" onclick="event.stopPropagation()">🔗 View Submission</a>
+              <a href="{{submissionLink}}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background:rgba(5,150,105,0.5);color:#e0e7ff" onclick="event.stopPropagation()">🔗 View Submission</a>
             </div>
             {{/if}}
           </div>
@@ -419,9 +419,9 @@
     <div class="section-card">
       <div class="section-header">
         <h2>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           Scoring Criteria
-          {{#if categories.length}}<span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(99,102,241,0.15);color:#a5b4fc;border:1px solid rgba(99,102,241,0.25)">{{categories.length}} categories</span>
+          {{#if categories.length}}<span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(5,150,105,0.15);color:#a5b4fc;border:1px solid rgba(5,150,105,0.25)">{{categories.length}} categories</span>
           {{else}}{{#if criteria.length}}<span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(139,92,246,0.15);color:#c4b5fd;border:1px solid rgba(139,92,246,0.25)">{{criteria.length}} criteria</span>{{/if}}{{/if}}
         </h2>
         {{#if isAdmin}}<a href="/events/{{event.id}}/categories" class="btn-sm btn-sm-blue text-xs px-3 py-1.5">Multi-Category</a>
@@ -437,7 +437,7 @@
         <button type="button" onclick="showCategory('cat-{{id}}')"
           id="tab-{{id}}"
           class="cat-tab flex-shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold transition whitespace-nowrap"
-          style="background:rgba(99,102,241,0.1);color:#a5b4fc;border:1px solid rgba(99,102,241,0.2)">
+          style="background:rgba(5,150,105,0.1);color:#a5b4fc;border:1px solid rgba(5,150,105,0.2)">
           {{order}}. {{name}}
         </button>
         {{/each}}
@@ -450,7 +450,7 @@
           <div class="flex items-start justify-between gap-3 mb-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-white text-[10px] font-extrabold"
-                style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">{{add1 @index}}</div>
+                style="background:linear-gradient(135deg,#4c1d95,#047857)">{{add1 @index}}</div>
               <div class="font-bold text-sm" style="color:var(--text-primary)">{{name}}</div>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0">
@@ -459,7 +459,7 @@
             </div>
           </div>
           <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.06)">
-            <div class="h-full rounded-full" style="width:{{weight}}%;background:linear-gradient(90deg,#7c3aed,#a855f7)"></div>
+            <div class="h-full rounded-full" style="width:{{weight}}%;background:linear-gradient(90deg,#047857,#a855f7)"></div>
           </div>
         </div>
         {{/each}}
@@ -473,21 +473,21 @@
         function showCategory(id) {
           document.querySelectorAll('.cat-panel').forEach(p => p.classList.add('hidden'));
           document.querySelectorAll('.cat-tab').forEach(t => {
-            t.style.background = 'rgba(99,102,241,0.1)';
+            t.style.background = 'rgba(5,150,105,0.1)';
             t.style.color = '#a5b4fc';
-            t.style.borderColor = 'rgba(99,102,241,0.2)';
+            t.style.borderColor = 'rgba(5,150,105,0.2)';
           });
           var panel = document.getElementById(id);
           if (panel) panel.classList.remove('hidden');
           var tab = document.getElementById('tab-' + id.replace('cat-',''));
-          if (tab) { tab.style.background='rgba(99,102,241,0.3)'; tab.style.color='#c7d2fe'; tab.style.borderColor='rgba(99,102,241,0.6)'; }
+          if (tab) { tab.style.background='rgba(5,150,105,0.3)'; tab.style.color='#c7d2fe'; tab.style.borderColor='rgba(5,150,105,0.6)'; }
         }
         // Show first category by default
         (function(){
           var first = document.querySelector('.cat-panel');
           var firstTab = document.querySelector('.cat-tab');
           if (first) first.classList.remove('hidden');
-          if (firstTab) { firstTab.style.background='rgba(99,102,241,0.3)'; firstTab.style.color='#c7d2fe'; firstTab.style.borderColor='rgba(99,102,241,0.6)'; }
+          if (firstTab) { firstTab.style.background='rgba(5,150,105,0.3)'; firstTab.style.color='#c7d2fe'; firstTab.style.borderColor='rgba(5,150,105,0.6)'; }
         })();
       </script>
 
@@ -501,7 +501,7 @@
           <div class="flex items-start justify-between gap-3 mb-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-white text-[10px] font-extrabold"
-                style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">{{add1 @index}}</div>
+                style="background:linear-gradient(135deg,#4c1d95,#047857)">{{add1 @index}}</div>
               <div class="min-w-0">
                 <div class="font-bold text-sm leading-tight" style="color:var(--text-primary)">{{name}}</div>
                 {{#if description}}<div class="text-[11px] mt-0.5 truncate" style="color:var(--text-muted)">{{description}}</div>{{/if}}
@@ -513,7 +513,7 @@
             </div>
           </div>
           <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.06)">
-            <div class="h-full rounded-full" style="width:{{weight}}%;background:linear-gradient(90deg,#7c3aed,#a855f7);transition:width 80ms ease"></div>
+            <div class="h-full rounded-full" style="width:{{weight}}%;background:linear-gradient(90deg,#047857,#a855f7);transition:width 80ms ease"></div>
           </div>
         </div>
         {{/each}}
@@ -525,7 +525,7 @@
       {{else}}
       <div class="py-10 text-center">
         <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.15)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </div>
         <p class="text-sm font-semibold mb-1" style="color:var(--text-primary)">No criteria defined</p>
         {{#if isAdmin}}<a href="/events/{{event.id}}/criteria" class="text-xs font-bold" style="color:#a78bfa">Set up scoring criteria &rarr;</a>{{/if}}
@@ -563,7 +563,7 @@
           <tr>
             <td>
               <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">
+                <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style="background:linear-gradient(135deg,#4c1d95,#047857)">
                   {{#if judgeName}}{{judgeName.[0]}}{{else}}J{{/if}}
                 </div>
                 <span class="text-sm font-semibold" style="color:var(--text-primary)">{{judgeName}}</span>
@@ -600,7 +600,7 @@
     <!-- Timer toggle button -->
     <button type="button" id="timer-toggle-btn" onclick="toggleStageTimer()"
       class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition mb-3"
-      style="background:rgba(99,102,241,0.1);color:#a5b4fc;border:1px solid rgba(99,102,241,0.25)">
+      style="background:rgba(5,150,105,0.1);color:#a5b4fc;border:1px solid rgba(5,150,105,0.25)">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       <span id="timer-toggle-label">Show Stage Timer</span>
       <svg id="timer-toggle-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transition:transform 0.2s"><polyline points="6 9 12 15 18 9"/></svg>
@@ -633,7 +633,7 @@
     </div>
     {{#if event.rules}}
     <div class="section-card">
-      <div class="section-header"><h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>Rules &amp; Mechanics</h2></div>
+      <div class="section-header"><h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>Rules &amp; Mechanics</h2></div>
       <div class="px-5 py-4 text-sm whitespace-pre-line leading-relaxed" style="color:var(--text-secondary)">{{event.rules}}</div>
     </div>
     {{/if}}
@@ -707,7 +707,7 @@
   <div class="section-card animate-fadeup-2">
     <div class="section-header">
       <h2>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="5" y="5" width="3" height="3" fill="#7c3aed"/><rect x="16" y="5" width="3" height="3" fill="#7c3aed"/><rect x="16" y="16" width="3" height="3" fill="#7c3aed"/><rect x="5" y="16" width="3" height="3" fill="#7c3aed"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="5" y="5" width="3" height="3" fill="#047857"/><rect x="16" y="5" width="3" height="3" fill="#047857"/><rect x="16" y="16" width="3" height="3" fill="#047857"/><rect x="5" y="16" width="3" height="3" fill="#047857"/></svg>
         Event QR Code
       </h2>
       <button onclick="downloadQR()" class="btn-sm btn-sm-purple text-xs px-3 py-1.5">
@@ -775,7 +775,7 @@
 
       <!-- Net Balance -->
       <div class="rounded-2xl px-5 py-5 relative overflow-hidden"
-        style="{{#if finance.isProfit}}background:linear-gradient(135deg,#1e3a8a,#2563eb);border:1px solid rgba(99,102,241,0.35);box-shadow:0 6px 24px rgba(37,99,235,0.25){{else}}background:linear-gradient(135deg,#4c1d95,#7c3aed);border:1px solid rgba(139,92,246,0.35);box-shadow:0 6px 24px rgba(124,58,237,0.25){{/if}}">
+        style="{{#if finance.isProfit}}background:linear-gradient(135deg,#064e3b,#059669);border:1px solid rgba(5,150,105,0.35);box-shadow:0 6px 24px rgba(5,150,105,0.25){{else}}background:linear-gradient(135deg,#4c1d95,#047857);border:1px solid rgba(139,92,246,0.35);box-shadow:0 6px 24px rgba(124,58,237,0.25){{/if}}">
         <div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full" style="background:rgba(255,255,255,0.06)"></div>
         <div class="relative">
           <div class="text-[10px] font-extrabold uppercase tracking-widest mb-1" style="color:rgba(165,180,252,0.7)">Net Balance</div>
@@ -818,7 +818,7 @@
       var el = document.getElementById("income-donut-svg");
       var lg = document.getElementById("income-donut-legend");
       if(!el||!lg||!incomeEntries.length){ if(el) el.closest(".rounded-2xl").style.display="none"; return; }
-      var COLORS=["#34d399","#60a5fa","#f59e0b","#a78bfa","#f87171","#38bdf8"];
+      var COLORS=["#34d399","#34d399","#f59e0b","#a78bfa","#f87171","#38bdf8"];
       var byCategory={};
       incomeEntries.forEach(function(e){ var c=e.category||"other"; byCategory[c]=(byCategory[c]||0)+Number(e.amount||0); });
       var cats=Object.keys(byCategory).filter(function(k){ return byCategory[k]>0; });
@@ -868,7 +868,7 @@
 
       <!-- Add Entry Form (admin + organizer, collapsible) -->
       {{#if canManageFinance}}
-      <div id="finance-form-wrap" class="hidden" style="border-bottom:1px solid var(--border-subtle);background:rgba(99,102,241,0.04)">
+      <div id="finance-form-wrap" class="hidden" style="border-bottom:1px solid var(--border-subtle);background:rgba(5,150,105,0.04)">
         <form method="POST" action="/events/{{event.id}}/finance" class="px-6 py-5">
     <input type="hidden" name="_csrf" value="{{csrfToken}}">
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1000,7 +1000,7 @@
               <td class="px-5 py-3 text-right font-black text-sm" style="color:#fca5a5">-&#8369;{{finance.totalExpense}}</td>
               {{#if isAdmin}}<td></td>{{/if}}
             </tr>
-            <tr style="border-top:2px solid rgba(99,102,241,0.25)">
+            <tr style="border-top:2px solid rgba(5,150,105,0.25)">
               <td colspan="3" class="px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-right" style="color:#4b5563">Net Balance</td>
               <td class="px-5 py-3 text-right font-black text-base" style="color:{{#if finance.isProfit}}#a5b4fc{{else}}#f9a8d4{{/if}}">
                 {{#if finance.isProfit}}+{{else}}-{{/if}}&#8369;{{finance.netBalance}}
@@ -1047,7 +1047,7 @@
     </div>
     <div class="p-4 grid sm:grid-cols-2 gap-3">
       {{#each subEvents}}
-      <a href="/events/{{id}}" class="block rounded-xl p-4" style="background:var(--bg-card-sub,rgba(255,255,255,0.03));border:1px solid var(--border);text-decoration:none;transition:border-color 0.2s" onmouseover="this.style.borderColor='rgba(99,102,241,0.4)'" onmouseout="this.style.borderColor=''">
+      <a href="/events/{{id}}" class="block rounded-xl p-4" style="background:var(--bg-card-sub,rgba(255,255,255,0.03));border:1px solid var(--border);text-decoration:none;transition:border-color 0.2s" onmouseover="this.style.borderColor='rgba(5,150,105,0.4)'" onmouseout="this.style.borderColor=''">
         <div class="flex items-center justify-between mb-2">
           <span class="font-bold text-sm" style="color:var(--text-primary)">{{name}}</span>
           <span class="{{#if (eq status 'ongoing')}}badge-green{{else}}{{#if (eq status 'completed')}}badge-blue{{else}}badge-gray{{/if}}{{/if}}" style="font-size:0.7rem;padding:2px 8px;border-radius:999px">{{status}}</span>
@@ -1125,12 +1125,12 @@
 .dropdown-item:hover {
   background: rgba(255,255,255,0.07);
   color: #f1f5f9;
-  box-shadow: inset 3px 0 0 rgba(59,130,246,0.5);
+  box-shadow: inset 3px 0 0 rgba(16,185,129,0.5);
 }
 .dropdown-item.item-finance { color: #6ee7b7; }
 .dropdown-item.item-finance:hover { background: rgba(16,185,129,0.10); box-shadow: inset 3px 0 0 #10b981; }
 .dropdown-item.item-voting { color: #c4b5fd; }
-.dropdown-item.item-voting:hover { background: rgba(139,92,246,0.10); box-shadow: inset 3px 0 0 #8b5cf6; }
+.dropdown-item.item-voting:hover { background: rgba(139,92,246,0.10); box-shadow: inset 3px 0 0 #34d399; }
 .dropdown-item.item-danger { color: #fca5a5; }
 .dropdown-item.item-danger:hover { background: rgba(239,68,68,0.12); box-shadow: inset 3px 0 0 #ef4444; }
 
@@ -1148,10 +1148,10 @@
   display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 12px; border-radius: 999px;
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap;
-  background: linear-gradient(135deg, rgba(29,78,216,0.35), rgba(59,130,246,0.25));
-  color: #93c5fd;
-  border: 1px solid rgba(59,130,246,0.4);
-  box-shadow: 0 0 10px rgba(59,130,246,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+  background: linear-gradient(135deg, rgba(29,78,216,0.35), rgba(16,185,129,0.25));
+  color: #6ee7b7;
+  border: 1px solid rgba(16,185,129,0.4);
+  box-shadow: 0 0 10px rgba(16,185,129,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
 }
 .badge-premium-yellow {
   display: inline-flex; align-items: center; gap: 5px;
@@ -1194,7 +1194,7 @@
 }
 .contestant-card:hover {
   transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 12px 40px rgba(59,130,246,0.28), 0 4px 16px rgba(0,0,0,0.5);
+  box-shadow: 0 12px 40px rgba(16,185,129,0.28), 0 4px 16px rgba(0,0,0,0.5);
 }
 .contestant-initials-placeholder {
   position: absolute;
@@ -1208,15 +1208,15 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 60% 30%, rgba(59,130,246,0.12) 0%, transparent 70%);
+  background: radial-gradient(ellipse at 60% 30%, rgba(16,185,129,0.12) 0%, transparent 70%);
 }
 .contestant-number-badge {
   width: 56px; height: 56px;
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.35rem; font-weight: 900; color: #fff;
-  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
-  box-shadow: 0 4px 20px rgba(37,99,235,0.55), inset 0 1px 0 rgba(255,255,255,0.25);
+  background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #10b981 100%);
+  box-shadow: 0 4px 20px rgba(5,150,105,0.55), inset 0 1px 0 rgba(255,255,255,0.25);
   border: 2px solid rgba(255,255,255,0.2);
   position: relative;
   z-index: 1;
@@ -1412,13 +1412,13 @@ window._onTimerEventEnd = function() {
 <div id="add-judge-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4"
   style="background:rgba(0,0,0,0.7);backdrop-filter:blur(6px)">
   <div class="rounded-2xl overflow-hidden shadow-2xl"
-    style="background:var(--bg-card);border:1px solid rgba(99,102,241,0.3);max-height:85vh;overflow-y:auto;width:min(420px,calc(100vw - 2rem));max-width:420px">
+    style="background:var(--bg-card);border:1px solid rgba(5,150,105,0.3);max-height:85vh;overflow-y:auto;width:min(420px,calc(100vw - 2rem));max-width:420px">
     <!-- Header -->
     <div class="px-5 py-3.5 flex items-center justify-between"
-      style="border-bottom:1px solid var(--border);background:rgba(99,102,241,0.08)">
+      style="border-bottom:1px solid var(--border);background:rgba(5,150,105,0.08)">
       <div class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
-          style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">
+          style="background:linear-gradient(135deg,#4c1d95,#047857)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
         <div>
@@ -1437,9 +1437,9 @@ window._onTimerEventEnd = function() {
       <p class="text-[10px] font-bold uppercase tracking-wider mb-2" style="color:var(--text-muted)">Currently Assigned</p>
       <div class="space-y-1.5 mb-3">
         {{#each assignedJudges}}
-        <div class="flex items-center justify-between px-3 py-2 rounded-xl" style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.18)">
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl" style="background:rgba(5,150,105,0.08);border:1px solid rgba(5,150,105,0.18)">
           <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-black flex-shrink-0" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">{{name.[0]}}</div>
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-black flex-shrink-0" style="background:linear-gradient(135deg,#4c1d95,#047857)">{{name.[0]}}</div>
             <div>
               <div class="text-xs font-bold" style="color:var(--text-primary)">{{name}}</div>
               <div class="text-[10px]" style="color:var(--text-muted)">{{email}}</div>
