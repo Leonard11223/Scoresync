@@ -33,19 +33,25 @@ function getTransporter() {
  */
 export async function sendMail({ to, subject, text, html }) {
   const transporter = getTransporter();
-  if (!transporter) return;
-  try {
-    await transporter.verify();
-  } catch (verifyErr) {
-    console.error('[mailer] SMTP verify failed:', verifyErr);
+  if (!transporter) {
+    console.error('[mailer] No transporter - GMAIL_USER or GMAIL_APP_PASSWORD missing');
+    return;
   }
   try {
-    await transporter.sendMail({
+    await transporter.verify();
+    console.log('[mailer] SMTP connection verified OK');
+  } catch (verifyErr) {
+    console.error('[mailer] SMTP verify failed:', verifyErr.message || verifyErr);
+    return; // Don't try to send if verify fails
+  }
+  try {
+    const info = await transporter.sendMail({
       from: `"ScoreSync" <${process.env.GMAIL_USER}>`,
       to, subject, text, html,
     });
+    console.log('[mailer] Email sent to:', to, '| MessageId:', info.messageId);
   } catch (err) {
-    console.error('[mailer] Failed to send email:', err);
+    console.error('[mailer] Failed to send email to:', to, '| Error:', err.message || err);
   }
 }
 
