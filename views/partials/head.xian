@@ -307,13 +307,13 @@
         z-index: 50;
       }
       .sidebar.open { transform: translateX(0); }
-      /* Mobile scroll fix */
-      body { overflow-y: auto !important; overflow-x: hidden !important; height: auto !important; }
-      main { padding: 12px !important; overflow-y: visible !important; height: auto !important; max-height: none !important; }
+      /* Mobile scroll fix - allow body to scroll */
+      body { overflow-y: auto !important; height: auto !important; }
+      main { padding: 12px !important; overflow-y: visible !important; height: auto !important; }
       .flex.flex-1.overflow-hidden,
-      [data-scroll-container] { overflow: visible !important; height: auto !important; flex: none !important; display: block !important; }
-      .flex-1.overflow-y-auto { overflow-y: visible !important; height: auto !important; max-height: none !important; }
-      /* Lock scroll when sidebar is open - simple approach */
+      [data-scroll-container] { overflow: visible !important; height: auto !important; }
+      .flex-1.overflow-y-auto { overflow: visible !important; height: auto !important; }
+      /* Lock scroll when sidebar is open */
       body.sidebar-open { overflow: hidden !important; }
     }
     @media (min-width: 768px) {
