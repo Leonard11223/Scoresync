@@ -307,13 +307,11 @@
         z-index: 50;
       }
       .sidebar.open { transform: translateX(0); }
-      /* Mobile - body and main must scroll freely when sidebar is hidden */
-      body { overflow-y: auto !important; overflow-x: hidden !important; height: auto !important; min-height: 100vh; }
+      /* Mobile scroll fix - body and main must scroll freely */
+      body { overflow-y: auto !important; overflow-x: hidden !important; height: auto !important; }
       main { padding: 12px !important; overflow-y: visible !important; height: auto !important; max-height: none !important; }
       .flex.flex-1.overflow-hidden { overflow: visible !important; height: auto !important; flex: none !important; }
-      .flex-1.overflow-y-auto { overflow-y: visible !important; height: auto !important; max-height: none !important; }
-      /* Only lock scroll when sidebar is open */
-      body.sidebar-open { overflow: hidden !important; position: fixed; width: 100%; }
+      .flex-1.overflow-y-auto { overflow-y: visible !important; height: auto !important; }
     }
     @media (min-width: 768px) {
       body:has(.sidebar) {
@@ -861,14 +859,12 @@
         sidebar.classList.remove('open');
         if (overlay) overlay.classList.add('hidden');
         document.body.style.overflow = '';
-        document.body.classList.remove('sidebar-open');
         document.body.style.position = '';
         document.body.style.width = '';
       } else {
         sidebar.classList.add('open');
         if (overlay) overlay.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
-        document.body.classList.add('sidebar-open');
       }
     }
 
