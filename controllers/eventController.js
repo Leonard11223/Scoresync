@@ -489,6 +489,30 @@ export const updateEventStatus = async (req, res) => {
       upcoming:  "reset to Upcoming",
       cancelled: "marked as Cancelled",
     };
+
+    // Send Web Push to all assigned judges when event goes ongoing or completed
+    if (status === 'ongoing' || status === 'completed') {
+      try {
+        const evSnap = await getDoc(doc(db, EVENTS, id));
+        const ev = evSnap.data();
+        const judgeIds = ev.assignedJudges || [];
+        if (judgeIds.length > 0) {
+          const { sendPushNotification } = await import('../utils/pushNotifications.js');
+          const pushMsg = status === 'ongoing'
+            ? { title: '🟢 Event Started!', body: `"${ev.name}" is now ongoing. Time to score!`, url: `/events/${id}/scoring` }
+            : { title: '✅ Event Completed', body: `"${ev.name}" has ended.`, url: `/events/${id}/results` };
+          for (const jId of judgeIds) {
+            const jSnap = await getDoc(doc(db, 'users', jId));
+            if (!jSnap.exists()) continue;
+            const subs = jSnap.data().pushSubscriptions || [];
+            for (const subStr of subs) {
+              sendPushNotification(JSON.parse(subStr), { ...pushMsg, icon: '/icon.png', badge: '/icon.png' }).catch(() => {});
+            }
+          }
+        }
+      } catch (e) { console.warn('[push status]', e.message); }
+    }
+
     req.flash("success_msg", `Event status updated to ${statusLabels[status] || status}.`);
     res.redirect(`/events/${id}`);
   } catch (err) {
@@ -534,6 +558,22 @@ export const assignJudge = async (req, res) => {
         eventDate:  ev.date  || '',
         eventVenue: ev.venue || '',
       }).catch(() => {}); // silent fail if email not configured
+      // Send Web Push notification to judge — fire-and-forget
+      try {
+        const subs = judge.pushSubscriptions || [];
+        if (subs.length > 0) {
+          const { sendPushNotification } = await import('../utils/pushNotifications.js');
+          for (const subStr of subs) {
+            sendPushNotification(JSON.parse(subStr), {
+              title: '🏆 ScoreSync — You\'ve been assigned!',
+              body: You have been assigned as judge for "". Log in to start scoring.,
+              icon: '/icon.png',
+              badge: '/icon.png',
+              url: '/dashboard'
+            }).catch(() => {});
+          }
+        }
+      } catch (e) { console.warn('[push judge assign]', e.message); }
 
       req.flash("success_msg", `Judge assigned and notified via email.`);
     } else {
