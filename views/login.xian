@@ -491,6 +491,20 @@ window.addEventListener('pageshow', function() {
     wrap.appendChild(p);
   }
 })();
+
+// Enter key shortcut for login form
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    var form = document.querySelector('form[action="/login"]');
+    if (form) {
+      var active = document.activeElement;
+      if (active && (active.name === 'email' || active.name === 'password')) {
+        e.preventDefault();
+        form.submit();
+      }
+    }
+  }
+});
 </script>
 </body>
 </html>
