@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -313,8 +313,8 @@
       .flex.flex-1.overflow-hidden,
       [data-scroll-container] { overflow: visible !important; height: auto !important; flex: none !important; display: block !important; }
       .flex-1.overflow-y-auto { overflow-y: visible !important; height: auto !important; max-height: none !important; }
-      /* Lock scroll when sidebar is open */
-      body.sidebar-open { overflow: hidden !important; height: 100vh !important; position: fixed !important; width: 100% !important; }
+      /* Lock scroll when sidebar is open - simple approach */
+      body.sidebar-open { overflow: hidden !important; }
     }
     @media (min-width: 768px) {
       body:has(.sidebar) {
@@ -862,21 +862,10 @@
         sidebar.classList.remove('open');
         if (overlay) overlay.classList.add('hidden');
         document.body.classList.remove('sidebar-open');
-        document.body.style.overflow = '';
-        document.body.style.position = '';
-        document.body.style.width = '';
-        // Restore scroll position
-        var scrollY = parseInt(document.body.style.top || '0') * -1;
-        document.body.style.top = '';
-        window.scrollTo(0, scrollY);
       } else {
-        // Save scroll position before locking
-        var scrollY = window.scrollY;
-        document.body.style.top = '-' + scrollY + 'px';
         sidebar.classList.add('open');
         if (overlay) overlay.classList.remove('hidden');
         document.body.classList.add('sidebar-open');
-        document.body.style.overflow = 'hidden';
       }
     }
 
