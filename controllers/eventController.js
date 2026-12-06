@@ -499,8 +499,8 @@ export const updateEventStatus = async (req, res) => {
         if (judgeIds.length > 0) {
           const { sendPushNotification } = await import('../utils/pushNotifications.js');
           const pushMsg = status === 'ongoing'
-            ? { title: '🟢 Event Started!', body: `"${ev.name}" is now ongoing. Time to score!`, url: `/events/${id}/scoring` }
-            : { title: '✅ Event Completed', body: `"${ev.name}" has ended.`, url: `/events/${id}/results` };
+            ? { title: "🟢 Event Started!", body: `"${ev.name}" is now ongoing. Time to score!`, url: `/events/${id}/scoring` }
+            : { title: "✅ Event Completed", body: `"${ev.name}" has ended.`, url: `/events/${id}/results` };
           for (const jId of judgeIds) {
             const jSnap = await getDoc(doc(db, 'users', jId));
             if (!jSnap.exists()) continue;
@@ -565,8 +565,8 @@ export const assignJudge = async (req, res) => {
           const { sendPushNotification } = await import('../utils/pushNotifications.js');
           for (const subStr of subs) {
             sendPushNotification(JSON.parse(subStr), {
-              title: '🏆 ScoreSync — You\'ve been assigned!',
-              body: You have been assigned as judge for "". Log in to start scoring.,
+              title: "🏆 ScoreSync - You have been assigned!",
+              body: `You have been assigned as judge for "${ev.name}". Log in to start scoring.`,
               icon: '/icon.png',
               badge: '/icon.png',
               url: '/dashboard'
