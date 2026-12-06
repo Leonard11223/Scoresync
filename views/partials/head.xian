@@ -307,12 +307,14 @@
         z-index: 50;
       }
       .sidebar.open { transform: translateX(0); }
-      /* Mobile scroll fix - body and main must scroll freely */
+      /* Mobile scroll fix */
       body { overflow-y: auto !important; overflow-x: hidden !important; height: auto !important; }
       main { padding: 12px !important; overflow-y: visible !important; height: auto !important; max-height: none !important; }
       .flex.flex-1.overflow-hidden,
       [data-scroll-container] { overflow: visible !important; height: auto !important; flex: none !important; display: block !important; }
       .flex-1.overflow-y-auto { overflow-y: visible !important; height: auto !important; max-height: none !important; }
+      /* Lock scroll when sidebar is open */
+      body.sidebar-open { overflow: hidden !important; height: 100vh !important; position: fixed !important; width: 100% !important; }
     }
     @media (min-width: 768px) {
       body:has(.sidebar) {
@@ -859,12 +861,21 @@
       if (isOpen) {
         sidebar.classList.remove('open');
         if (overlay) overlay.classList.add('hidden');
+        document.body.classList.remove('sidebar-open');
         document.body.style.overflow = '';
         document.body.style.position = '';
         document.body.style.width = '';
+        // Restore scroll position
+        var scrollY = parseInt(document.body.style.top || '0') * -1;
+        document.body.style.top = '';
+        window.scrollTo(0, scrollY);
       } else {
+        // Save scroll position before locking
+        var scrollY = window.scrollY;
+        document.body.style.top = '-' + scrollY + 'px';
         sidebar.classList.add('open');
         if (overlay) overlay.classList.remove('hidden');
+        document.body.classList.add('sidebar-open');
         document.body.style.overflow = 'hidden';
       }
     }
