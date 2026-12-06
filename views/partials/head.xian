@@ -310,8 +310,9 @@
       /* Mobile scroll fix - body and main must scroll freely */
       body { overflow-y: auto !important; overflow-x: hidden !important; height: auto !important; }
       main { padding: 12px !important; overflow-y: visible !important; height: auto !important; max-height: none !important; }
-      .flex.flex-1.overflow-hidden { overflow: visible !important; height: auto !important; flex: none !important; }
-      .flex-1.overflow-y-auto { overflow-y: visible !important; height: auto !important; }
+      .flex.flex-1.overflow-hidden,
+      [data-scroll-container] { overflow: visible !important; height: auto !important; flex: none !important; display: block !important; }
+      .flex-1.overflow-y-auto { overflow-y: visible !important; height: auto !important; max-height: none !important; }
     }
     @media (min-width: 768px) {
       body:has(.sidebar) {
