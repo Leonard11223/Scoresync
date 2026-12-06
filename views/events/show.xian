@@ -1282,9 +1282,14 @@ function toggleDropdown(id, btn) {
     content.style.right = Math.max(4, rightVal) + 'px';
     content.style.left  = 'auto';
   }
-  // Ensure it never goes off screen bottom
-  content.style.maxHeight = (window.innerHeight - rect.bottom - 16) + 'px';
+  // Ensure it never goes off screen bottom - use 60% of screen on mobile
+  var isMobile = window.innerWidth < 768;
+  var maxH = isMobile 
+    ? Math.min(window.innerHeight * 0.6, window.innerHeight - rect.bottom - 16)
+    : (window.innerHeight - rect.bottom - 16);
+  content.style.maxHeight = maxH + 'px';
   content.style.overflowY = 'auto';
+  content.style.webkitOverflowScrolling = 'touch';
   portal.style.pointerEvents = 'auto';
 
   // Move into portal if not already there
@@ -1299,7 +1304,9 @@ function closeDropdown(id) {
   if (_portal) _portal.style.pointerEvents = 'none';
 }
 
-// Close when clicking outside
+// Close when clicking outside - but NOT on touch scroll
+var _touchStartY = 0;
+document.addEventListener('touchstart', function(e) { _touchStartY = e.touches[0].clientY; }, { passive: true });
 document.addEventListener('click', function(e) {
   if (!_portal) return;
   var inBtn = e.target.closest('[id$="-more-wrap"]');
@@ -1310,9 +1317,14 @@ document.addEventListener('click', function(e) {
   }
 });
 
-// Reposition on scroll/resize
-window.addEventListener('scroll', function() {
-  if (_portal) _portal.querySelectorAll('[data-dropdown]').forEach(function(el) { el.style.display = 'none'; });
+// Reposition on scroll/resize - but don't close if scrolling inside dropdown
+window.addEventListener('scroll', function(e) {
+  if (!_portal) return;
+  // If scroll happened inside a dropdown menu, don't close it
+  var target = e.target;
+  if (target && target.closest && target.closest('[data-dropdown]')) return;
+  _portal.querySelectorAll('[data-dropdown]').forEach(function(el) { el.style.display = 'none'; });
+  _portal.style.pointerEvents = 'none';
 }, true);
 </script>
 <script>
