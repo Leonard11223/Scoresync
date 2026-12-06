@@ -932,18 +932,30 @@
         }).catch(function(){});
       }
 
-      // Request permission 3 seconds after page load
+      // Request permission or show banner
       setTimeout(function() {
         if (Notification.permission === 'granted') {
           navigator.serviceWorker.ready.then(subscribeToPush);
         } else if (Notification.permission !== 'denied') {
-          Notification.requestPermission().then(function(perm) {
-            if (perm === 'granted') {
-              navigator.serviceWorker.ready.then(subscribeToPush);
-            }
-          });
+          // Show in-app banner asking to enable notifications
+          showNotifBanner();
         }
       }, 3000);
+
+      function showNotifBanner() {
+        if (document.getElementById('notif-enable-banner')) return;
+        var banner = document.createElement('div');
+        banner.id = 'notif-enable-banner';
+        banner.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:9990;background:rgba(10,15,30,0.97);border:1px solid rgba(16,185,129,0.4);border-radius:14px;padding:12px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 32px rgba(0,0,0,0.5);backdrop-filter:blur(16px);max-width:calc(100vw - 32px);animation:slideUpIn 0.4s ease';
+        banner.innerHTML = '<span style="font-size:1.2rem">🔔</span>'
+          + '<div style="flex:1"><div style="font-size:0.82rem;font-weight:700;color:#f1f5f9">Enable Notifications</div>'
+          + '<div style="font-size:0.7rem;color:#64748b">Get notified about events, scores & approvals</div></div>'
+          + '<button onclick="window.enablePushNotifications();document.getElementById(\'notif-enable-banner\').remove()" style="padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;font-size:0.75rem;font-weight:700;cursor:pointer;min-height:unset;white-space:nowrap">Enable</button>'
+          + '<button onclick="document.getElementById(\'notif-enable-banner\').remove()" style="width:26px;height:26px;min-height:unset;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#64748b;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center">✕</button>';
+        document.body.appendChild(banner);
+        // Auto-dismiss after 10 seconds
+        setTimeout(function() { if (banner.parentNode) banner.remove(); }, 10000);
+      }
     })();
     // bfcache fix: when user navigates back to this page, check if still logged in
     window.addEventListener('pageshow', function(e) {
