@@ -1,6 +1,6 @@
-import webpush from 'web-push';
+import { sendNotification, setVapidDetails } from 'web-push';
 
-webpush.setVapidDetails(
+setVapidDetails(
   process.env.VAPID_EMAIL,
   process.env.VAPID_PUBLIC_KEY,
   process.env.VAPID_PRIVATE_KEY
@@ -8,7 +8,7 @@ webpush.setVapidDetails(
 
 export async function sendPushNotification(subscription, payload) {
   try {
-    await webpush.sendNotification(subscription, JSON.stringify(payload));
+    await sendNotification(subscription, JSON.stringify(payload));
   } catch (err) {
     console.error('[push] Failed to send:', err.statusCode, err.message);
   }
