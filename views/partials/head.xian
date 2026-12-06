@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -896,7 +896,7 @@
       // Only on logged-in pages (not login/register/home)
       if (window.location.pathname === '/login' || window.location.pathname === '/register' || window.location.pathname === '/') return;
 
-      var VAPID_PUBLIC_KEY = '3A7odzRRC0sBEMhXgrcStEePvc896OlTAtJziWjz64fTNusghP7H_fJ3n7h1eAo2akjeWoTNRL47NMPOVYPb7A';
+      var VAPID_PUBLIC_KEY = 'BAfrYSvwedT1Y2LtTUiI46kPjD_pztQi5GE3v8sEbfF2ThnevZZ9p9u9Z2_q15esl1CHl7ADr06VmyOcMh7rkX0';
 
       function urlBase64ToUint8Array(base64String) {
         var padding = '='.repeat((4 - base64String.length % 4) % 4);
