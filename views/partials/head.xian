@@ -15,6 +15,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="ScoreSync"/>
   <meta name="csrf-token" content="{{csrfToken}}"/>
+  <meta name="vapid-key" content="BAfrYSvwedT1Y2LtTUiI46kPjD_pztQi5GE3v8sEbfF2ThnevZZ9p9u9Z2_q15esl1CHl7ADr06VmyOcMh7rkX0"/>
   <script src="https://cdn.tailwindcss.com/3.4.1"></script>
   <link rel="stylesheet" href="/fa.embedded.css"/>
   <link rel="preconnect" href="https://fonts.googleapis.com">

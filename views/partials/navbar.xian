@@ -75,6 +75,11 @@
             onmouseout="this.style.color='#818cf8';document.getElementById('notif-footer-arrow').style.transform='translateX(0)'">
             <span>View all events</span><span id="notif-footer-arrow" style="display:inline-block;margin-left:4px;transition:transform 0.18s ease">→</span>
           </a>
+          <button id="enable-push-btn" onclick="enablePushNotifications()" type="button"
+            style="display:none;font-size:0.65rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);cursor:pointer;min-height:unset"
+            title="Enable push notifications">
+            🔔 Enable Notifications
+          </button>
           <span id="notif-timestamp" style="font-size:0.6rem;color:#475569"></span>
         </div>
       </div>
@@ -302,10 +307,53 @@
       panel.style.display = 'block';
       panel.style.animation = 'notifSlideIn 220ms ease-out';
       loadNotifications();
+      // Show enable push button if not granted
+      var pushBtn = document.getElementById('enable-push-btn');
+      if (pushBtn) {
+        pushBtn.style.display = (Notification.permission !== 'granted') ? 'inline-block' : 'none';
+      }
     } else {
       panel.style.display = 'none';
       panel.style.animation = '';
     }
+  };
+
+  // Enable push notifications manually
+  window.enablePushNotifications = function() {
+    if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+      alert('Push notifications are not supported in this browser.');
+      return;
+    }
+    Notification.requestPermission().then(function(perm) {
+      if (perm === 'granted') {
+        navigator.serviceWorker.ready.then(function(reg) {
+          var VAPID_PUBLIC_KEY = document.querySelector('meta[name="vapid-key"]')?.content || '';
+          if (!VAPID_PUBLIC_KEY) return;
+          function urlBase64ToUint8Array(b) {
+            var pad = '='.repeat((4 - b.length % 4) % 4);
+            var base64 = (b + pad).replace(/-/g, '+').replace(/_/g, '/');
+            var raw = window.atob(base64);
+            var arr = new Uint8Array(raw.length);
+            for (var i = 0; i < raw.length; ++i) arr[i] = raw.charCodeAt(i);
+            return arr;
+          }
+          reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+          }).then(function(sub) {
+            fetch('/api/push/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ subscription: sub })
+            }).then(function() {
+              var btn = document.getElementById('enable-push-btn');
+              if (btn) btn.style.display = 'none';
+              alert('✅ Notifications enabled!');
+            }).catch(function(){});
+          }).catch(function(err) { console.warn('[push]', err); });
+        });
+      }
+    });
   };
 
   // Close when clicking outside
