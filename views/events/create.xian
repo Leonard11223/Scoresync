@@ -213,42 +213,49 @@
       </div>
 
       <div class="space-y-5">
-        <!-- -- Event Series Options ------------------------------------- -->
-        <div class="card-flat" id="series-options-card">
-          <div class="px-6 py-4" style="border-bottom:1px solid var(--border)">
-            <h2 class="font-bold" style="color:var(--text-primary)">Event Series Options <span style="color:#64748b;font-weight:500;font-size:0.82rem">(optional)</span></h2>
-          </div>
-          <div class="px-6 py-5 space-y-4">
-            <!-- Mark as Series -->
-            <label class="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" name="isEventSeries" value="true" id="isSeriesCheck" onchange="toggleSeriesFields()" style="width:16px;height:16px;cursor:pointer"/>
-              <div>
-                <div style="font-weight:700;color:var(--text-primary)">Create as Event Series</div>
-                <div style="font-size:0.78rem;color:#64748b">This event will be a parent that groups multiple sub-events under it</div>
-              </div>
-            </label>
-            <!-- Sub-Events Inline Builder -->
-            <div id="subEventsBuilder" style="display:none;margin-top:12px">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-                <span style="font-size:0.78rem;font-weight:700;color:var(--text-primary)">Sub-Events</span>
-                <span id="subEventsCount" style="font-size:0.72rem;font-weight:600;padding:1px 8px;border-radius:999px;background:rgba(52,211,153,0.15);color:#93c5fd;border:1px solid rgba(52,211,153,0.25)">0 sub-events</span>
-              </div>
-              <div id="subEventRows"></div>
-              <button type="button" onclick="addSubEventRow()" class="btn-sm btn-sm-blue" style="margin-top:4px;font-size:0.78rem">
-                + Add Sub-Event
-              </button>
+        <!-- -- Advanced Options (collapsible) ------------------------------------- -->
+        <div class="card-flat" id="advanced-options-card">
+          <div class="px-6 py-4 cursor-pointer flex items-center justify-between" onclick="toggleAdvancedOptions()" style="border-bottom:1px solid transparent" id="advanced-options-header">
+            <div class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <h2 class="font-bold text-sm" style="color:var(--text-muted)">Advanced Options</h2>
+              <span style="font-size:0.72rem;color:#64748b;font-weight:400">(Event Series)</span>
             </div>
-            <input type="hidden" name="subEventsJson" id="subEventsJson"/>
-            <!-- Add to existing series -->
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5" style="color:#64748b">Add to Existing Series <span style="color:#94a3b8;font-weight:400">(optional)</span></label>
-              <select name="parentEventId" id="parentEventIdSelect" class="form-input-bare bg-white">
-                <option value="">- None (standalone event) -</option>
-                {{#each seriesEvents}}
-                <option value="{{id}}"{{#if (eq ../preParentId id)}} selected{{/if}}>{{name}}</option>
-                {{/each}}
-              </select>
-              <p style="font-size:0.75rem;color:#64748b;margin-top:4px">Select a parent series to nest this event under it</p>
+            <svg id="advanced-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.5" style="transition:transform 200ms ease"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div id="advanced-options-body" style="display:none">
+            <div class="px-6 py-5 space-y-4" style="border-top:1px solid var(--border)">
+              <!-- Mark as Series -->
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" name="isEventSeries" value="true" id="isSeriesCheck" onchange="toggleSeriesFields()" style="width:16px;height:16px;cursor:pointer"/>
+                <div>
+                  <div style="font-weight:700;color:var(--text-primary)">Create as Event Series</div>
+                  <div style="font-size:0.78rem;color:#64748b">This event will be a parent that groups multiple sub-events under it</div>
+                </div>
+              </label>
+              <!-- Sub-Events Inline Builder -->
+              <div id="subEventsBuilder" style="display:none;margin-top:12px">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                  <span style="font-size:0.78rem;font-weight:700;color:var(--text-primary)">Sub-Events</span>
+                  <span id="subEventsCount" style="font-size:0.72rem;font-weight:600;padding:1px 8px;border-radius:999px;background:rgba(52,211,153,0.15);color:#93c5fd;border:1px solid rgba(52,211,153,0.25)">0 sub-events</span>
+                </div>
+                <div id="subEventRows"></div>
+                <button type="button" onclick="addSubEventRow()" class="btn-sm btn-sm-blue" style="margin-top:4px;font-size:0.78rem">
+                  + Add Sub-Event
+                </button>
+              </div>
+              <input type="hidden" name="subEventsJson" id="subEventsJson"/>
+              <!-- Add to existing series -->
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5" style="color:#64748b">Add to Existing Series <span style="color:#94a3b8;font-weight:400">(optional)</span></label>
+                <select name="parentEventId" id="parentEventIdSelect" class="form-input-bare bg-white">
+                  <option value="">- None (standalone event) -</option>
+                  {{#each seriesEvents}}
+                  <option value="{{id}}"{{#if (eq ../preParentId id)}} selected{{/if}}>{{name}}</option>
+                  {{/each}}
+                </select>
+                <p style="font-size:0.75rem;color:#64748b;margin-top:4px">Select a parent series to nest this event under it</p>
+              </div>
             </div>
           </div>
         </div>
@@ -547,6 +554,23 @@ document.addEventListener('DOMContentLoaded', () => {
 const PRIZE_TYPES   = ['pageant','talent','choral','dance','culinary','academic'];
 // Types that normally charge admission/registration (show Payment QR)
 const PAYMENT_TYPES = ['talent','cultural','choral','dance','culinary','booth','sports','academic','other'];
+
+function toggleAdvancedOptions() {
+  var body = document.getElementById('advanced-options-body');
+  var chevron = document.getElementById('advanced-chevron');
+  var header = document.getElementById('advanced-options-header');
+  if (!body) return;
+  var isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : 'block';
+  if (chevron) chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+  if (header) header.style.borderBottomColor = isOpen ? 'transparent' : 'var(--border)';
+}
+
+// Auto-open if preParentId is set
+document.addEventListener('DOMContentLoaded', function() {
+  var pre = document.getElementById('parentEventIdSelect');
+  if (pre && pre.value) toggleAdvancedOptions();
+});
 
 function handleEventType(sel) {
   const type = sel.value;
