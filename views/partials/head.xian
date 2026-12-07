@@ -130,15 +130,90 @@
     * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     html { scroll-behavior: smooth; }
     .sidebar nav, main, [class*="overflow-y-auto"] { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-    .card:hover, .card-flat:hover, .kpi-card:hover { transform: translateY(-2px); will-change: transform; }
-    button:active, .btn-sm:active, a.btn-sm:active { transform: scale(0.96) !important; }
-    .sidebar-link { transition: background 100ms ease, color 100ms ease, border-left-color 100ms ease !important; }
-    :focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
-    @media (max-width: 768px) { * { -webkit-tap-highlight-color: rgba(16,185,129,0.1); } }
+
+    /* Card hover - smooth lift */
+    .card, .card-flat, .kpi-card, .section-card {
+      transition: transform 180ms cubic-bezier(0.34,1.56,0.64,1), box-shadow 180ms ease !important;
+    }
+    .card:hover, .card-flat:hover, .kpi-card:hover {
+      transform: translateY(-3px) scale(1.005);
+      will-change: transform;
+    }
+
+    /* Button press - satisfying click feedback */
+    button:active, .btn-sm:active, a.btn-sm:active,
+    .btn-primary:active, .btn-secondary:active, .btn-danger:active {
+      transform: scale(0.95) !important;
+      transition: transform 60ms ease !important;
+    }
+
+    /* Sidebar links */
+    .sidebar-link {
+      transition: background 120ms ease, color 120ms ease,
+                  border-left-color 120ms ease, transform 120ms ease !important;
+    }
+    .sidebar-link:hover { transform: translateX(4px); }
+
+    /* Smooth focus rings */
+    :focus-visible { outline: 2px solid #10b981; outline-offset: 2px; transition: outline-offset 100ms ease; }
+
+    /* Mobile tap feedback */
+    @media (max-width: 768px) {
+      * { -webkit-tap-highlight-color: rgba(16,185,129,0.1); }
+      .btn-sm, .btn-primary, .btn-secondary { min-height: 44px; }
+    }
+
+    /* Better text rendering */
     h1,h2,h3 { text-rendering: optimizeLegibility; }
 
-    /* Smooth image rendering */
-    img { image-rendering: -webkit-optimize-contrast; max-width: 100%; height: auto; }
+    /* Skeleton loader animation */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 6px;
+    }
+
+    /* Ripple effect on buttons */
+    .btn-primary, .btn-sm { position: relative; overflow: hidden; }
+    .btn-primary::after, .btn-sm::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      opacity: 0;
+      transition: opacity 300ms ease;
+      border-radius: inherit;
+    }
+    .btn-primary:hover::after, .btn-sm:hover::after { opacity: 1; }
+
+    /* Smooth badge transition */
+    .badge { transition: all 150ms ease; }
+
+    /* Page content fade-in */
+    main > * { animation: contentFadeIn 200ms ease both; }
+    @keyframes contentFadeIn {
+      from { opacity: 0.7; }
+      to { opacity: 1; }
+    }
+
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(16,185,129,0.3); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(16,185,129,0.6); }
+
+    /* Smooth image loading */
+    img { image-rendering: -webkit-optimize-contrast; max-width: 100%; height: auto; transition: opacity 200ms ease; }
+
+    /* Input focus smooth glow */
+    .form-input, .form-input-bare {
+      transition: border-color 150ms ease, box-shadow 150ms ease !important;
+    }
 
     /* â”€â”€ #5: Sidebar overlay smooth animation â”€â”€ */
     #sidebar-overlay {
