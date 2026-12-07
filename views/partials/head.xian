@@ -874,12 +874,20 @@
 
     /* â”€â”€ Sidebar light mode: keep blue gradient, improve text visibility â”€â”€ */
     #eyeBtn,
+    #eyeBtn2,
+    [data-no-scale],
     #sidebar-collapse-btn {
       min-height: unset !important;
       min-width: unset !important;
       height: auto !important;
       line-height: 1 !important;
     }
+    #eyeBtn:active, #eyeBtn2:active, [data-no-scale]:active {
+      transform: none !important;
+    }
+    /* Eye buttons specifically keep their translateY */
+    button[id^="eyeBtn"] { transform: translateY(-50%) !important; }
+    button[id^="eyeBtn"]:active { transform: translateY(-50%) !important; }
 
     /* â”€â”€ Global Page Loading Indicator â”€â”€ */
     #page-loader-spinner {

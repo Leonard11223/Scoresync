@@ -950,7 +950,21 @@ window.loadDigitalPreset = function(presetKey) {
 
 window.togglePresetDropdown = function() {
   const menu = document.getElementById('preset-dropdown-menu');
-  menu.classList.toggle('hidden');
+  const btn = document.getElementById('preset-dropdown-wrap').querySelector('button');
+  if (!menu || !btn) return;
+  const isHidden = menu.classList.contains('hidden');
+  if (isHidden) {
+    // Portal to body for proper z-index
+    if (menu.parentElement !== document.body) document.body.appendChild(menu);
+    const rect = btn.getBoundingClientRect();
+    menu.style.position = 'fixed';
+    menu.style.top = (rect.bottom + 4) + 'px';
+    menu.style.left = rect.left + 'px';
+    menu.style.zIndex = '99999';
+    menu.classList.remove('hidden');
+  } else {
+    menu.classList.add('hidden');
+  }
 };
 
 // Close preset dropdown on outside click
