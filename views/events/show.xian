@@ -59,6 +59,63 @@
         </div>
       </div>
     </div>
+    <!-- Countdown Timer - shows for upcoming events -->
+    {{#if (eq event.status 'upcoming')}}
+    {{#if event.date}}
+    <div id="event-countdown" class="px-7 py-3 flex items-center gap-3 no-print" style="background:rgba(16,185,129,0.06);border-top:1px solid rgba(16,185,129,0.15)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span class="text-xs font-semibold" style="color:#64748b">Event starts in:</span>
+      <div class="flex items-center gap-2">
+        <div class="text-center">
+          <div id="cd-days" class="text-lg font-black" style="color:#10b981">--</div>
+          <div class="text-[9px] uppercase tracking-widest" style="color:#64748b">Days</div>
+        </div>
+        <span class="text-lg font-black" style="color:#334155">:</span>
+        <div class="text-center">
+          <div id="cd-hours" class="text-lg font-black" style="color:#10b981">--</div>
+          <div class="text-[9px] uppercase tracking-widest" style="color:#64748b">Hrs</div>
+        </div>
+        <span class="text-lg font-black" style="color:#334155">:</span>
+        <div class="text-center">
+          <div id="cd-mins" class="text-lg font-black" style="color:#10b981">--</div>
+          <div class="text-[9px] uppercase tracking-widest" style="color:#64748b">Min</div>
+        </div>
+        <span class="text-lg font-black" style="color:#334155">:</span>
+        <div class="text-center">
+          <div id="cd-secs" class="text-lg font-black" style="color:#10b981">--</div>
+          <div class="text-[9px] uppercase tracking-widest" style="color:#64748b">Sec</div>
+        </div>
+      </div>
+    </div>
+    <script>
+    (function() {
+      var dateStr = '{{event.date}}';
+      var timeStr = '{{event.time}}' || '00:00';
+      if (!dateStr) return;
+      var target = new Date(dateStr + 'T' + timeStr + ':00');
+      if (isNaN(target)) return;
+      function update() {
+        var now = new Date();
+        var diff = target - now;
+        if (diff <= 0) {
+          document.getElementById('event-countdown').style.display = 'none';
+          return;
+        }
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+        document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+        document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+        document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+      }
+      update();
+      setInterval(update, 1000);
+    })();
+    </script>
+    {{/if}}
+    {{/if}}
     <!-- Action toolbar -->
     <div class="px-4 py-3 flex flex-wrap items-center gap-2" style="border-top:1px solid var(--border);background:var(--bg-card-hover);position:relative;overflow:visible;z-index:20;align-items:center">
       {{#if isAdmin}}
