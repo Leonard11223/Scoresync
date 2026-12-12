@@ -1304,11 +1304,12 @@ export const getScoringProgress = async (req, res) => {
 export const tabulatorScoringPage = async (req, res) => {
   const { eventId } = req.params;
   try {
-    const [eSnap, cSnap, crSnap, sSnap] = await Promise.all([
+    const [eSnap, cSnap, crSnap, sSnap, auditSnap] = await Promise.all([
       getDoc(doc(db, "events", eventId)),
       getDocs(collection(db, "events", eventId, "contestants")),
       loadCriteria(eventId),
       getDocs(collection(db, "events", eventId, "scores")),
+      getDocs(collection(db, "events", eventId, "audit_log")),
     ]);
 
     if (!eSnap.exists()) return res.redirect("/events");
@@ -1420,6 +1421,15 @@ export const tabulatorScoringPage = async (req, res) => {
       criteria,
       judges:      judgeStatus,
       locked,
+      auditLog: auditSnap.docs
+        .map(d => ({ id: d.id, ...d.data(),
+          timestampStr: d.data().timestamp?.toDate?.()?.toLocaleString('en-PH', {
+            timeZone: 'Asia/Manila', month: 'short', day: 'numeric',
+            hour: '2-digit', minute: '2-digit', hour12: true
+          }) || '—'
+        }))
+        .sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0))
+        .slice(0, 50),
       userName:    req.session.userName,
       userRole:    req.session.userRole,
       userInitial: (req.session.userName || "U")[0].toUpperCase(),

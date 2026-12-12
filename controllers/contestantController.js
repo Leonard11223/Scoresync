@@ -1,4 +1,4 @@
-import { db } from "../models/firebaseConfig.js";
+﻿import { db } from "../models/firebaseConfig.js";
 import {
   collection, addDoc, getDocs, getDoc, doc,
   updateDoc, deleteDoc, serverTimestamp,
@@ -332,5 +332,67 @@ export const selfRegister = async (req, res) => {
     if (!req.session._flash) req.session._flash = {};
     req.session._flash.error_msg = ["Failed to submit registration. Please try again."];
     res.redirect(`/events/${eventId}/self-register`);
+  }
+};
+
+// ─── Bulk import contestants via CSV ──────────────────────────────────────────
+export const importContestantsCSV = async (req, res) => {
+  const { eventId } = req.params;
+  const { csvData } = req.body; // raw CSV text sent from frontend
+
+  if (!csvData) {
+    req.flash('error_msg', 'No CSV data received.');
+    return res.redirect(`/events/${eventId}`);
+  }
+
+  try {
+    const lines = csvData.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+    if (lines.length < 2) {
+      req.flash('error_msg', 'CSV must have a header row and at least one data row.');
+      return res.redirect(`/events/${eventId}`);
+    }
+
+    // Parse header row
+    const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/[^a-z0-9]/g, ''));
+    const nameIdx     = headers.findIndex(h => h.includes('name'));
+    const numberIdx   = headers.findIndex(h => h.includes('number') || h.includes('no'));
+    const barangayIdx = headers.findIndex(h => h.includes('barangay') || h.includes('brgy'));
+    const ageIdx      = headers.findIndex(h => h.includes('age'));
+    const teamIdx     = headers.findIndex(h => h.includes('team') || h.includes('school') || h.includes('org'));
+
+    if (nameIdx === -1) {
+      req.flash('error_msg', 'CSV must have a "name" column.');
+      return res.redirect(`/events/${eventId}`);
+    }
+
+    let imported = 0;
+    let skipped = 0;
+
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+      const name = sanitizeText(cols[nameIdx] || '', 100);
+      if (!name) { skipped++; continue; }
+
+      const data = {
+        name,
+        number:   numberIdx !== -1 ? sanitizeText(cols[numberIdx] || '', 20) : String(i),
+        barangay: barangayIdx !== -1 ? sanitizeText(cols[barangayIdx] || '', 100) : '',
+        age:      ageIdx !== -1 ? sanitizeText(cols[ageIdx] || '', 10) : '',
+        team:     teamIdx !== -1 ? sanitizeText(cols[teamIdx] || '', 100) : '',
+        photo:    '',
+        eliminated: false,
+        createdAt: serverTimestamp(),
+      };
+
+      await addDoc(collection(db, 'events', eventId, 'contestants'), data);
+      imported++;
+    }
+
+    req.flash('success_msg', `✅ Imported ${imported} contestant(s) successfully.${skipped > 0 ? ` (${skipped} skipped)` : ''}`);
+    res.redirect(`/events/${eventId}`);
+  } catch (err) {
+    console.error('[CSV import]', err);
+    req.flash('error_msg', 'Failed to import contestants: ' + err.message);
+    res.redirect(`/events/${eventId}`);
   }
 };

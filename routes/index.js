@@ -152,7 +152,7 @@ import {
   addContestantPage, storeContestant,
   editContestantPage, updateContestant, deleteContestant,
   selfRegisterPage, selfRegister,
-  eliminateContestant, restoreContestant, autoEliminate,
+  eliminateContestant, restoreContestant, autoEliminate, importContestantsCSV,
 } from "../controllers/contestantController.js";
 
 router.get( "/events/:eventId/contestants/add",              requireAuth, requireRole("admin","organizer","encoder"), addContestantPage);
@@ -167,6 +167,8 @@ router.post("/events/:eventId/auto-eliminate",               requireAuth, requir
 // Public self-registration (no login)
 router.get( "/events/:eventId/self-register",  selfRegisterPage);
 router.post("/events/:eventId/self-register",  selfRegister);
+// Bulk CSV import
+router.post("/events/:eventId/contestants/import-csv", requireAuth, requireRole("admin","organizer","encoder"), importContestantsCSV);
 
 // ─── Categories (admin & organizer) ──────────────────────────────────────────
 import {
