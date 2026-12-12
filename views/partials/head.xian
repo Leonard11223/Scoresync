@@ -118,7 +118,7 @@
     /* Prevent horizontal scroll at content level (not body â€” breaks mobile vertical scroll) */
     main { overflow-x: hidden; }
     /* Active press feedback â€” only on nav/action buttons, not utility buttons */
-    button:not(#eyeBtn):not(#sidebar-collapse-btn):not([data-no-scale]):active,
+    button:not(#eyeBtn):not(#eyeBtn2):not(#sidebar-collapse-btn):not([data-no-scale]):active,
     a.btn-primary:active,
     a.btn-secondary:active,
     a.btn-sm:active {
