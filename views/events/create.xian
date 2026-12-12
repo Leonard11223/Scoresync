@@ -1,4 +1,4 @@
-{{> head }}
+﻿{{> head }}
 <body class="min-h-screen flex flex-col ss-page-bg" style="margin:0!important;padding:0!important;padding-top:0!important">
 {{> navbar }}
 <div class="flex flex-1 overflow-hidden" style="margin:0;padding:0" data-scroll-container="1">
@@ -321,14 +321,14 @@
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div id="preset-dropdown-menu" class="hidden"
-                style="position:absolute;left:0;top:calc(100% + 4px);z-index:9999;background:var(--bg-card);border:1px solid var(--border);min-width:260px;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.4)">
+                style="position:absolute;left:0;top:calc(100% + 4px);z-index:9999;background:#1a1a1a;border:1px solid rgba(255,255,255,0.12);min-width:260px;border-radius:12px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,0.8)">
                 <div class="px-3 py-2 text-[10px] font-extrabold uppercase tracking-widest" style="color:#64748b;border-bottom:1px solid rgba(255,255,255,0.07)">Digital / Creative Events</div>
-                <button type="button" onclick="loadDigitalPreset('logo')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-white/10 transition" style="color:#cbd5e1;background:transparent;border:none;cursor:pointer">🖼️ Digital Logo Making</button>
-                <button type="button" onclick="loadDigitalPreset('photography')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-white/10 transition" style="color:#cbd5e1;background:transparent;border:none;cursor:pointer">📷 Photography</button>
-                <button type="button" onclick="loadDigitalPreset('poster')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-white/10 transition" style="color:#cbd5e1;background:transparent;border:none;cursor:pointer">🎨 Digital Poster / Slogan</button>
-                <button type="button" onclick="loadDigitalPreset('video')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-white/10 transition" style="color:#cbd5e1;background:transparent;border:none;cursor:pointer">🎬 Short Video / Reel</button>
+                <button type="button" onclick="loadDigitalPreset('logo')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold transition" style="color:#e2e8f0;background:#1a1a1a;border:none;cursor:pointer;display:block" onmouseover="this.style.background='#2a2a2a'" onmouseout="this.style.background='#1a1a1a'">🖼️ Digital Logo Making</button>
+                <button type="button" onclick="loadDigitalPreset('photography')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold transition" style="color:#e2e8f0;background:#1a1a1a;border:none;cursor:pointer;display:block" onmouseover="this.style.background='#2a2a2a'" onmouseout="this.style.background='#1a1a1a'">📷 Photography</button>
+                <button type="button" onclick="loadDigitalPreset('poster')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold transition" style="color:#e2e8f0;background:#1a1a1a;border:none;cursor:pointer;display:block" onmouseover="this.style.background='#2a2a2a'" onmouseout="this.style.background='#1a1a1a'">🎨 Digital Poster / Slogan</button>
+                <button type="button" onclick="loadDigitalPreset('video')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold transition" style="color:#e2e8f0;background:#1a1a1a;border:none;cursor:pointer;display:block" onmouseover="this.style.background='#2a2a2a'" onmouseout="this.style.background='#1a1a1a'">🎬 Short Video / Reel</button>
                 <div class="px-3 py-2 text-[10px] font-extrabold uppercase tracking-widest" style="color:#64748b;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07)">Pageant</div>
-                <button type="button" onclick="loadDigitalPreset('pageant_standard')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-white/10 transition" style="color:#cbd5e1;background:transparent;border:none;cursor:pointer">👑 Pageant (Standard)</button>
+                <button type="button" onclick="loadDigitalPreset('pageant_standard')" class="preset-item w-full text-left px-4 py-2.5 text-xs font-semibold transition" style="color:#e2e8f0;background:#1a1a1a;border:none;cursor:pointer;display:block" onmouseover="this.style.background='#2a2a2a'" onmouseout="this.style.background='#1a1a1a'">👑 Pageant (Standard)</button>
               </div>
             </div>
             <div class="px-5 py-2 text-xs" style="color:var(--text-muted)">Auto-filled from event type. Edit, remove, or add rows. Weights must total <strong style="color:#c4b5fd">100%</strong>.</div>
